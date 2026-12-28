@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethan Long Media — Basketball film that gets players seen</title>
-<meta name="description" content="Basketball hype videos, recruiting reels and player graphics for players and teams in Mid-Michigan, middle school to D1. Hype videos are $100 per game, filmed courtside and back in 72 hours.">
+<meta name="description" content="Game photos, player graphics, highlight clips and end of season reels for basketball players in Mid-Michigan, middle school to D1. Your first tagged photo is free, and packs start at $25.">
 <link rel="canonical" href="https://ethanlongmedia.com/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ethan Long Media">
 <meta property="og:title" content="Ethan Long Media — Basketball film that gets players seen">
-<meta property="og:description" content="Basketball hype videos, recruiting reels and player graphics for players and teams in Mid-Michigan, middle school to D1. Hype videos are $100 per game, filmed courtside and back in 72 hours.">
+<meta property="og:description" content="Game photos, player graphics, highlight clips and end of season reels for basketball players in Mid-Michigan, middle school to D1. Your first tagged photo is free, and packs start at $25.">
 <meta property="og:image" content="https://ethanlongmedia.com/assets/social/og.jpg">
 <meta property="og:url" content="https://ethanlongmedia.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -255,56 +255,45 @@ h2 { margin-top: 14px; font-size: clamp(34px, 5vw, 52px); font-weight: 600; line
 footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: center; padding: 8px var(--gutter) 40px; }
 @media (hover: hover) { footer a:hover { color: #fff; } }
 
-/* quiz overlay */
-.qz { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: #0B0B0C; color: #fff; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
-.qz.is-open { opacity: 1; visibility: visible; }
-.qz [hidden] { display: none !important; }
-.qz::after { content: ''; position: absolute; left: 50%; bottom: -260px; width: 900px; height: 520px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(91,61,245,.28), transparent); pointer-events: none; }
-.qz__bar { position: relative; flex: none; border-bottom: 1px solid rgba(255,255,255,.08); }
-.qz__bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 63px; }
-.qz__close { display: flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; color: var(--nav-muted); font-size: 14px; }
-.qz__close kbd { padding: 1px 6px; border: 1px solid rgba(255,255,255,.18); border-radius: 5px; font: inherit; font-size: 11px; }
-@media (hover: hover) { .qz__close:hover { color: #fff; } }
-.qz__progress { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--accent-soft); transition: width .45s cubic-bezier(.2,.75,.2,1); }
-.qz__body { position: relative; z-index: 1; flex: 1; overflow-y: auto; display: flex; align-items: center; }
-.qz__inner { width: 100%; max-width: 590px; margin: 0 auto; padding: 40px var(--gutter) 80px; }
-.qz__step[hidden] { display: none; }
-.qz__step { animation: qzIn .4s cubic-bezier(.2,.75,.2,1); }
-@keyframes qzIn { from { opacity: 0; transform: translateY(12px); } }
-.qz__count { font-size: 13px; font-weight: 600; color: var(--accent-soft); }
-.qz__q { margin-top: 12px; font-size: clamp(30px, 4.4vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; }
-.qz__hint { margin-top: 10px; color: var(--nav-muted); font-size: 15px; }
-.qz__input { display: block; width: 100%; margin-top: 30px; padding: 10px 0 12px; border: 0; border-bottom: 2px solid #5B4BD8; background: transparent; color: #fff; font: inherit; font-size: clamp(22px, 2.6vw, 28px); outline: none; color-scheme: dark; transition: border-color .2s; }
-.qz__input::placeholder { color: #55555C; }
-.qz__input:focus { border-color: var(--accent-soft); }
-.qz__field { display: block; }
-.qz__field > span { display: block; margin-top: 28px; font-size: 13px; font-weight: 600; color: #C4C4CC; }
-.qz__field > span i { font-style: normal; font-weight: 400; color: var(--nav-muted); margin-left: 4px; }
-.qz__field .qz__input { margin-top: 4px; }
-.qz__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
-.qz__opt { position: relative; cursor: pointer; }
-.qz__opt input { position: absolute; opacity: 0; pointer-events: none; }
-.qz__opt span { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 58px; padding: 12px 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: #161618; font-size: 16px; font-weight: 600; transition: border-color .15s, background-color .15s, transform .15s; }
-.qz__opt small { font-size: 13px; font-weight: 400; color: var(--nav-muted); }
-@media (hover: hover) { .qz__opt:hover span { border-color: rgba(255,255,255,.35); } }
-.qz__opt:active span { transform: scale(.98); }
-.qz__opt input:checked + span { border-color: var(--accent-soft); background: #221E3A; }
-.qz__opt input:focus-visible + span { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
-.qz__err { min-height: 22px; margin-top: 10px; font-size: 14px; color: #FF8A8A; }
-.qz__nav { display: flex; align-items: center; gap: 18px; margin-top: 14px; }
-.qz__next { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 10px 0 22px; border: 0; border-radius: 999px; background: #fff; color: #0B0B0C; font-size: 16px; font-weight: 600; transition: transform .15s; }
-.qz__next kbd { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid rgba(0,0,0,.15); border-radius: 6px; font: inherit; font-size: 12px; color: #71717A; }
-@media (hover: hover) { .qz__next:hover { transform: translateY(-1px); } }
-.qz__next:active { transform: scale(.97); }
-.qz__back { border: 0; background: none; color: var(--nav-muted); font-size: 15px; }
-@media (hover: hover) { .qz__back:hover { color: #fff; } }
-.qz__fine { margin-top: 22px; font-size: 13px; color: #6B6B73; }
-.qz__done .ok { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--accent); font-size: 24px; font-weight: 700; }
-.qz__sum { margin: 26px 0 30px; border-top: 1px solid rgba(255,255,255,.1); }
-.qz__sum div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 15px; }
-.qz__sum dt { color: var(--nav-muted); }
-.qz__sum dd { font-weight: 600; text-align: right; }
-@media (max-width: 560px) { .qz__opts { grid-template-columns: 1fr; } .qz__body { align-items: flex-start; } }
+/* message sheet */
+.qm { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; }
+.qm[hidden] { display: none; }
+.qm [hidden] { display: none !important; }
+.qm__scrim { position: absolute; inset: 0; background: rgba(11,11,12,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: qmFade .25s ease; }
+.qm__card { position: relative; width: min(480px, 100%); max-height: calc(100% - 8px); overflow-y: auto; padding: 28px 26px 22px; border-radius: 24px; background: var(--white); color: var(--ink); box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); animation: qmUp .35s cubic-bezier(.2,.75,.2,1); }
+@keyframes qmFade { from { opacity: 0; } }
+@keyframes qmUp { from { opacity: 0; transform: translateY(24px); } }
+.qm__close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(17,17,19,.06); font-size: 22px; line-height: 1; color: var(--muted); }
+@media (hover: hover) { .qm__close:hover { color: var(--ink); } }
+.qm__eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.qm__title { margin-top: 6px; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+.qm__hint { margin-top: 8px; color: var(--body); font-size: 15px; }
+.qm__pkgs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.qm__pkgs label { position: relative; cursor: pointer; }
+.qm__pkgs input { position: absolute; opacity: 0; pointer-events: none; }
+.qm__pkgs span { display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600; transition: border-color .15s, background-color .15s, color .15s; }
+@media (hover: hover) { .qm__pkgs label:hover span { border-color: rgba(91,61,245,.45); } }
+.qm__pkgs input:checked + span { border-color: var(--accent); background: var(--accent); color: #fff; }
+.qm__pkgs input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qm__field { display: block; margin-top: 16px; }
+.qm__field > span { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--body); }
+.qm__field textarea, .qm__field input { display: block; width: 100%; padding: 12px 14px; border: 1px solid rgba(17,17,19,.14); border-radius: 14px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.45; resize: vertical; outline: none; transition: border-color .15s, box-shadow .15s; }
+.qm__field textarea:focus, .qm__field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(91,61,245,.15); }
+.qm__err { min-height: 20px; margin-top: 8px; font-size: 14px; color: #D92D20; }
+.qm__send { width: 100%; margin-top: 4px; height: 52px; }
+.qm__send:disabled { opacity: .6; }
+.qm__ig { display: block; width: 100%; margin-top: 12px; padding: 8px; border: 0; background: none; font-size: 14px; font-weight: 600; color: var(--accent); }
+.qm__ok { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 24px; font-weight: 700; margin-bottom: 14px; }
+#qmDone .qm__send { margin-top: 22px; }
+@media (max-width: 560px) {
+  .qm { place-items: end center; padding: 0; }
+  .qm__card { width: 100%; border-radius: 24px 24px 0 0; padding-bottom: calc(22px + env(safe-area-inset-bottom)); animation-name: qmSheet; }
+  @keyframes qmSheet { from { transform: translateY(100%); } }
+}
+.tier--free .tier__price { color: var(--accent); }
+.tier--small { padding-block: 12px; }
+.tier--small .tier__name { font-size: 16px; }
+.tier--small .tier__price { font-size: 22px; }
 
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s, transform .7s cubic-bezier(.2,.75,.2,1); }
 .reveal.is-in { opacity: 1; transform: none; }
@@ -387,7 +376,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
       <a href="#pricing">Pricing</a>
       <a href="#reels">Programs</a>
     </nav>
-    <a href="#book" class="nav-cta">Book my reel <span aria-hidden="true">→</span></a>
+    <a href="#book" class="nav-cta">Message me <span aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -435,32 +424,40 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
       <div class="how2__photo reveal"><img src="media/ethan-desk.jpg" width="1080" height="1920" alt="Ethan Long at his desk with his camera" loading="lazy"></div>
       <div class="reveal">
         <p class="eyebrow">Pricing</p>
-        <h2>Pick your package.<br><span class="hl">Book it in a minute.</span></h2>
+        <h2>Pick your package.<br><span class="hl">Message me in two taps.</span></h2>
         <div class="tiers">
-          <a href="#book" data-reel="graphic" class="tier">
-            <span class="tier__name">Player Graphic</span>
-            <span class="tier__desc">A custom graphic of you, with videos that follow it.</span>
-            <span class="tier__price">$50<small>per player</small></span>
+          <a href="#book" data-pkg="free" class="tier tier--free">
+            <span class="tier__name">Free photo</span>
+            <span class="tier__desc">One tagged photo from your game. Follow me and I send you the clean version.</span>
+            <span class="tier__price">Free</span>
           </a>
-          <a href="#book" class="tier tier--main">
-            <span class="tier__name">Hype Video <i>Every level</i></span>
-            <span class="tier__desc">The whole game filmed courtside, cut to 30–60 sec. Vertical and full-size, back in 72 hours.</span>
-            <span class="tier__price">$100<small>per game</small></span>
+          <a href="#book" data-pkg="game" class="tier tier--main">
+            <span class="tier__name">Game Pack <i>Best value</i></span>
+            <span class="tier__desc">10 photos from your game, plus a custom player graphic.</span>
+            <span class="tier__price">$45<small>per game</small></span>
           </a>
-          <a href="#book" data-reel="recruit" class="tier">
-            <span class="tier__name">Recruiting Reel</span>
-            <span class="tier__desc">A 60–90 sec reel for coaches, vertical and full-size.</span>
-            <span class="tier__price">$150<small>per player</small></span>
+          <a href="#book" data-pkg="clip" class="tier">
+            <span class="tier__name">Game Pack + Clip</span>
+            <span class="tier__desc">Everything in the Game Pack, plus a 30–45 sec highlight clip.</span>
+            <span class="tier__price">$75<small>per game</small></span>
+          </a>
+          <a href="#book" data-pkg="season" class="tier">
+            <span class="tier__name">End of Season Reel</span>
+            <span class="tier__desc">Every game I filmed you, cut into one reel after the season.</span>
+            <span class="tier__price">$125<small>per season</small></span>
+          </a>
+          <a href="#book" data-pkg="photos" class="tier tier--small">
+            <span class="tier__name">Photo Pack</span>
+            <span class="tier__desc">5 photos from your game.</span>
+            <span class="tier__price">$25<small>per game</small></span>
           </a>
           <ul class="tiers__terms">
-            <li>Same price, middle school to D1</li>
-            <li>Free travel within 30 miles</li>
-            <li>1 free revision</li>
-            <li>No payment to book</li>
+            <li>Delivered within 48 hours of payment</li>
+            <li>Tap a package to message me</li>
           </ul>
         </div>
-        <a href="#book" class="pill pill--dark">Book my reel →</a>
-        <p class="how2__fine">Free to ask · I reply within 24 hours</p>
+        <a href="#book" data-pkg="game" class="pill pill--dark">Message me →</a>
+        <p class="how2__fine">I reply within 24 hours</p>
       </div>
     </div>
   </section>
@@ -505,62 +502,38 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   </section>
 </main>
 
-<footer>© Ethan Long Media · <a href="https://www.instagram.com/ethan_long_media/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@ethanlongmedia" target="_blank" rel="noopener">TikTok</a> · <a href="mailto:ethanlongmedia@gmail.com">ethanlongmedia@gmail.com</a> · <a href="#book">Book a reel</a></footer>
+<footer>© Ethan Long Media · <a href="https://www.instagram.com/ethan_long_media/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@ethanlongmedia" target="_blank" rel="noopener">TikTok</a> · <a href="mailto:ethanlongmedia@gmail.com">ethanlongmedia@gmail.com</a> · <a href="#book">Message me</a></footer>
 
-<!-- Booking quiz -->
-<div class="qz" id="quiz" role="dialog" aria-modal="true" aria-label="Book your reel">
-  <div class="qz__bar">
-    <div class="wrap"><span class="logo">Ethan Long&nbsp;<span>Media</span></span><button class="qz__close" type="button" id="qzClose">Close <kbd>esc</kbd></button></div>
-    <span class="qz__progress" id="qzProgress"></span>
-  </div>
-  <div class="qz__body">
-    <form class="qz__inner" id="qzForm" novalidate>
-      <input type="hidden" name="access_key" value="cbd6a85a-3db1-4b46-b152-c742444db780">
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-      <section class="qz__step" data-label="Package">
-        <p class="qz__count"></p><h2 class="qz__q">What are you booking?</h2>
-        <p class="qz__hint">Same price at every level.</p>
-        <div class="qz__opts">
-          <label class="qz__opt"><input type="radio" name="reel" value="Hype Video, one player"><span>Hype Video · one player<small>$100 per game</small></span></label>
-          <label class="qz__opt"><input type="radio" name="reel" value="Hype Video, whole team"><span>Hype Video · whole team<small>$100 per game</small></span></label>
-          <label class="qz__opt"><input type="radio" name="reel" value="Recruiting Reel"><span>Recruiting Reel<small>$150 per player</small></span></label>
-          <label class="qz__opt"><input type="radio" name="reel" value="Player Graphic"><span>Player Graphic<small>$50 per player</small></span></label>
-          <label class="qz__opt"><input type="radio" name="reel" value="Not sure yet"><span>Not sure yet<small>Help me decide</small></span></label>
-        </div>
-      </section>
-      <section class="qz__step" data-label="Level" hidden>
-        <p class="qz__count"></p><h2 class="qz__q">What level do they play?</h2>
-        <div class="qz__opts">
-          <label class="qz__opt"><input type="radio" name="level" value="Middle School"><span>Middle School</span></label>
-          <label class="qz__opt"><input type="radio" name="level" value="High School"><span>High School</span></label>
-          <label class="qz__opt"><input type="radio" name="level" value="AAU / Travel"><span>AAU / Travel</span></label>
-          <label class="qz__opt"><input type="radio" name="level" value="Prep / JUCO"><span>Prep / JUCO</span></label>
-          <label class="qz__opt"><input type="radio" name="level" value="D3 / D2"><span>D3 / D2</span></label>
-          <label class="qz__opt"><input type="radio" name="level" value="D1"><span>D1</span></label>
-        </div>
-      </section>
-      <section class="qz__step" data-label="Your info" hidden>
-        <p class="qz__count"></p><h2 class="qz__q">Where should I send your quote?</h2>
-        <label class="qz__field"><span>Your name</span><input class="qz__input" name="name" autocomplete="name" placeholder="Jordan Smith" required></label>
-        <label class="qz__field"><span>Phone or email</span><input class="qz__input" name="contact" autocomplete="tel" placeholder="(555) 555-5555" required></label>
-        <label class="qz__field"><span>Player and game <i>optional</i></span><input class="qz__input" name="details" autocomplete="off" placeholder="#21, Fri Jan 8 at Novi"></label>
-      </section>
-      <section class="qz__step qz__done" data-label="Done" hidden>
-        <div class="ok">✓</div>
-        <h2 class="qz__q" id="qzDoneTitle">You're on the board.</h2>
-        <p class="qz__hint" id="qzDoneHint">I'll reach out within 24 hours to lock in the date and send your quote.</p>
-        <dl class="qz__sum" id="qzSum"></dl>
-        <button class="qz__next" type="button" id="qzFinish">Back to the site</button>
-      </section>
-
-      <p class="qz__err" id="qzErr" aria-live="polite"></p>
-      <div class="qz__nav" id="qzNav">
-        <button class="qz__next" type="submit">Next <kbd>↵</kbd></button>
-        <button class="qz__back" type="button" id="qzBack">← Back</button>
+<!-- Message sheet: tap a package, the message is written for you, tap send -->
+<div class="qm" id="quiz" role="dialog" aria-modal="true" aria-labelledby="qmTitle" hidden>
+  <div class="qm__scrim" data-close></div>
+  <form class="qm__card" id="qmForm" novalidate>
+    <input type="hidden" name="access_key" value="cbd6a85a-3db1-4b46-b152-c742444db780">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+    <button class="qm__close" type="button" data-close aria-label="Close">×</button>
+    <div id="qmAsk">
+      <p class="qm__eyebrow">Message Ethan</p>
+      <h2 class="qm__title" id="qmTitle">What do you want?</h2>
+      <div class="qm__pkgs" role="radiogroup" aria-label="Package">
+        <label><input type="radio" name="package" value="free"><span>Free photo</span></label>
+        <label><input type="radio" name="package" value="game"><span>Game Pack · $45</span></label>
+        <label><input type="radio" name="package" value="clip"><span>Game Pack + Clip · $75</span></label>
+        <label><input type="radio" name="package" value="season"><span>End of Season Reel · $125</span></label>
+        <label><input type="radio" name="package" value="photos"><span>Photo Pack · $25</span></label>
       </div>
-      <p class="qz__fine" id="qzFine">Three quick steps. No payment to ask.</p>
-    </form>
-  </div>
+      <label class="qm__field"><span>Your message</span><textarea id="qmMsg" name="message" rows="5"></textarea></label>
+      <label class="qm__field"><span>Your Instagram or phone</span><input id="qmContact" name="contact" autocomplete="tel" placeholder="@yourname or (555) 555-5555" required></label>
+      <p class="qm__err" id="qmErr" aria-live="polite"></p>
+      <button class="pill pill--dark qm__send" type="submit" id="qmSend">Send to Ethan →</button>
+      <button class="qm__ig" type="button" id="qmIg">Or copy it and DM me on Instagram</button>
+    </div>
+    <div id="qmDone" hidden>
+      <div class="qm__ok">✓</div>
+      <h2 class="qm__title">Sent.</h2>
+      <p class="qm__hint" id="qmDoneHint">I'll message you back within 24 hours.</p>
+      <button class="pill pill--dark qm__send" type="button" data-close>Back to the site</button>
+    </div>
+  </form>
 </div>
 
 <script>
@@ -720,7 +693,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   stage.addEventListener('pointercancel', release);
   stage.addEventListener('click', (e) => { if (swallowClick) { e.stopPropagation(); swallowClick = false; } }, true);
   addEventListener('keydown', (e) => {
-    if (document.querySelector('.qz.is-open') || !inView || !/^Arrow(Left|Right)$/.test(e.key) || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if (document.querySelector('.qm:not([hidden])') || !inView || !/^Arrow(Left|Right)$/.test(e.key) || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
     go(active + (e.key === 'ArrowRight' ? 1 : -1));
   });
   soundBtn.addEventListener('click', () => { soundOn = !soundOn; syncSound(); if (video(active).paused) play(); });
@@ -750,54 +723,75 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   layout(); syncSound(); play();
 })();
 
-/* ---------- booking quiz ---------- */
+/* ---------- message sheet: tap a package, the message is written for you, tap send ---------- */
 (() => {
-  const quiz = document.getElementById('quiz');
-  const form = document.getElementById('qzForm');
-  const steps = [...form.querySelectorAll('.qz__step')];
-  const questions = steps.length - 1; // last step is the confirmation
-  const progress = document.getElementById('qzProgress');
-  const err = document.getElementById('qzErr');
-  const nav = document.getElementById('qzNav');
-  const fine = document.getElementById('qzFine');
-  const back = document.getElementById('qzBack');
-  const nextBtn = nav.querySelector('.qz__next');
-  const REELS = { player: 'Hype Video, one player', team: 'Hype Video, whole team', recruit: 'Recruiting Reel', graphic: 'Player Graphic' };
-  let at = 0, lastFocus = null;
+  const sheet = document.getElementById('quiz');
+  const form = document.getElementById('qmForm');
+  const msg = document.getElementById('qmMsg');
+  const contact = document.getElementById('qmContact');
+  const err = document.getElementById('qmErr');
+  const send = document.getElementById('qmSend');
+  const ask = document.getElementById('qmAsk');
+  const done = document.getElementById('qmDone');
+  const igBtn = document.getElementById('qmIg');
+  const IG_DM = 'https://ig.me/m/ethan_long_media';
+  const PKGS = {
+    free: { name: 'Free photo' },
+    game: { name: 'Game Pack', price: '$45' },
+    clip: { name: 'Game Pack + Clip', price: '$75' },
+    season: { name: 'End of Season Reel', price: '$125' },
+    photos: { name: 'Photo Pack', price: '$25' },
+  };
+  const DETAILS = '\nName: \nTeam and jersey #: \nGame: ';
+  const text = (k) => k === 'free'
+    ? "Hey Ethan, I'd like my free tagged photo. I just followed you." + DETAILS
+    : `Hey Ethan, I want the ${PKGS[k].name} (${PKGS[k].price}).` + DETAILS;
+  let edited = false, lastFocus = null;
 
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function pick(k) {
+    const r = form.querySelector(`input[name=package][value="${k}"]`);
+    if (r) r.checked = true;
+    if (!edited) msg.value = text(k);
+  }
+  msg.addEventListener('input', () => { edited = true; });
+  form.addEventListener('change', (e) => { if (e.target.name === 'package') { edited = false; pick(e.target.value); } });
 
-  function show(i) {
-    at = i;
-    steps.forEach((s, n) => (s.hidden = n !== i));
-    const done = i === questions;
-    nav.hidden = fine.hidden = done;
-    back.hidden = i === 0;
-    err.textContent = '';
-    progress.style.width = `${(Math.min(i + 1, questions) / questions) * 100}%`;
-    if (!done) steps[i].querySelector('.qz__count').textContent = `${i + 1} of ${questions} · ${steps[i].dataset.label}`;
-    const last = i === questions - 1;
-    nextBtn.innerHTML = last ? 'Get my quote <kbd>↵</kbd>' : 'Next <kbd>↵</kbd>';
-    fine.textContent = last ? "I'll reply within 24 hours with your quote. No spam, no payment." : 'Three quick steps. No payment to ask.';
-    const field = steps[i].querySelector('input:not([type=radio])') || steps[i].querySelector('input:checked') || steps[i].querySelector('input');
-    setTimeout(() => field && field.focus({ preventScroll: true }), 60);
+  function open(k) {
+    lastFocus = document.activeElement;
+    form.reset(); edited = false; err.textContent = '';
+    ask.hidden = false; done.hidden = true;
+    send.disabled = false; send.textContent = 'Send to Ethan →';
+    igBtn.textContent = 'Or copy it and DM me on Instagram';
+    pick(PKGS[k] ? k : 'game');
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => contact.focus({ preventScroll: true }), 80);
+  }
+  function close() {
+    sheet.hidden = true;
+    document.body.style.overflow = '';
+    lastFocus && lastFocus.focus({ preventScroll: true });
   }
 
-  function valid(i) {
-    const s = steps[i];
-    const radios = s.querySelectorAll('input[type=radio]');
-    if (radios.length && !s.querySelector('input:checked')) { err.textContent = 'Pick one to keep going.'; return false; }
-    const req = [...s.querySelectorAll('input[required]')].find((inp) => !inp.value.trim());
-    if (req) { err.textContent = 'Fill this in to keep going.'; req.focus(); return false; }
-    return true;
-  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href="#book"]');
+    if (a) { e.preventDefault(); open(a.dataset.pkg); return; }
+    if (e.target.closest('[data-close]') && !sheet.hidden) close();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) close(); });
 
-  /* Bookings go straight to the inbox through Web3Forms, same as the old site.
-     A lost inquiry is a lost booking: retry three times, and if it still fails,
-     keep it on the device and try again on the next visit. */
+  // Instagram can't take a pre-written message, so copy it and open the DM; they paste and send.
+  igBtn.addEventListener('click', () => {
+    const go = () => { window.open(IG_DM, '_blank', 'noopener'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg.value).then(() => { igBtn.textContent = 'Copied. Paste it in the DM.'; go(); }, go);
+    } else go();
+  });
+
+  /* Messages go straight to the inbox through Web3Forms. A lost message is a lost sale:
+     retry three times, and if it still fails, keep it on the device and try again next visit. */
   const W3_ENDPOINT = 'https://api.web3forms.com/submit';
   const QUEUE_KEY = 'elm_unsent_enquiries';
-
   async function post(payload) {
     const res = await fetch(W3_ENDPOINT, {
       method: 'POST',
@@ -810,7 +804,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   async function postWithRetry(payload, tries = 3) {
     for (let i = 0; i < tries; i++) {
       try { return await post(payload); }
-      catch (err) { if (i === tries - 1) throw err; await new Promise((r) => setTimeout(r, 700 * 2 ** i)); }
+      catch (e) { if (i === tries - 1) throw e; await new Promise((r) => setTimeout(r, 700 * 2 ** i)); }
     }
   }
   const readQueue = () => { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; } };
@@ -824,66 +818,22 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     writeQueue(keep);
   })();
 
-  async function finish() {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
-    const payload = { ...d, subject: `Booking — ${d.name} (${d.reel || 'Not sure yet'})`, from_name: 'Ethan Long Media website' };
-    if (/@/.test(d.contact || '')) payload.email = d.contact.trim();
-    nextBtn.disabled = true;
-    nextBtn.textContent = 'Sending…';
+    if (!d.contact.trim()) { err.textContent = 'Add your Instagram or phone so I can reply.'; contact.focus(); return; }
+    if (!d.message.trim()) { err.textContent = 'Write a quick message first.'; msg.focus(); return; }
+    const pkg = (PKGS[d.package] || {}).name || 'Message';
+    const payload = { ...d, package: pkg, subject: `${pkg} — ${d.contact.trim()}`, from_name: 'Ethan Long Media website' };
+    if (/@.+\./.test(d.contact)) payload.email = d.contact.trim();
+    send.disabled = true; send.textContent = 'Sending…';
     let sent = true;
     try { await postWithRetry(payload); }
-    catch (err) { sent = false; writeQueue([...readQueue(), { payload, ts: Date.now() }]); }
-    nextBtn.disabled = false;
-    document.getElementById('qzDoneHint').innerHTML = sent
-      ? "I'll reach out within 24 hours to lock in the date and send your quote."
-      : 'Your connection dropped, so this is saved and will send next time you visit. To be safe, email me at <a href="mailto:ethanlongmedia@gmail.com" style="color:#A391FF">ethanlongmedia@gmail.com</a>.';
-    const first = (d.name || '').trim().split(' ')[0];
-    document.getElementById('qzDoneTitle').textContent = `You're on the board${first ? ', ' + first : ''}.`;
-    document.getElementById('qzSum').innerHTML = [['Package', d.reel], ['Level', d.level], ['Player and game', d.details || 'TBD'], ['Reach you at', d.contact]]
-      .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v || '—')}</dd></div>`).join('');
-    show(questions);
-  }
-
-  function open(preset = {}) {
-    if (at === questions) form.reset();
-    if (preset.reel && REELS[preset.reel]) form.querySelector(`input[name=reel][value="${REELS[preset.reel]}"]`).checked = true;
-    lastFocus = document.activeElement;
-    quiz.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    // Came from a package button: the reel is already picked, so start at the level question.
-    const startAt = at === questions || at === 0 ? (preset.reel && REELS[preset.reel] ? 1 : 0) : at;
-    show(startAt);
-  }
-  function close() {
-    quiz.classList.remove('is-open');
-    document.body.style.overflow = '';
-    if (at === questions) { form.reset(); at = 0; }
-    lastFocus && lastFocus.focus({ preventScroll: true });
-  }
-
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href="#book"]');
-    if (!a) return;
-    e.preventDefault();
-    open({ reel: a.dataset.reel });
-  });
-  document.getElementById('qzClose').addEventListener('click', close);
-  document.getElementById('qzFinish').addEventListener('click', close);
-  back.addEventListener('click', () => show(Math.max(0, at - 1)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && quiz.classList.contains('is-open')) close(); });
-
-  // One tap on an answer moves you on, even if it's the answer you'd already picked.
-  let nextTimer = 0;
-  form.addEventListener('click', (e) => {
-    if (e.target.type !== 'radio') return;
-    err.textContent = '';
-    clearTimeout(nextTimer);
-    nextTimer = setTimeout(() => show(at + 1), 260);
-  });
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!valid(at)) return;
-    if (at < questions - 1) show(at + 1); else finish();
+    catch (x) { sent = false; writeQueue([...readQueue(), { payload, ts: Date.now() }]); }
+    document.getElementById('qmDoneHint').innerHTML = sent
+      ? "I'll message you back within 24 hours."
+      : 'Your connection dropped, so this is saved and will send next time you visit. To be safe, DM me on Instagram or email <a href="mailto:ethanlongmedia@gmail.com" style="color:#5B3DF5">ethanlongmedia@gmail.com</a>.';
+    ask.hidden = true; done.hidden = false;
   });
 })();
 
