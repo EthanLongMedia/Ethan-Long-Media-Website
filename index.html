@@ -438,25 +438,25 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
             <span class="tier__desc">One tagged photo from your game. Follow me and I send you the clean version.</span>
             <span class="tier__price">Free</span>
           </a>
+          <a href="#book" data-pkg="photos" class="tier">
+            <span class="tier__name">Game Pack</span>
+            <span class="tier__desc">5–10 photos from your game.</span>
+            <span class="tier__price">$25<small>per game</small></span>
+          </a>
           <a href="#book" data-pkg="game" class="tier tier--main">
-            <span class="tier__name">Game Pack <i>Best value</i></span>
-            <span class="tier__desc">10 photos from your game, plus a custom player graphic.</span>
+            <span class="tier__name">Game Pack + Graphic <i>Best value</i></span>
+            <span class="tier__desc">Your game photos, plus a custom player graphic.</span>
             <span class="tier__price">$45<small>per game</small></span>
           </a>
           <a href="#book" data-pkg="clip" class="tier">
-            <span class="tier__name">Game Pack + Clip</span>
-            <span class="tier__desc">Everything in the Game Pack, plus a 30–45 sec highlight clip.</span>
+            <span class="tier__name">Game Pack + Highlight</span>
+            <span class="tier__desc">Photos and the graphic, plus a 30–45 sec highlight video.</span>
             <span class="tier__price">$75<small>per game</small></span>
           </a>
           <a href="#book" data-pkg="season" class="tier">
             <span class="tier__name">End of Season Reel</span>
             <span class="tier__desc">Every game I filmed you, cut into one reel after the season.</span>
             <span class="tier__price">$125<small>per season</small></span>
-          </a>
-          <a href="#book" data-pkg="photos" class="tier tier--small">
-            <span class="tier__name">Photo Pack</span>
-            <span class="tier__desc">5 photos from your game.</span>
-            <span class="tier__price">$25<small>per game</small></span>
           </a>
         </div>
       </div>
@@ -525,10 +525,10 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
       <h2 class="qm__title" id="qmTitle">What do you want?</h2>
       <div class="qm__pkgs" role="radiogroup" aria-label="Package">
         <label><input type="radio" name="package" value="free"><span>Free photo</span></label>
-        <label><input type="radio" name="package" value="game"><span>Game Pack · $45</span></label>
-        <label><input type="radio" name="package" value="clip"><span>Game Pack + Clip · $75</span></label>
+        <label><input type="radio" name="package" value="photos"><span>Game Pack · $25</span></label>
+        <label><input type="radio" name="package" value="game"><span>+ Graphic · $45</span></label>
+        <label><input type="radio" name="package" value="clip"><span>+ Highlight · $75</span></label>
         <label><input type="radio" name="package" value="season"><span>End of Season Reel · $125</span></label>
-        <label><input type="radio" name="package" value="photos"><span>Photo Pack · $25</span></label>
       </div>
       <label class="qm__field"><span>Your message</span><textarea id="qmMsg" name="message" rows="5"></textarea></label>
       <label class="qm__field"><span>Your Instagram or phone</span><input id="qmContact" name="contact" autocomplete="tel" placeholder="@yourname or (555) 555-5555" required></label>
@@ -746,10 +746,10 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   const IG_DM = 'https://ig.me/m/ethan_long_media';
   const PKGS = {
     free: { name: 'Free photo' },
-    game: { name: 'Game Pack', price: '$45' },
-    clip: { name: 'Game Pack + Clip', price: '$75' },
+    photos: { name: 'Game Pack', price: '$25' },
+    game: { name: 'Game Pack + Graphic', price: '$45' },
+    clip: { name: 'Game Pack + Highlight', price: '$75' },
     season: { name: 'End of Season Reel', price: '$125' },
-    photos: { name: 'Photo Pack', price: '$25' },
   };
   const DETAILS = '\nName: \nTeam and jersey #: \nGame: ';
   const text = (k) => k === 'free'
