@@ -3,7 +3,7 @@
 Portfolio site for a basketball videographer in mid-Michigan. Single static page,
 no build step, no dependencies to install — open `index.html` and it runs.
 
-**Live:** _(add your URL once deployed)_
+**Live:** <https://ethanlongmedia.com>
 
 ---
 
@@ -74,7 +74,7 @@ until this is done a shared link shows no card.
 
 | What | Where |
 |---|---|
-| Prices | `.price-grid` — three `.tier` blocks |
+| Prices | the `.tiers` list in How it works, the `.plans` cards, and the first step of the booking quiz |
 | Stats | `data-count` attributes in the proof section |
 | Turnaround | search `72 hours` |
 | Email | search `ethanlongmedia@gmail.com` |
