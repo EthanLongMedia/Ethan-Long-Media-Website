@@ -24,7 +24,8 @@
   --bg: #F6F4EF; --white: #FFFFFF; --ink: #111113; --body: #4A4A52; --muted: #71717A; --nav-muted: #A1A1AA;
   --line: rgba(17,17,19,.09); --accent: #5B3DF5; --accent-soft: #A391FF; --dark: #111113; --green: #22C55E;
   --wrap: 980px; --gutter: clamp(16px, 4vw, 32px);
-  --pw: clamp(200px, calc((var(--vh, 100svh) - 316px) / 2.184), 330px); /* phone width: headline + phones fill the first screen */
+  --pw: clamp(200px, calc((var(--vh, 100svh) - 316px) / 1.7265), 330px); /* phone width: headline + phones fill the first screen */
+  --ph: calc(var(--pw) * 1.7265 - 4.67px); /* phone height: its screen is exactly 9:16, the shape of every reel, so nothing is cropped or boxed */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 a, button, label, input { touch-action: manipulation; } /* taps fire right away, never held for a double-tap zoom */
@@ -110,9 +111,9 @@ html.intro-run .reel-nav { transition-delay: .95s; }
 
 /* phones */
 .stage { position: relative; overflow-x: clip; }
-.phones { position: relative; height: calc(var(--pw) * 2.184 + 70px); max-width: 1100px; margin: 0 auto; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.phones { position: relative; height: calc(var(--ph) + 70px); max-width: 1100px; margin: 0 auto; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .phone {
-  position: absolute; left: 50%; top: 0; width: var(--pw); aspect-ratio: 245 / 535;
+  position: absolute; left: 50%; top: 0; width: var(--pw); height: var(--ph);
   padding: 3px; border-radius: calc(var(--pw) * .17); background: #1B1B1E;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 50px 80px -40px rgba(17,17,19,.6), 0 22px 36px -22px rgba(17,17,19,.45);
   transform: translateX(-50%); transform-origin: 50% 80%; will-change: transform;
@@ -153,10 +154,10 @@ html.intro-run .reel-nav { transition-delay: .95s; }
 
 @media (max-width: 720px) {
   /* the whole hero fits the first screen, with room left for browser toolbars that sit over the page */
-  :root { --pw: clamp(190px, min(72vw, calc((var(--vh, 100svh) - 296px) / 2.184)), 290px); }
+  :root { --pw: clamp(190px, min(72vw, calc((var(--vh, 100svh) - 296px) / 1.7265)), 290px); }
   .hero { padding-top: calc(84px + var(--lift, 0px)); min-height: calc(var(--vh, 100svh) + var(--lift, 0px)); } /* cream fills the screen, even in Instagram's browser */
   .hero-title { margin-bottom: 14px; }
-  .phones { height: calc(var(--pw) * 2.184 + 16px); }
+  .phones { height: calc(var(--ph) + 16px); }
   .reel-nav { margin-top: 4px; }
   /* one reel on screen; the others wait just off each side in a looping row and slide in on a swipe */
   .phones { --step: calc(50vw + var(--pw) / 2 + 24px); }
@@ -220,14 +221,15 @@ h2 { margin-top: 14px; font-size: clamp(34px, 5vw, 52px); font-weight: 600; line
 .how2__photo { overflow: hidden; aspect-ratio: 4 / 5; border-radius: 22px; background: #2A1A20; box-shadow: 0 40px 70px -40px rgba(17,17,19,.5); }
 .how2__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .how2 h2 { margin-top: 12px; }
-.how2__steps { list-style: none; margin-top: 36px; border-top: 1px solid var(--line); }
-.how2__steps li { display: grid; grid-template-columns: 56px 1fr; gap: 4px 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.how2__head { margin-top: 40px; }
+.how2__steps { list-style: none; margin-top: 12px; border-top: 1px solid var(--line); }
+.how2__steps li { display: grid; grid-template-columns: 56px 1fr; gap: 2px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .how2__steps .n { grid-row: span 2; font-size: 15px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 4px; }
-.how2__steps b { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.how2__steps b { font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
 .how2__steps span { font-size: 16px; color: var(--body); }
 .how2 .pill { margin-top: 28px; }
 /* packages: three rows under the steps, each opens booking */
-.tiers { margin-top: 34px; }
+.tiers { margin-top: 30px; }
 .tiers__head { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .tier { display: grid; grid-template-columns: 1fr auto; gap: 2px 18px; align-items: center; margin-top: 10px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); transition: transform .2s, box-shadow .2s, border-color .2s; }
 @media (hover: hover) { .tier:hover { transform: translateY(-1px); border-color: rgba(91,61,245,.45); box-shadow: 0 14px 30px -18px rgba(17,17,19,.35); } }
@@ -237,6 +239,10 @@ h2 { margin-top: 14px; font-size: clamp(34px, 5vw, 52px); font-weight: 600; line
 .tier__desc { grid-column: 1; font-size: 14px; line-height: 1.45; color: var(--body); }
 .tier__price { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: -.03em; }
 .tier__price small { display: block; margin-top: 5px; font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.tiers__terms { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 13.5px; color: var(--body); }
+.tiers__terms li { position: relative; padding-left: 16px; }
+.tiers__terms li::before { content: ''; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.how2__fine { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .tier--main { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 @media (hover: hover) { .tier--main:hover { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), 0 14px 30px -18px rgba(91,61,245,.55); } }
 @media (max-width: 860px) {
@@ -245,67 +251,6 @@ h2 { margin-top: 14px; font-size: clamp(34px, 5vw, 52px); font-weight: 600; line
   .how2__photo img { object-position: 50% 55%; }
   .how2__steps li { grid-template-columns: 36px 1fr; }
 }
-
-/* offer */
-.offer { background: var(--dark); color: #fff; }
-.offer .eyebrow { color: var(--nav-muted); }
-.offer h2 .hl { color: var(--accent-soft); }
-.offer .sec-head > p { color: #B4B4BC; }
-.plans { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 16px; align-items: stretch; padding-block: 24px; }
-.plan { position: relative; display: flex; flex-direction: column; padding: 28px; border: 1px solid #26262B; border-radius: 18px; background: rgba(25,25,28,.94); }
-/* Featured card is wider and sticks out 24px above and below the side cards. */
-.plan.is-featured { margin: -24px 0; padding: 40px 30px 32px; border: 1px solid #7B61FF; background: rgba(34,31,48,.98); box-shadow: inset 0 0 0 1px #7B61FF, 0 34px 80px -34px rgba(112,76,255,.75); }
-.plan__flag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
-.plan__for { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--nav-muted); }
-.plan h3 { margin-top: 6px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
-.plan__big { display: flex; align-items: baseline; gap: 10px; margin-top: 18px; }
-.plan__big b { font-size: 52px; font-weight: 600; line-height: 1; letter-spacing: -.04em; }
-.plan__big span { font-size: 14px; color: var(--nav-muted); }
-.plan__big sup { align-self: flex-start; margin: 4px -6px 0 0; font-size: 22px; font-weight: 600; line-height: 1; color: #C4C4CC; }
-.plan__promise { margin-top: auto; margin-bottom: 16px; padding: 12px 14px; border: 1px solid rgba(34,197,94,.28); border-radius: 12px; background: rgba(34,197,94,.08); font-size: 13px; line-height: 1.45; color: #C4C4CC; }
-.plan__promise b { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 600; color: #86EFAC; }
-.plan__promise + .pill { margin-top: 0; }
-.plan__sub { margin-top: 10px; font-size: 13px; color: var(--nav-muted); }
-.plan__sub strong { color: var(--accent-soft); font-weight: 600; }
-.plan__lead { margin-top: 20px; font-size: 14px; font-weight: 600; }
-.plan ul { list-style: none; display: flex; flex-direction: column; gap: 11px; margin: 16px 0 28px; font-size: 14px; line-height: 1.45; color: #D4D4D8; }
-.plan li { position: relative; padding-left: 27px; }
-.plan li::before { content: '✓'; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: rgba(255,255,255,.08); color: #D4D4D8; font-size: 10px; font-weight: 700; }
-.plan.is-featured li::before { background: var(--accent); color: #fff; }
-.plan li strong { color: #fff; font-weight: 600; }
-.plan .pill { width: 100%; height: 52px; margin-top: auto; font-size: 17px; }
-.plan__fine { margin-top: 10px; font-size: 12px; text-align: center; color: #8B8B95; }
-/* pricing podium: travel | price | guarantee */
-.plans--podium { grid-template-columns: 1fr 1.15fr 1fr; }
-/* price card centered like the side cards */
-.plans--podium .plan.is-featured { align-items: center; text-align: center; }
-.plans--podium .plan.is-featured .plan__big { justify-content: center; flex-wrap: wrap; row-gap: 6px; }
-.plans--podium .plan.is-featured .plan__big span { flex-basis: 100%; text-align: center; }
-/* the $ hangs off the left so the number itself sits dead center */
-.plan__big b { position: relative; }
-.plan__big b sup { position: absolute; right: 100%; top: 5px; margin: 0 4px 0 0; }
-/* centered caps: cancel the letter-spacing after the last letter so they center optically */
-.plans--podium .plan.is-featured .plan__for { padding-left: .12em; }
-.plan__flag { padding-left: calc(12px + .08em); }
-.side__eyebrow::after { margin-left: -.2em; }
-.side__stats span { padding-left: .06em; }
-.plans--podium .plan.is-featured ul { text-align: left; }
-.plans--podium .plan.is-featured .pill { align-self: stretch; }
-.plan--side { align-items: center; justify-content: space-between; gap: 28px; padding: 40px 28px 30px; text-align: center; background: radial-gradient(120% 60% at 50% 0%, rgba(123,97,255,.12), transparent 70%), rgba(25,25,28,.94); }
-.side__icon { flex: none; display: grid; place-items: center; width: 84px; height: 84px; border: 1px solid rgba(163,145,255,.45); border-radius: 50%; color: var(--accent-soft); background: rgba(123,97,255,.06); box-shadow: 0 0 40px -12px rgba(123,97,255,.6); }
-.side__mid { display: flex; flex-direction: column; align-items: center; }
-.side__eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-soft); }
-.side__eyebrow::before, .side__eyebrow::after { content: ''; width: 18px; height: 1px; background: var(--accent-soft); }
-.side__title { margin-top: 14px; font-size: clamp(20px, 2.3vw, 26px); font-weight: 800; line-height: 1.1; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; color: #F4F1EA; }
-.side__title span { color: #8E78F0; }
-.side__body { max-width: 230px; min-height: calc(1.6em * 2); margin-top: 14px; font-size: 14px; line-height: 1.6; color: #9C9CA6; }
-.side__stats { display: grid; grid-template-columns: 1fr 1fr; width: 100%; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.08); }
-.side__stats div + div { border-left: 1px solid rgba(255,255,255,.08); }
-.side__stats b { display: block; font-size: 18px; font-weight: 700; letter-spacing: -.01em; color: #fff; }
-.side__stats span { display: block; margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8B8B95; }
-@media (max-width: 900px) { .plans--podium .plan.is-featured { order: -1; } }
-@media (max-width: 900px) { .plans { grid-template-columns: 1fr; gap: 26px; } .plans { padding-block: 0; } .plan.is-featured { margin: 0; } .includes__row { grid-template-columns: 1fr; } .includes__row ul { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 480px) { .includes__row ul { grid-template-columns: 1fr; } }
 
 footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: center; padding: 8px var(--gutter) 40px; }
 @media (hover: hover) { footer a:hover { color: #fff; } }
@@ -439,9 +384,9 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   <div class="nav__inner">
     <a href="#top" class="logo"><span class="logo__name">Ethan Long <em>Media</em></span></a>
     <nav class="nav-links">
-      <a href="#reels">Programs</a>
+      <a href="#pricing">Pricing</a>
       <a href="#how">How it works</a>
-      <a href="#packages">Pricing</a>
+      <a href="#reels">Programs</a>
     </nav>
     <a href="#book" class="nav-cta">Book my reel <span aria-hidden="true">→</span></a>
   </div>
@@ -455,7 +400,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
         <div class="phone" data-title="Michigan at CMU" data-kind="Game reel">
           <div class="phone__screen"><span class="phone__notch"></span>
             <div class="phone__display">
-              <video src="media/reel-michigan.mp4?v=2" poster="media/reel-michigan.jpg?v=2" muted playsinline preload="auto"></video>
+              <video src="media/reel-michigan.mp4?v=3" poster="media/reel-michigan.jpg?v=3" muted playsinline preload="auto"></video>
               <div class="phone__ui"><small>Division 1</small><b>Michigan at CMU</b><div class="phone__bar"><i></i></div></div>
             </div>
           </div>
@@ -485,6 +430,48 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
       </div>
     </div>
   </section>
+
+  <section class="sec" id="pricing">
+    <div class="wrap how2">
+      <div class="how2__photo reveal"><img src="media/ethan-desk.jpg" width="1080" height="1920" alt="Ethan Long at his desk with his camera" loading="lazy"></div>
+      <div class="reveal">
+        <p class="eyebrow">Pricing</p>
+        <h2>Pick your package.<br><span class="hl">Book it in a minute.</span></h2>
+        <div class="tiers">
+          <a href="#book" data-reel="graphic" class="tier">
+            <span class="tier__name">Player Graphic</span>
+            <span class="tier__desc">A custom graphic of you, with videos that follow it.</span>
+            <span class="tier__price">$50<small>per player</small></span>
+          </a>
+          <a href="#book" class="tier tier--main">
+            <span class="tier__name">Hype Video <i>Every level</i></span>
+            <span class="tier__desc">The whole game filmed courtside, cut to 30–60 sec. Vertical and full-size, back in 72 hours.</span>
+            <span class="tier__price">$100<small>per game</small></span>
+          </a>
+          <a href="#book" data-reel="recruit" class="tier">
+            <span class="tier__name">Recruiting Reel</span>
+            <span class="tier__desc">A 60–90 sec reel for coaches, vertical and full-size.</span>
+            <span class="tier__price">$150<small>per player</small></span>
+          </a>
+          <ul class="tiers__terms">
+            <li>Same price, middle school to D1</li>
+            <li>Free travel within 30 miles</li>
+            <li>1 free revision</li>
+            <li>No payment to book</li>
+          </ul>
+        </div>
+        <p class="tiers__head how2__head" id="how">How it works</p>
+        <ol class="how2__steps">
+          <li><span class="n">01</span><b>Book your game</b><span>Tell me who, when and where.</span></li>
+          <li><span class="n">02</span><b>I film it</b><span>Courtside, from tip-off to the final horn.</span></li>
+          <li><span class="n">03</span><b>You post it</b><span>Your video lands on your phone, ready to post.</span></li>
+        </ol>
+        <a href="#book" class="pill pill--dark">Book my reel →</a>
+        <p class="how2__fine">Free to ask · I reply within 24 hours</p>
+      </div>
+    </div>
+  </section>
+
 
   <section class="sec climb-sec" id="reels">
     <div class="wrap">
@@ -520,86 +507,6 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
             <div class="step__txt"><span class="step__lvl">Big Ten</span><b>Michigan</b></div>
           </li>
         </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="how">
-    <div class="wrap how2">
-      <div class="how2__photo reveal"><img src="media/ethan-desk.jpg" width="1080" height="1920" alt="Ethan Long at his desk with his camera" loading="lazy"></div>
-      <div class="reveal">
-        <p class="eyebrow">How it works</p>
-        <h2>Three steps.<br><span class="hl">That's it.</span></h2>
-        <ol class="how2__steps">
-          <li><span class="n">01</span><b>Book your game</b><span>Tell me who, when and where.</span></li>
-          <li><span class="n">02</span><b>I film it</b><span>Courtside, from tip-off to the final horn.</span></li>
-          <li><span class="n">03</span><b>You post it</b><span>Your video lands on your phone, ready to post.</span></li>
-        </ol>
-        <div class="tiers" aria-label="Packages">
-          <p class="tiers__head">Pick your package</p>
-          <a href="#book" data-reel="graphic" class="tier">
-            <span class="tier__name">Player Graphic</span>
-            <span class="tier__desc">A custom graphic of you, with videos that follow it.</span>
-            <span class="tier__price">$50<small>per player</small></span>
-          </a>
-          <a href="#book" class="tier tier--main">
-            <span class="tier__name">Hype Video <i>Every level</i></span>
-            <span class="tier__desc">Whole game filmed courtside, cut to music, back in 72 hours.</span>
-            <span class="tier__price">$100<small>per game</small></span>
-          </a>
-          <a href="#book" data-reel="recruit" class="tier">
-            <span class="tier__name">Recruiting Reel</span>
-            <span class="tier__desc">A 60–90 sec reel for coaches, vertical and full-size.</span>
-            <span class="tier__price">$150<small>per player</small></span>
-          </a>
-        </div>
-        <a href="#book" class="pill pill--dark">Book my reel →</a>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="sec offer" id="packages">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div><p class="eyebrow">Pricing</p><h2>One game, one price.<br><span class="hl">Book it in a minute.</span></h2></div>
-        <p>Every Hype Video is $100 per game, middle school to D1. Travel within 30 miles is free. No payment to book.</p>
-      </div>
-      <div class="plans plans--podium">
-        <article class="plan plan--side reveal">
-          <div class="side__icon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-          <div class="side__mid">
-            <p class="side__eyebrow">Travel</p>
-            <h3 class="side__title">Free travel<br>within<br><span>30 miles.</span></h3>
-            <p class="side__body">Anything farther is a flat fee I'll tell you before you book.</p>
-          </div>
-          <div class="side__stats"><div><b>0–30 mi</b><span>Free</span></div><div><b>30+ mi</b><span>Flat fee</span></div></div>
-        </article>
-        <article class="plan is-featured reveal">
-          <span class="plan__flag">ONE PRICE · EVERY LEVEL</span>
-          <p class="plan__for">For players &amp; teams</p>
-          <h3>Hype Video</h3>
-          <div class="plan__big"><b><sup>$</sup>100</b><span>per game</span></div>
-          <p class="plan__sub"><strong>One game, cut like the league.</strong> Built around one player or the whole team.</p>
-          <p class="plan__lead">What you get:</p>
-          <ul>
-            <li>I film the <strong>whole game</strong>, courtside</li>
-            <li>30–60 sec hype video, cut to music</li>
-            <li>Vertical cut for IG &amp; TikTok + full-size file</li>
-            <li>Delivered in <strong>72 hours</strong></li>
-          </ul>
-          <a href="#book" class="pill pill--light">Book my Hype Video →</a>
-          <p class="plan__fine">Free to ask · I reply within 24 hours</p>
-        </article>
-        <article class="plan plan--side reveal">
-          <div class="side__icon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></div>
-          <div class="side__mid">
-            <p class="side__eyebrow">My guarantee</p>
-            <h3 class="side__title">If the cut<br>isn't right,<br><span>I fix it.</span></h3>
-            <p class="side__body">Tell me what's off and I go back in and fix it. No charge.</p>
-          </div>
-          <div class="side__stats"><div><b>Video</b><span>1 free revision</span></div><div><b>Music</b><span>1 free revision</span></div></div>
-        </article>
       </div>
     </div>
   </section>
@@ -1043,7 +950,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
 /* ---------- nav: light glass over light sections, dark glass over dark ones ---------- */
 (() => {
   const nav = document.querySelector('.nav');
-  const darkSections = [...document.querySelectorAll('.climb-sec, .offer, footer')];
+  const darkSections = [...document.querySelectorAll('.climb-sec, footer')];
   let ticking = false;
   const update = () => {
     ticking = false;
