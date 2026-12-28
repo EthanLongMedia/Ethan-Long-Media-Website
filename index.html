@@ -194,6 +194,13 @@ h2 { margin-top: 14px; font-size: clamp(34px, 5vw, 52px); font-weight: 600; line
 .step__txt { height: 58px; margin-top: 16px; }
 .step__lvl { display: block; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--nav-muted); }
 .step--top .step__lvl { color: var(--accent-soft); }
+/* the media and agency names under the climb, set as a quiet wordmark row */
+.also { position: relative; margin-top: clamp(56px, 8vw, 88px); padding-top: 28px; border-top: 1px solid rgba(255,255,255,.08); text-align: center; }
+.also__head { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--nav-muted); }
+.also__list { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px clamp(28px, 6vw, 72px); margin-top: 18px; }
+.also__list li { display: flex; align-items: baseline; gap: 8px; }
+.also__list b { font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.02em; color: #fff; }
+.also__list span { font-size: 13px; font-weight: 500; color: var(--accent-soft); }
 .step__txt b { display: block; margin-top: 4px; font-size: 15px; font-weight: 600; line-height: 1.25; }
 @media (max-width: 760px) {
   /* phones: a ladder from Gaels United down to D1; the line climbs as you scroll and lights each program it reaches */
@@ -497,6 +504,14 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
             <div class="step__txt"><span class="step__lvl">Big Ten</span><b>Michigan</b></div>
           </li>
         </ol>
+      </div>
+      <div class="also reveal">
+        <p class="also__head">Also filmed for</p>
+        <ul class="also__list">
+          <li><b>THRILL</b><span>Sports &amp; Entertainment</span></li>
+          <li><b>MAC</b><span>Basketball Network</span></li>
+          <li><b>FloCollege</b><span>Highlights</span></li>
+        </ul>
       </div>
     </div>
   </section>
