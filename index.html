@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethan Long Media — Basketball film that gets players seen</title>
-<meta name="description" content="Basketball hype videos for players and teams, middle school to D1, in Mid-Michigan. I film the whole game courtside and deliver in 72 hours. $100 per game.">
+<meta name="description" content="Basketball hype videos, recruiting reels and player graphics for players and teams in Mid-Michigan, middle school to D1. Hype videos are $100 per game, filmed courtside and back in 72 hours.">
 <link rel="canonical" href="https://ethanlongmedia.com/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -12,9 +12,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ethan Long Media">
 <meta property="og:title" content="Ethan Long Media — Basketball film that gets players seen">
-<meta property="og:description" content="Basketball hype videos for players and teams, middle school to D1, in Mid-Michigan. I film the whole game courtside and deliver in 72 hours. $100 per game.">
+<meta property="og:description" content="Basketball hype videos, recruiting reels and player graphics for players and teams in Mid-Michigan, middle school to D1. Hype videos are $100 per game, filmed courtside and back in 72 hours.">
 <meta property="og:image" content="https://ethanlongmedia.com/assets/social/og.jpg">
 <meta property="og:url" content="https://ethanlongmedia.com/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -181,13 +182,14 @@ h2 { margin-top: 14px; font-size: clamp(34px, 5vw, 52px); font-weight: 600; line
 .climb { position: relative; }
 .climb__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .climb__line line { stroke: url(#climbGrad); stroke-width: 2; stroke-linecap: round; transition: stroke-dashoffset 1.6s cubic-bezier(.45,0,.2,1); }
-.climb__steps { position: relative; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: end; }
+.climb__steps { position: relative; list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; align-items: end; }
 .step { --rise: 34px; display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: calc(var(--i) * var(--rise)); opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s cubic-bezier(.2,.75,.2,1); transition-delay: calc(var(--i) * 110ms + 150ms); }
 .climb.is-in .step { opacity: 1; transform: none; }
 .step__stop { position: relative; display: grid; place-items: center; width: min(124px, 100%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #1E1E22, #0F0F11 70%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 20px 40px -20px rgba(0,0,0,.9); }
 .step__stop img { width: 64%; height: 64%; object-fit: contain; }
 .step__stop img.is-wordmark { width: 80%; }
 .step__stop img.is-badge { width: 90%; height: 90%; }
+.step__mark { font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: #fff; }
 .step--top .step__stop { box-shadow: inset 0 0 0 1.5px var(--accent-soft), 0 0 50px -6px rgba(123,97,255,.65); }
 .step__txt { height: 58px; margin-top: 16px; }
 .step__lvl { display: block; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--nav-muted); }
@@ -209,6 +211,9 @@ h2 { margin-top: 14px; font-size: clamp(34px, 5vw, 52px); font-weight: 600; line
   .climb .step:not(.is-lit) .step__stop { transform: scale(.84); }
   .climb .step__stop img { transition: filter .6s ease, opacity .6s ease; }
   .climb .step:not(.is-lit) .step__stop img { opacity: .3; filter: grayscale(1); }
+  .climb .step__mark { transition: opacity .6s ease; }
+  .climb .step:not(.is-lit) .step__mark { opacity: .3; }
+  .step__mark { font-size: 13px; }
   .climb .step__txt { transition: transform .7s cubic-bezier(.2,.75,.2,1), opacity .6s ease; }
   .climb .step:not(.is-lit) .step__txt { opacity: .28; transform: translateX(-10px); }
   .climb .step--top:not(.is-lit) .step__stop { box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 20px 40px -20px rgba(0,0,0,.9); }
@@ -217,18 +222,31 @@ h2 { margin-top: 14px; font-size: clamp(34px, 5vw, 52px); font-weight: 600; line
 /* how it works: photo + three plain steps */
 .how2 { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 6vw, 80px); align-items: center; }
 .how2__photo { overflow: hidden; aspect-ratio: 4 / 5; border-radius: 22px; background: #2A1A20; box-shadow: 0 40px 70px -40px rgba(17,17,19,.5); }
-.how2__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.how2__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .how2 h2 { margin-top: 12px; }
 .how2__steps { list-style: none; margin-top: 36px; border-top: 1px solid var(--line); }
 .how2__steps li { display: grid; grid-template-columns: 56px 1fr; gap: 4px 16px; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .how2__steps .n { grid-row: span 2; font-size: 15px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 4px; }
 .how2__steps b { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
 .how2__steps span { font-size: 16px; color: var(--body); }
-.how2 .pill { margin-top: 32px; }
+.how2 .pill { margin-top: 28px; }
+/* packages: three rows under the steps, each opens booking */
+.tiers { margin-top: 34px; }
+.tiers__head { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tier { display: grid; grid-template-columns: 1fr auto; gap: 2px 18px; align-items: center; margin-top: 10px; padding: 15px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); transition: transform .2s, box-shadow .2s, border-color .2s; }
+@media (hover: hover) { .tier:hover { transform: translateY(-1px); border-color: rgba(91,61,245,.45); box-shadow: 0 14px 30px -18px rgba(17,17,19,.35); } }
+.tier:active { transform: scale(.99); }
+.tier__name { font-size: 18px; font-weight: 600; letter-spacing: -.015em; }
+.tier__name i { margin-left: 6px; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: #fff; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: 2px; }
+.tier__desc { grid-column: 1; font-size: 14px; line-height: 1.45; color: var(--body); }
+.tier__price { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: -.03em; }
+.tier__price small { display: block; margin-top: 5px; font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.tier--main { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (hover: hover) { .tier--main:hover { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), 0 14px 30px -18px rgba(91,61,245,.55); } }
 @media (max-width: 860px) {
   .how2 { grid-template-columns: 1fr; }
-  .how2__photo { aspect-ratio: 4 / 3; }
-  .how2__photo img { object-position: 50% 58%; }
+  .how2__photo { aspect-ratio: 1 / 1; }
+  .how2__photo img { object-position: 50% 55%; }
   .how2__steps li { grid-template-columns: 36px 1fr; }
 }
 
@@ -497,7 +515,12 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
             <div class="step__stop"><img src="media/logos/northwood.png" alt="Northwood Timberwolves"></div>
             <div class="step__txt"><span class="step__lvl">Division 2</span><b>Northwood</b></div>
           </li>
-          <li class="step step--top" style="--i:4">
+          <li class="step" style="--i:4">
+            <!-- swap in the official Block M as media/logos/michigan.svg (or .png) and replace this span with an <img> -->
+            <div class="step__stop"><span class="step__mark">Michigan</span></div>
+            <div class="step__txt"><span class="step__lvl">Division 1</span><b>Michigan</b></div>
+          </li>
+          <li class="step step--top" style="--i:5">
             <div class="step__stop"><img src="media/logos/cmu.svg" alt="Central Michigan Chippewas"></div>
             <div class="step__txt"><span class="step__lvl">Division 1</span><b>Central Michigan</b></div>
           </li>
@@ -508,15 +531,33 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
 
   <section class="sec" id="how">
     <div class="wrap how2">
-      <div class="how2__photo reveal"><img src="media/ethan-filming.jpg?v=6" alt="Ethan Long filming courtside with a camera on a gimbal" loading="lazy"></div>
+      <div class="how2__photo reveal"><img src="media/ethan-desk.jpg" width="1080" height="1920" alt="Ethan Long at his desk with his camera" loading="lazy"></div>
       <div class="reveal">
         <p class="eyebrow">How it works</p>
         <h2>Three steps.<br><span class="hl">That's it.</span></h2>
         <ol class="how2__steps">
           <li><span class="n">01</span><b>Book your game</b><span>Tell me who, when and where.</span></li>
-          <li><span class="n">02</span><b>I film it</b><span>Courtside, from the starting bell to the final horn.</span></li>
-          <li><span class="n">03</span><b>You post it</b><span>Your reel lands in your phone, ready to go.</span></li>
+          <li><span class="n">02</span><b>I film it</b><span>Courtside, from tip-off to the final horn.</span></li>
+          <li><span class="n">03</span><b>You post it</b><span>Your video lands on your phone, ready to post.</span></li>
         </ol>
+        <div class="tiers" aria-label="Packages">
+          <p class="tiers__head">Pick your package</p>
+          <a href="#book" data-reel="graphic" class="tier">
+            <span class="tier__name">Player Graphic</span>
+            <span class="tier__desc">A custom graphic of you, with videos that follow it.</span>
+            <span class="tier__price">$50<small>per player</small></span>
+          </a>
+          <a href="#book" class="tier tier--main">
+            <span class="tier__name">Hype Video <i>Every level</i></span>
+            <span class="tier__desc">Whole game filmed courtside, cut to music, back in 72 hours.</span>
+            <span class="tier__price">$100<small>per game</small></span>
+          </a>
+          <a href="#book" data-reel="recruit" class="tier">
+            <span class="tier__name">Recruiting Reel</span>
+            <span class="tier__desc">A 60–90 sec reel for coaches, vertical and full-size.</span>
+            <span class="tier__price">$150<small>per player</small></span>
+          </a>
+        </div>
         <a href="#book" class="pill pill--dark">Book my reel →</a>
       </div>
     </div>
@@ -526,7 +567,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   <section class="sec offer" id="packages">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div><p class="eyebrow">Pricing</p><h2>One price.<br><span class="hl">Book it in a minute.</span></h2></div>
+        <div><p class="eyebrow">Pricing</p><h2>One game, one price.<br><span class="hl">Book it in a minute.</span></h2></div>
         <p>Every Hype Video is $100 per game, middle school to D1. Travel within 30 miles is free. No payment to book.</p>
       </div>
       <div class="plans plans--podium">
@@ -569,7 +610,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   </section>
 </main>
 
-<footer>© 2026 Ethan Long Media · <a href="https://www.instagram.com/ethan_long_media/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@ethanlongmedia" target="_blank" rel="noopener">TikTok</a> · <a href="mailto:ethanlongmedia@gmail.com">ethanlongmedia@gmail.com</a> · <a href="#book">Book a reel</a></footer>
+<footer>© Ethan Long Media · <a href="https://www.instagram.com/ethan_long_media/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@ethanlongmedia" target="_blank" rel="noopener">TikTok</a> · <a href="mailto:ethanlongmedia@gmail.com">ethanlongmedia@gmail.com</a> · <a href="#book">Book a reel</a></footer>
 
 <!-- Booking quiz -->
 <div class="qz" id="quiz" role="dialog" aria-modal="true" aria-label="Book your reel">
@@ -581,12 +622,14 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     <form class="qz__inner" id="qzForm" novalidate>
       <input type="hidden" name="access_key" value="cbd6a85a-3db1-4b46-b152-c742444db780">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-      <section class="qz__step" data-label="Video">
-        <p class="qz__count"></p><h2 class="qz__q">Who's the Hype Video for?</h2>
-        <p class="qz__hint">$100 per game, any level.</p>
+      <section class="qz__step" data-label="Package">
+        <p class="qz__count"></p><h2 class="qz__q">What are you booking?</h2>
+        <p class="qz__hint">Same price at every level.</p>
         <div class="qz__opts">
-          <label class="qz__opt"><input type="radio" name="reel" value="One player"><span>One player<small>Built around one hooper</small></span></label>
-          <label class="qz__opt"><input type="radio" name="reel" value="The whole team"><span>The whole team<small>Game night, senior night, tournaments</small></span></label>
+          <label class="qz__opt"><input type="radio" name="reel" value="Hype Video, one player"><span>Hype Video · one player<small>$100 per game</small></span></label>
+          <label class="qz__opt"><input type="radio" name="reel" value="Hype Video, whole team"><span>Hype Video · whole team<small>$100 per game</small></span></label>
+          <label class="qz__opt"><input type="radio" name="reel" value="Recruiting Reel"><span>Recruiting Reel<small>$150 per player</small></span></label>
+          <label class="qz__opt"><input type="radio" name="reel" value="Player Graphic"><span>Player Graphic<small>$50 per player</small></span></label>
           <label class="qz__opt"><input type="radio" name="reel" value="Not sure yet"><span>Not sure yet<small>Help me decide</small></span></label>
         </div>
       </section>
@@ -605,7 +648,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
         <p class="qz__count"></p><h2 class="qz__q">Where should I send your quote?</h2>
         <label class="qz__field"><span>Your name</span><input class="qz__input" name="name" autocomplete="name" placeholder="Jordan Smith" required></label>
         <label class="qz__field"><span>Phone or email</span><input class="qz__input" name="contact" autocomplete="tel" placeholder="(555) 555-5555" required></label>
-        <label class="qz__field"><span>Player and game <i>optional</i></span><input class="qz__input" name="details" autocomplete="off" placeholder="#21, Fri Dec 5 at Novi"></label>
+        <label class="qz__field"><span>Player and game <i>optional</i></span><input class="qz__input" name="details" autocomplete="off" placeholder="#21, Fri Jan 8 at Novi"></label>
       </section>
       <section class="qz__step qz__done" data-label="Done" hidden>
         <div class="ok">✓</div>
@@ -824,7 +867,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   const fine = document.getElementById('qzFine');
   const back = document.getElementById('qzBack');
   const nextBtn = nav.querySelector('.qz__next');
-  const REELS = { player: 'One player', team: 'The whole team' };
+  const REELS = { player: 'Hype Video, one player', team: 'Hype Video, whole team', recruit: 'Recruiting Reel', graphic: 'Player Graphic' };
   let at = 0, lastFocus = null;
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -888,7 +931,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
 
   async function finish() {
     const d = Object.fromEntries(new FormData(form));
-    const payload = { ...d, subject: `Booking — ${d.name} (${d.reel || 'Hype Video'})`, from_name: 'Ethan Long Media website' };
+    const payload = { ...d, subject: `Booking — ${d.name} (${d.reel || 'Not sure yet'})`, from_name: 'Ethan Long Media website' };
     if (/@/.test(d.contact || '')) payload.email = d.contact.trim();
     nextBtn.disabled = true;
     nextBtn.textContent = 'Sending…';
@@ -901,7 +944,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
       : 'Your connection dropped, so this is saved and will send next time you visit. To be safe, email me at <a href="mailto:ethanlongmedia@gmail.com" style="color:#A391FF">ethanlongmedia@gmail.com</a>.';
     const first = (d.name || '').trim().split(' ')[0];
     document.getElementById('qzDoneTitle').textContent = `You're on the board${first ? ', ' + first : ''}.`;
-    document.getElementById('qzSum').innerHTML = [['Hype Video', d.reel], ['Level', d.level], ['Player and game', d.details || 'TBD'], ['Reach you at', d.contact]]
+    document.getElementById('qzSum').innerHTML = [['Package', d.reel], ['Level', d.level], ['Player and game', d.details || 'TBD'], ['Reach you at', d.contact]]
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v || '—')}</dd></div>`).join('');
     show(questions);
   }
