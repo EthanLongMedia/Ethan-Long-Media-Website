@@ -24,8 +24,8 @@
   --bg: #F6F4EF; --white: #FFFFFF; --ink: #111113; --body: #4A4A52; --muted: #71717A; --nav-muted: #A1A1AA;
   --line: rgba(17,17,19,.09); --accent: #5B3DF5; --accent-soft: #A391FF; --dark: #111113; --green: #22C55E;
   --wrap: 980px; --gutter: clamp(16px, 4vw, 32px);
-  --pw: clamp(200px, calc((var(--vh, 100svh) - 316px) / 1.7265), 330px); /* phone width: headline + phones fill the first screen */
-  --ph: calc(var(--pw) * 1.7265 - 4.67px); /* phone height: its screen is exactly 9:16, the shape of every reel, so nothing is cropped or boxed */
+  --pw: clamp(200px, calc((var(--vh, 100svh) - 316px) / 2.184), 330px); /* phone width: headline + phones fill the first screen */
+  --ph: calc(var(--pw) * 2.184); /* phone height: a modern phone's tall shape */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 a, button, label, input { touch-action: manipulation; } /* taps fire right away, never held for a double-tap zoom */
@@ -154,7 +154,7 @@ html.intro-run .reel-nav { transition-delay: .95s; }
 
 @media (max-width: 720px) {
   /* the whole hero fits the first screen, with room left for browser toolbars that sit over the page */
-  :root { --pw: clamp(190px, min(72vw, calc((var(--vh, 100svh) - 296px) / 1.7265)), 290px); }
+  :root { --pw: clamp(190px, min(72vw, calc((var(--vh, 100svh) - 296px) / 2.184)), 290px); }
   .hero { padding-top: calc(84px + var(--lift, 0px)); min-height: calc(var(--vh, 100svh) + var(--lift, 0px)); } /* cream fills the screen, even in Instagram's browser */
   .hero-title { margin-bottom: 14px; }
   .phones { height: calc(var(--ph) + 16px); }
