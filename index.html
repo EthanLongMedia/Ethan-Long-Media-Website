@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethan Long Media — Basketball film that gets players seen</title>
-<meta name="description" content="Game photos, player graphics, highlight clips and end of season reels for basketball players in Mid-Michigan, middle school to D1. Your first tagged photo is free, and packs start at $25.">
+<meta name="description" content="Game photos, player graphics and highlight videos for basketball players in Mid-Michigan, middle school to D1. Your first tagged photo is free.">
 <link rel="canonical" href="https://ethanlongmedia.com/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ethan Long Media">
 <meta property="og:title" content="Ethan Long Media — Basketball film that gets players seen">
-<meta property="og:description" content="Game photos, player graphics, highlight clips and end of season reels for basketball players in Mid-Michigan, middle school to D1. Your first tagged photo is free, and packs start at $25.">
+<meta property="og:description" content="Game photos, player graphics and highlight videos for basketball players in Mid-Michigan, middle school to D1. Your first tagged photo is free.">
 <meta property="og:image" content="https://ethanlongmedia.com/assets/social/og.jpg">
 <meta property="og:url" content="https://ethanlongmedia.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -297,7 +297,9 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   .qm__card { width: 100%; border-radius: 24px 24px 0 0; padding-bottom: calc(22px + env(safe-area-inset-bottom)); animation-name: qmSheet; }
   @keyframes qmSheet { from { transform: translateY(100%); } }
 }
-.tier--free .tier__price { color: var(--accent); }
+.tiers__free { display: block; padding: 12px 18px; border: 1px dashed rgba(91,61,245,.45); border-radius: 14px; background: rgba(91,61,245,.06); font-size: 14.5px; color: var(--body); transition: background-color .2s, border-color .2s; }
+.tiers__free b { color: var(--accent); font-weight: 700; }
+@media (hover: hover) { .tiers__free:hover { background: rgba(91,61,245,.1); border-color: var(--accent); } }
 .tier--small { padding-block: 12px; }
 .tier--small .tier__name { font-size: 16px; }
 .tier--small .tier__price { font-size: 22px; }
@@ -433,11 +435,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
         <p class="eyebrow">Pricing</p>
         <h2>Pick your package.<br><span class="hl">Tap it to message me.</span></h2>
         <div class="tiers">
-          <a href="#book" data-pkg="free" class="tier tier--free">
-            <span class="tier__name">Free photo</span>
-            <span class="tier__desc">One tagged photo from your game. Follow me and I send you the clean version.</span>
-            <span class="tier__price">Free</span>
-          </a>
+          <a href="#book" data-pkg="free" class="tiers__free"><b>Free:</b> one tagged photo from your game. Tap to get yours <span aria-hidden="true">→</span></a>
           <a href="#book" data-pkg="photos" class="tier">
             <span class="tier__name">Game Pack</span>
             <span class="tier__desc">5–10 photos from your game.</span>
@@ -452,11 +450,6 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
             <span class="tier__name">Game Pack + Highlight</span>
             <span class="tier__desc">Photos and the graphic, plus a 30–45 sec highlight video.</span>
             <span class="tier__price">$75<small>per game</small></span>
-          </a>
-          <a href="#book" data-pkg="season" class="tier">
-            <span class="tier__name">End of Season Reel</span>
-            <span class="tier__desc">Every game I filmed you, cut into one reel after the season.</span>
-            <span class="tier__price">$125<small>per season</small></span>
           </a>
         </div>
       </div>
@@ -528,7 +521,6 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
         <label><input type="radio" name="package" value="photos"><span>Game Pack · $25</span></label>
         <label><input type="radio" name="package" value="game"><span>+ Graphic · $45</span></label>
         <label><input type="radio" name="package" value="clip"><span>+ Highlight · $75</span></label>
-        <label><input type="radio" name="package" value="season"><span>End of Season Reel · $125</span></label>
       </div>
       <label class="qm__field"><span>Your message</span><textarea id="qmMsg" name="message" rows="5"></textarea></label>
       <label class="qm__field"><span>Your Instagram or phone</span><input id="qmContact" name="contact" autocomplete="tel" placeholder="@yourname or (555) 555-5555" required></label>
@@ -749,7 +741,6 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     photos: { name: 'Game Pack', price: '$25' },
     game: { name: 'Game Pack + Graphic', price: '$45' },
     clip: { name: 'Game Pack + Highlight', price: '$75' },
-    season: { name: 'End of Season Reel', price: '$125' },
   };
   const DETAILS = '\nName: \nTeam and jersey #: \nGame: ';
   const text = (k) => k === 'free'
