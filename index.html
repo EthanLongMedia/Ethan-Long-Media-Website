@@ -250,8 +250,11 @@ h2 { margin-top: 14px; font-size: clamp(34px, 5vw, 52px); font-weight: 600; line
 .tiers__terms li { position: relative; padding-left: 16px; }
 .tiers__terms li::before { content: ''; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .how2__fine { margin-top: 10px; font-size: 13px; color: var(--muted); }
-.tier--main { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-@media (hover: hover) { .tier--main:hover { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), 0 14px 30px -18px rgba(91,61,245,.55); } }
+.tier--main { border-color: var(--accent); background: radial-gradient(120% 140% at 100% 0%, rgba(91,61,245,.35), transparent 60%), var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--accent), 0 22px 44px -22px rgba(91,61,245,.75); }
+.tier--main .tier__desc { color: #C9C6D6; }
+.tier--main .tier__price small { color: var(--accent-soft); }
+.tier--main .tier__name i { background: var(--accent-soft); color: var(--ink); }
+@media (hover: hover) { .tier--main:hover { border-color: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-soft), 0 26px 50px -22px rgba(91,61,245,.9); } }
 @media (max-width: 860px) {
   .how2 { grid-template-columns: 1fr; }
   .how2__photo { aspect-ratio: 1 / 1; }
