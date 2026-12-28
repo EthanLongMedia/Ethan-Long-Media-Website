@@ -548,10 +548,9 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
         </div>
       </div>
       <label class="qm__field" id="qmMsgWrap" hidden><span>Your question</span><textarea id="qmMsg" name="message" rows="4"></textarea></label>
-      <label class="qm__field"><span>Your email. I'll email you back.</span><input id="qmEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com"></label>
+      <label class="qm__field"><span>Drop your email. I'll email you back.</span><input id="qmEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com"></label>
       <p class="qm__err" id="qmErr" aria-live="polite"></p>
       <button class="pill pill--dark qm__send" type="submit" id="qmSend">Send to Ethan →</button>
-      <button class="qm__ig" type="button" id="qmIg">Or copy it and DM me on Instagram</button>
     </div>
     <div id="qmDone" hidden>
       <div class="qm__ok">✓</div>
@@ -785,8 +784,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   const form = document.getElementById('qmForm');
   const $ = (id) => document.getElementById(id);
   const msg = $('qmMsg'), email = $('qmEmail'), err = $('qmErr'), send = $('qmSend');
-  const ask = $('qmAsk'), done = $('qmDone'), igBtn = $('qmIg'), msgWrap = $('qmMsgWrap'), order = $('qmOrder');
-  const IG_DM = 'https://ig.me/m/ethan_long_media';
+  const ask = $('qmAsk'), done = $('qmDone'), msgWrap = $('qmMsgWrap'), order = $('qmOrder');
   const PKGS = {
     free: { name: 'Free Photo' },
     photos: { name: 'Game Pack', price: '$25' },
@@ -802,14 +800,6 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   const player = () => { const n = $('qmName').value.trim(), j = $('qmNum').value.trim().replace(/^#/, ''); return n + (j ? ' #' + j : ''); };
   function sync() { const q = val('package') === 'question'; msgWrap.hidden = !q; order.hidden = q; }
   form.addEventListener('change', (e) => { if (e.target.name === 'package') { sync(); err.textContent = ''; } });
-
-  // What gets copied for an Instagram DM.
-  function orderText() {
-    const k = val('package'), p = PKGS[k];
-    if (!p || k === 'question') return ['Hey Ethan, I have a question.', msg.value.trim()].filter(Boolean).join('\n\n');
-    const first = k === 'free' ? "Hey Ethan, I'd like my free photo." : `Hey Ethan, I want the ${p.name} (${p.price}).`;
-    return [first, `Sport: ${val('sport') || '-'}`, `Athlete: ${player() || '-'}`].join('\n');
-  }
 
   // The reply Ethan sends back. It arrives in the email ready to paste into his reply,
   // and asks for the details the form no longer does.
@@ -829,7 +819,6 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     form.reset(); err.textContent = '';
     ask.hidden = false; done.hidden = true;
     send.disabled = false; send.textContent = 'Send to Ethan →';
-    igBtn.textContent = 'Or copy it and DM me on Instagram';
     const r = form.querySelector(`input[name=package][value="${PKGS[k] ? k : 'question'}"]`);
     if (r) r.checked = true;
     sync();
@@ -848,15 +837,6 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     if (e.target.closest('[data-close]') && !sheet.hidden) close();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) close(); });
-
-  // Instagram can't take a pre-written message, so copy it and open the DM; they paste and send.
-  igBtn.addEventListener('click', () => {
-    // Copy and open in the same tap: phones block a new window opened after a wait.
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(orderText()).then(() => { igBtn.textContent = 'Copied. Paste it in the DM.'; }, () => {});
-    }
-    window.open(IG_DM, '_blank', 'noopener');
-  });
 
   /* Messages go straight to the inbox through Web3Forms. A lost message is a lost sale:
      retry three times, and if it still fails, keep it on the device and try again next visit. */
@@ -915,7 +895,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     try { await postWithRetry(payload); }
     catch (x) { sent = false; writeQueue([...readQueue(), { payload, ts: Date.now() }]); }
     $('qmDoneHint').innerHTML = sent
-      ? `Got it. I'll email you at ${addr.replace(/[<>&"']/g, '')} soon.`
+      ? `I'll email you back at ${addr.replace(/[<>&"']/g, '')} soon.`
       : 'Your connection dropped, so this is saved and will send next time you visit. To be safe, DM me on Instagram or email <a href="mailto:ethanlongmedia@gmail.com" style="color:#5B3DF5">ethanlongmedia@gmail.com</a>.';
     ask.hidden = true; done.hidden = false;
   });
