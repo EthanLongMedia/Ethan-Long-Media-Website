@@ -435,21 +435,20 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
         <p class="eyebrow">Pricing</p>
         <h2>Pick your package.<br><span class="hl">Tap it to message me.</span></h2>
         <div class="tiers">
-          <a href="#book" data-pkg="free" class="tiers__free"><b>Free:</b> one tagged photo from your game. Tap to get yours <span aria-hidden="true">→</span></a>
+          <a href="#book" data-pkg="free" class="tier tier--free">
+            <span class="tier__name">Free Photo</span>
+            <span class="tier__desc">One tagged photo from your game, on me.</span>
+            <span class="tier__price">Free</span>
+          </a>
           <a href="#book" data-pkg="photos" class="tier">
             <span class="tier__name">Game Pack</span>
             <span class="tier__desc">5–10 photos from your game.</span>
             <span class="tier__price">$25<small>per game</small></span>
           </a>
           <a href="#book" data-pkg="game" class="tier tier--main">
-            <span class="tier__name">Game Pack + Graphic <i>Best value</i></span>
-            <span class="tier__desc">Your game photos, plus a custom player graphic.</span>
+            <span class="tier__name">Game Pack Plus <i>Best value</i></span>
+            <span class="tier__desc">Your game photos, a custom player graphic and a 30–45 sec highlight video.</span>
             <span class="tier__price">$45<small>per game</small></span>
-          </a>
-          <a href="#book" data-pkg="clip" class="tier">
-            <span class="tier__name">Game Pack + Highlight</span>
-            <span class="tier__desc">Photos and the graphic, plus a 30–45 sec highlight video.</span>
-            <span class="tier__price">$75<small>per game</small></span>
           </a>
         </div>
       </div>
@@ -517,10 +516,9 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
       <p class="qm__eyebrow">Message Ethan</p>
       <h2 class="qm__title" id="qmTitle">What do you want?</h2>
       <div class="qm__pkgs" role="radiogroup" aria-label="Package">
-        <label><input type="radio" name="package" value="free"><span>Free photo</span></label>
+        <label><input type="radio" name="package" value="free"><span>Free Photo</span></label>
         <label><input type="radio" name="package" value="photos"><span>Game Pack · $25</span></label>
-        <label><input type="radio" name="package" value="game"><span>+ Graphic · $45</span></label>
-        <label><input type="radio" name="package" value="clip"><span>+ Highlight · $75</span></label>
+        <label><input type="radio" name="package" value="game"><span>Game Pack Plus · $45</span></label>
       </div>
       <label class="qm__field"><span>Your message</span><textarea id="qmMsg" name="message" rows="5"></textarea></label>
       <label class="qm__field"><span>Your Instagram or phone</span><input id="qmContact" name="contact" autocomplete="tel" placeholder="@yourname or (555) 555-5555" required></label>
@@ -737,14 +735,13 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   const igBtn = document.getElementById('qmIg');
   const IG_DM = 'https://ig.me/m/ethan_long_media';
   const PKGS = {
-    free: { name: 'Free photo' },
+    free: { name: 'Free Photo' },
     photos: { name: 'Game Pack', price: '$25' },
-    game: { name: 'Game Pack + Graphic', price: '$45' },
-    clip: { name: 'Game Pack + Highlight', price: '$75' },
+    game: { name: 'Game Pack Plus', price: '$45' },
   };
   const DETAILS = '\nName: \nTeam and jersey #: \nGame: ';
   const text = (k) => k === 'free'
-    ? "Hey Ethan, I'd like my free tagged photo. I just followed you." + DETAILS
+    ? "Hey Ethan, I'd like my free tagged photo." + DETAILS
     : `Hey Ethan, I want the ${PKGS[k].name} (${PKGS[k].price}).` + DETAILS;
   let edited = false, lastFocus = null;
 
