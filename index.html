@@ -532,7 +532,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     <div id="qmDone" hidden>
       <div class="qm__ok">✓</div>
       <h2 class="qm__title">Sent.</h2>
-      <p class="qm__hint" id="qmDoneHint">I'll message you back within 24 hours.</p>
+      <p class="qm__hint" id="qmDoneHint">I got your message and I'll get back to you soon.</p>
       <button class="pill pill--dark qm__send" type="button" data-close>Back to the site</button>
     </div>
   </form>
@@ -772,27 +772,31 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     photos: { name: 'Game Pack', price: '$25' },
     game: { name: 'Game Pack Bundle', price: '$45' },
   };
-  const DETAILS = '\nName: \nTeam and jersey #: \nGame: ';
-  const text = (k) => k === 'free'
-    ? "Hey Ethan, I'd like my free tagged photo." + DETAILS
-    : `Hey Ethan, I want the ${PKGS[k].name} (${PKGS[k].price}).` + DETAILS;
-  let edited = false, lastFocus = null;
+  const DETAILS = '\n\nMy name: \nTeam and jersey #: \nGame (date and opponent): ';
+  const GENERAL = 'Hey Ethan, I have a question about your packages.';
+  const intro = (k) => !PKGS[k] ? GENERAL
+    : k === 'free' ? "Hey Ethan, I'd like my free photo from my game."
+    : `Hey Ethan, I want the ${PKGS[k].name} (${PKGS[k].price}).`;
+  const INTROS = [GENERAL, ...Object.keys(PKGS).map(intro)];
+  let lastFocus = null;
 
+  // Picking a package rewrites only the first line, so anything they already typed below stays.
   function pick(k) {
     const r = form.querySelector(`input[name=package][value="${k}"]`);
     if (r) r.checked = true;
-    if (!edited) msg.value = text(k);
+    const lines = msg.value.split('\n');
+    if (!msg.value.trim()) msg.value = intro(k) + DETAILS;
+    else if (INTROS.includes(lines[0])) { lines[0] = intro(k); msg.value = lines.join('\n'); }
   }
-  msg.addEventListener('input', () => { edited = true; });
-  form.addEventListener('change', (e) => { if (e.target.name === 'package') { edited = false; pick(e.target.value); } });
+  form.addEventListener('change', (e) => { if (e.target.name === 'package') pick(e.target.value); });
 
   function open(k) {
     lastFocus = document.activeElement;
-    form.reset(); edited = false; err.textContent = '';
+    form.reset(); msg.value = ''; err.textContent = '';
     ask.hidden = false; done.hidden = true;
     send.disabled = false; send.textContent = 'Send to Ethan →';
     igBtn.textContent = 'Or copy it and DM me on Instagram';
-    pick(PKGS[k] ? k : 'game');
+    pick(PKGS[k] ? k : '');
     sheet.hidden = false;
     document.body.style.overflow = 'hidden';
     setTimeout(() => contact.focus({ preventScroll: true }), 80);
@@ -812,10 +816,11 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
 
   // Instagram can't take a pre-written message, so copy it and open the DM; they paste and send.
   igBtn.addEventListener('click', () => {
-    const go = () => { window.open(IG_DM, '_blank', 'noopener'); };
+    // Copy and open in the same tap: phones block a new window opened after a wait.
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(msg.value).then(() => { igBtn.textContent = 'Copied. Paste it in the DM.'; go(); }, go);
-    } else go();
+      navigator.clipboard.writeText(msg.value).then(() => { igBtn.textContent = 'Copied. Paste it in the DM.'; }, () => {});
+    }
+    window.open(IG_DM, '_blank', 'noopener');
   });
 
   /* Messages go straight to the inbox through Web3Forms. A lost message is a lost sale:
@@ -861,7 +866,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     try { await postWithRetry(payload); }
     catch (x) { sent = false; writeQueue([...readQueue(), { payload, ts: Date.now() }]); }
     document.getElementById('qmDoneHint').innerHTML = sent
-      ? "I'll message you back within 24 hours."
+      ? "I got your message and I'll get back to you soon."
       : 'Your connection dropped, so this is saved and will send next time you visit. To be safe, DM me on Instagram or email <a href="mailto:ethanlongmedia@gmail.com" style="color:#5B3DF5">ethanlongmedia@gmail.com</a>.';
     ask.hidden = true; done.hidden = false;
   });
