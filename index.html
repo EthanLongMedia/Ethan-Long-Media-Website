@@ -440,7 +440,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
         <div class="tiers">
           <a href="#book" data-pkg="free" class="tier tier--free">
             <span class="tier__name">Free Photo</span>
-            <span class="tier__desc">One tagged photo if I'm at your game. Message me before it so I know who to look for.</span>
+            <span class="tier__desc">One tagged photo from a game I'm at. I don't shoot every player, so message me and I'll look for you.</span>
             <span class="tier__price">Free</span>
           </a>
           <a href="#book" data-pkg="photos" class="tier">
@@ -775,7 +775,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   const DETAILS = '\n\nMy name: \nTeam and jersey #: \nGame (date and opponent): ';
   const GENERAL = 'Hey Ethan, I have a question about your packages.';
   const intro = (k) => !PKGS[k] ? GENERAL
-    : k === 'free' ? "Hey Ethan, I'd like my free photo. Here's who to look for at my next game."
+    : k === 'free' ? "Hey Ethan, I'd like my free photo. Here's who to look for."
     : `Hey Ethan, I want the ${PKGS[k].name} (${PKGS[k].price}).`;
   const INTROS = [GENERAL, ...Object.keys(PKGS).map(intro)];
   let lastFocus = null;
