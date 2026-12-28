@@ -548,7 +548,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
         </div>
       </div>
       <label class="qm__field" id="qmMsgWrap" hidden><span>Your question</span><textarea id="qmMsg" name="message" rows="4"></textarea></label>
-      <label class="qm__field"><span>Your phone number. I'll text you.</span><input id="qmPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(989) 555-1234"></label>
+      <label class="qm__field"><span>Your email. I'll email you back.</span><input id="qmEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com"></label>
       <p class="qm__err" id="qmErr" aria-live="polite"></p>
       <button class="pill pill--dark qm__send" type="submit" id="qmSend">Send to Ethan →</button>
       <button class="qm__ig" type="button" id="qmIg">Or copy it and DM me on Instagram</button>
@@ -779,12 +779,12 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   layout(); syncSound(); play();
 })();
 
-/* ---------- message sheet: tap a package and sport, type the athlete and a phone number, send ---------- */
+/* ---------- message sheet: tap a package and sport, type the athlete and an email, send ---------- */
 (() => {
   const sheet = document.getElementById('quiz');
   const form = document.getElementById('qmForm');
   const $ = (id) => document.getElementById(id);
-  const msg = $('qmMsg'), phone = $('qmPhone'), err = $('qmErr'), send = $('qmSend');
+  const msg = $('qmMsg'), email = $('qmEmail'), err = $('qmErr'), send = $('qmSend');
   const ask = $('qmAsk'), done = $('qmDone'), igBtn = $('qmIg'), msgWrap = $('qmMsgWrap'), order = $('qmOrder');
   const IG_DM = 'https://ig.me/m/ethan_long_media';
   const PKGS = {
@@ -796,10 +796,9 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   let lastFocus = null;
 
   const val = (n) => (form.querySelector(`input[name=${n}]:checked`) || {}).value || '';
-  const digits = (v) => { const d = v.replace(/\D/g, ''); return d.length === 11 && d[0] === '1' ? d.slice(1) : d; };
-  const fmtPhone = (d) => d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d;
+  const okEmail = (v) => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v);
 
-  // Only "Just a question" needs a typed message; every package is a tap and a phone number.
+  // Only "Just a question" needs a typed message; every package is a few taps and an email.
   const player = () => { const n = $('qmName').value.trim(), j = $('qmNum').value.trim().replace(/^#/, ''); return n + (j ? ' #' + j : ''); };
   function sync() { const q = val('package') === 'question'; msgWrap.hidden = !q; order.hidden = q; }
   form.addEventListener('change', (e) => { if (e.target.name === 'package') { sync(); err.textContent = ''; } });
@@ -812,7 +811,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     return [first, `Sport: ${val('sport') || '-'}`, `Athlete: ${player() || '-'}`].join('\n');
   }
 
-  // The text Ethan sends back. It arrives in the email ready to copy into Messages,
+  // The reply Ethan sends back. It arrives in the email ready to paste into his reply,
   // and asks for the details the form no longer does.
   function replyText() {
     const k = val('package');
@@ -896,15 +895,17 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     if (k === 'question' && !msg.value.trim()) { err.textContent = 'Type your question.'; msg.focus(); return; }
     if (k !== 'question' && !val('sport')) { err.textContent = 'Tap your sport.'; return; }
     if (k !== 'question' && !$('qmName').value.trim()) { err.textContent = "Add the athlete's name."; $('qmName').focus(); return; }
-    if (digits(phone.value).length !== 10) { err.textContent = 'Add a 10-digit phone number so I can text you.'; phone.focus(); return; }
-    const pkg = PKGS[k].name, num = fmtPhone(digits(phone.value));
+    const addr = email.value.trim();
+    if (!okEmail(addr)) { err.textContent = 'Add your email so I can get back to you.'; email.focus(); return; }
+    const pkg = PKGS[k].name;
     const payload = {
       access_key: form.querySelector('[name=access_key]').value,
       botcheck: form.querySelector('[name=botcheck]').checked,
-      subject: `${pkg} · ${k === 'question' ? '' : player() + ' · '}text ${num}`,
+      subject: `${pkg} · ${k === 'question' ? '' : player() + ' · '}${addr}`,
       from_name: 'Ethan Long Media website',
-      'Text them at': num,
-      'Text to send them': replyText(),
+      email: addr,
+      'Email them at': addr,
+      'Reply to send them': replyText(),
       Package: pkg,
     };
     if (k === 'question') payload.Question = msg.value.trim();
@@ -914,7 +915,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     try { await postWithRetry(payload); }
     catch (x) { sent = false; writeQueue([...readQueue(), { payload, ts: Date.now() }]); }
     $('qmDoneHint').innerHTML = sent
-      ? `Got it. I'll text you at ${num.replace(/[<>&]/g, '')} soon.`
+      ? `Got it. I'll email you at ${addr.replace(/[<>&"']/g, '')} soon.`
       : 'Your connection dropped, so this is saved and will send next time you visit. To be safe, DM me on Instagram or email <a href="mailto:ethanlongmedia@gmail.com" style="color:#5B3DF5">ethanlongmedia@gmail.com</a>.';
     ask.hidden = true; done.hidden = false;
   });
