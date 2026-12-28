@@ -281,7 +281,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
 .qm__pkgs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .qm__pkgs label { position: relative; cursor: pointer; }
 .qm__pkgs input { position: absolute; opacity: 0; pointer-events: none; }
-.qm__pkgs span { display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600; transition: border-color .15s, background-color .15s, color .15s; }
+.qm__pkgs span { display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600; transition: border-color .15s, background-color .15s, color .15s; }
 @media (hover: hover) { .qm__pkgs label:hover span { border-color: rgba(91,61,245,.45); } }
 .qm__pkgs input:checked + span { border-color: var(--accent); background: var(--accent); color: #fff; }
 .qm__pkgs input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -289,6 +289,12 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
 .qm__field > span { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--body); }
 .qm__field textarea, .qm__field input { display: block; width: 100%; padding: 12px 14px; border: 1px solid rgba(17,17,19,.14); border-radius: 14px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.45; resize: none; overflow: hidden; outline: none; transition: border-color .15s, box-shadow .15s; }
 .qm__field textarea:focus, .qm__field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(91,61,245,.15); }
+.qm__q { margin-top: 18px; font-size: 13px; font-weight: 600; color: var(--body); }
+.qm__q + .qm__pkgs { margin-top: 8px; }
+.qm__pkgs span { min-height: 44px; }
+.qm__field i { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.qm__grid { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 10px; }
+.qm__grid .qm__field { min-width: 0; }
 .qm__err { min-height: 20px; margin-top: 8px; font-size: 14px; color: #D92D20; }
 .qm__send { width: 100%; margin-top: 4px; height: 52px; }
 .qm__send:disabled { opacity: .6; }
@@ -518,13 +524,40 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     <div id="qmAsk">
       <p class="qm__eyebrow">Message Ethan</p>
       <h2 class="qm__title" id="qmTitle">Get your game photos.</h2>
-      <div class="qm__pkgs" role="radiogroup" aria-label="Package">
+      <p class="qm__q">What do you want?</p>
+      <div class="qm__pkgs" role="radiogroup" aria-label="What do you want?">
         <label><input type="radio" name="package" value="free"><span>Free Photo</span></label>
         <label><input type="radio" name="package" value="photos"><span>Game Pack · $25</span></label>
         <label><input type="radio" name="package" value="game"><span>Game Pack Bundle · $45</span></label>
+        <label><input type="radio" name="package" value="question"><span>Just a question</span></label>
       </div>
-      <label class="qm__field"><span>Your message</span><textarea id="qmMsg" name="message" rows="6"></textarea></label>
-      <label class="qm__field"><span>Your Instagram or phone</span><input id="qmContact" name="contact" autocomplete="tel" placeholder="@yourname or (555) 555-5555" required></label>
+      <div id="qmOrder">
+        <p class="qm__q">Sport</p>
+        <div class="qm__pkgs" role="radiogroup" aria-label="Sport">
+          <label><input type="radio" name="sport" value="Basketball"><span>Basketball</span></label>
+          <label><input type="radio" name="sport" value="Track"><span>Track</span></label>
+          <label><input type="radio" name="sport" value="Softball"><span>Softball</span></label>
+          <label><input type="radio" name="sport" value="Baseball"><span>Baseball</span></label>
+          <label><input type="radio" name="sport" value="Volleyball"><span>Volleyball</span></label>
+          <label><input type="radio" name="sport" value="Football"><span>Football</span></label>
+          <label><input type="radio" name="sport" value="Soccer"><span>Soccer</span></label>
+          <label><input type="radio" name="sport" value="Other"><span>Other</span></label>
+        </div>
+        <p class="qm__q">Who's filling this out?</p>
+        <div class="qm__pkgs" role="radiogroup" aria-label="Who's filling this out?">
+          <label><input type="radio" name="who" value="Athlete"><span>The athlete</span></label>
+          <label><input type="radio" name="who" value="Parent"><span>A parent</span></label>
+        </div>
+        <div class="qm__grid">
+          <label class="qm__field"><span>Athlete's name</span><input id="qmName" name="athlete" autocomplete="off" placeholder="First and last"></label>
+          <label class="qm__field"><span>Jersey #</span><input id="qmNum" name="jersey" inputmode="numeric" autocomplete="off" placeholder="Optional"></label>
+        </div>
+        <label class="qm__field"><span>Team or school</span><input id="qmTeam" name="team" autocomplete="off" placeholder="e.g. Hemlock varsity"></label>
+        <label class="qm__field"><span>Which game?</span><input id="qmGame" name="game" autocomplete="off" placeholder="Opponent and date"></label>
+      </div>
+      <label class="qm__field" id="qmMsgWrap"><span id="qmMsgLabel">Anything else? <i>Optional</i></span><textarea id="qmMsg" name="message" rows="2"></textarea></label>
+      <label class="qm__field"><span>Phone number to text you</span><input id="qmPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(989) 555-1234"></label>
+      <label class="qm__field"><span>Instagram <i>Optional, so I can tag you</i></span><input id="qmIgName" name="instagram" autocomplete="off" autocapitalize="off" placeholder="@yourname"></label>
       <p class="qm__err" id="qmErr" aria-live="polite"></p>
       <button class="pill pill--dark qm__send" type="submit" id="qmSend">Send to Ethan →</button>
       <button class="qm__ig" type="button" id="qmIg">Or copy it and DM me on Instagram</button>
@@ -755,56 +788,75 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   layout(); syncSound(); play();
 })();
 
-/* ---------- message sheet: tap a package, the message is written for you, tap send ---------- */
+/* ---------- message sheet: tap buttons for the choices, type only what has to be typed ---------- */
 (() => {
   const sheet = document.getElementById('quiz');
   const form = document.getElementById('qmForm');
-  const msg = document.getElementById('qmMsg');
-  const contact = document.getElementById('qmContact');
-  const err = document.getElementById('qmErr');
-  const send = document.getElementById('qmSend');
-  const ask = document.getElementById('qmAsk');
-  const done = document.getElementById('qmDone');
-  const igBtn = document.getElementById('qmIg');
+  const $ = (id) => document.getElementById(id);
+  const msg = $('qmMsg'), phone = $('qmPhone'), err = $('qmErr'), send = $('qmSend');
+  const ask = $('qmAsk'), done = $('qmDone'), igBtn = $('qmIg'), order = $('qmOrder');
   const IG_DM = 'https://ig.me/m/ethan_long_media';
   const PKGS = {
     free: { name: 'Free Photo' },
     photos: { name: 'Game Pack', price: '$25' },
     game: { name: 'Game Pack Bundle', price: '$45' },
+    question: { name: 'Question' },
   };
-  const DETAILS = '\n\nMy name: \nTeam and jersey #: \nGame (date and opponent): ';
-  const GENERAL = 'Hey Ethan, I have a question about your packages.';
-  const intro = (k) => !PKGS[k] ? GENERAL
-    : k === 'free' ? "Hey Ethan, I'd like my free photo. Here's who to look for."
-    : `Hey Ethan, I want the ${PKGS[k].name} (${PKGS[k].price}).`;
-  const INTROS = [GENERAL, ...Object.keys(PKGS).map(intro)];
   let lastFocus = null;
 
-  // Picking a package rewrites only the first line, so anything they already typed below stays.
-  function pick(k) {
-    const r = form.querySelector(`input[name=package][value="${k}"]`);
-    if (r) r.checked = true;
-    const lines = msg.value.split('\n');
-    if (!msg.value.trim()) msg.value = intro(k) + DETAILS;
-    else if (INTROS.includes(lines[0])) { lines[0] = intro(k); msg.value = lines.join('\n'); }
-    grow();
+  const val = (n) => (form.querySelector(`input[name=${n}]:checked`) || {}).value || '';
+  const txt = (id) => $(id).value.trim();
+  const digits = (v) => { const d = v.replace(/\D/g, ''); return d.length === 11 && d[0] === '1' ? d.slice(1) : d; };
+  const fmtPhone = (d) => d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d;
+  const igHandle = () => { const v = txt('qmIgName').replace(/^@+/, ''); return v ? '@' + v : ''; };
+  const player = () => { const n = txt('qmName'), j = txt('qmNum').replace(/^#/, ''); return n + (j ? ' #' + j : ''); };
+
+  // The question box only matters for "Just a question"; everything about the game hides then.
+  function sync() {
+    const q = val('package') === 'question';
+    order.hidden = q;
+    $('qmMsgLabel').innerHTML = q ? 'Your question' : 'Anything else? <i>Optional</i>';
+    msg.rows = q ? 4 : 2;
   }
-  // The box grows to fit the whole message, so no line is ever hidden on a phone.
-  function grow() { msg.style.height = 'auto'; msg.style.height = (msg.scrollHeight + 2) + 'px'; }
-  msg.addEventListener('input', grow);
-  form.addEventListener('change', (e) => { if (e.target.name === 'package') pick(e.target.value); });
+  form.addEventListener('change', (e) => { if (e.target.name === 'package') { sync(); err.textContent = ''; } });
+
+  // The order as one block of text: what lands in the inbox, and what gets copied for an Instagram DM.
+  function orderText() {
+    const k = val('package'), p = PKGS[k];
+    if (!p || k === 'question') return ['Hey Ethan, I have a question.', msg.value.trim()].filter(Boolean).join('\n\n');
+    const lines = [
+      k === 'free' ? "Hey Ethan, I'd like my free photo." : `Hey Ethan, I want the ${p.name} (${p.price}).`,
+      `Sport: ${val('sport') || '-'}`,
+      `Athlete: ${player() || '-'}`,
+      `Team: ${txt('qmTeam') || '-'}`,
+      `Game: ${txt('qmGame') || '-'}`,
+      `Filled out by: ${val('who') || '-'}`,
+    ];
+    if (msg.value.trim()) lines.push(`Note: ${msg.value.trim()}`);
+    return lines.join('\n');
+  }
+
+  // The text Ethan sends back. It arrives in the email ready to copy into Messages.
+  function replyText() {
+    const k = val('package'), who = player() || 'your athlete', game = txt('qmGame');
+    const hi = "Hey, it's Ethan from Ethan Long Media.";
+    if (k === 'free') return `${hi} Got your free photo request for ${who}. I'll look through my photos from ${game || 'the game'} and tag you on Instagram if I got them.`;
+    if (k === 'photos') return `${hi} Got your Game Pack order for ${who}${game ? ' (' + game + ')' : ''}. It's $25 for 5 to 10 photos. Send it on Venmo to @Ethan-Long-151 and I'll edit them and send them over once it comes through.`;
+    if (k === 'game') return `${hi} Got your Game Pack Bundle order for ${who}${game ? ' (' + game + ')' : ''}. It's $45 for your photos, a custom graphic and a 15 to 30 second highlight. Send it on Venmo to @Ethan-Long-151 and I'll get started once it comes through.`;
+    return `${hi} Got your message.`;
+  }
 
   function open(k) {
     lastFocus = document.activeElement;
-    form.reset(); msg.value = ''; err.textContent = '';
+    form.reset(); err.textContent = '';
     ask.hidden = false; done.hidden = true;
     send.disabled = false; send.textContent = 'Send to Ethan →';
     igBtn.textContent = 'Or copy it and DM me on Instagram';
-    pick(PKGS[k] ? k : '');
+    const r = form.querySelector(`input[name=package][value="${PKGS[k] ? k : 'question'}"]`);
+    if (r) r.checked = true;
+    sync();
     sheet.hidden = false;
-    grow();
     document.body.style.overflow = 'hidden';
-    setTimeout(() => contact.focus({ preventScroll: true }), 80);
   }
   function close() {
     sheet.hidden = true;
@@ -823,7 +875,7 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
   igBtn.addEventListener('click', () => {
     // Copy and open in the same tap: phones block a new window opened after a wait.
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(msg.value).then(() => { igBtn.textContent = 'Copied. Paste it in the DM.'; }, () => {});
+      navigator.clipboard.writeText(orderText()).then(() => { igBtn.textContent = 'Copied. Paste it in the DM.'; }, () => {});
     }
     window.open(IG_DM, '_blank', 'noopener');
   });
@@ -858,20 +910,49 @@ footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: c
     writeQueue(keep);
   })();
 
+  // Asks for whatever is still missing, one thing at a time, and puts the cursor there.
+  function missing() {
+    const k = val('package');
+    if (!k) return ['Pick what you want first.', null];
+    if (k === 'question') {
+      if (!msg.value.trim()) return ['Type your question.', msg];
+    } else {
+      if (!val('sport')) return ['Tap your sport.', null];
+      if (!val('who')) return ["Tap who's filling this out.", null];
+      if (!txt('qmName')) return ["Add the athlete's name.", $('qmName')];
+      if (!txt('qmTeam')) return ['Add the team or school.', $('qmTeam')];
+      if (!txt('qmGame')) return ['Add which game.', $('qmGame')];
+    }
+    if (digits(phone.value).length !== 10) return ['Add a 10-digit phone number so I can text you.', phone];
+    return null;
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(form));
-    if (!d.contact.trim()) { err.textContent = 'Add your Instagram or phone so I can reply.'; contact.focus(); return; }
-    if (!d.message.trim()) { err.textContent = 'Write a quick message first.'; msg.focus(); return; }
-    const pkg = (PKGS[d.package] || {}).name || 'Message';
-    const payload = { ...d, package: pkg, subject: `${pkg} — ${d.contact.trim()}`, from_name: 'Ethan Long Media website' };
-    if (/@.+\./.test(d.contact)) payload.email = d.contact.trim();
+    const m = missing();
+    if (m) { err.textContent = m[0]; m[1] && m[1].focus(); return; }
+    const k = val('package'), pkg = PKGS[k].name, num = fmtPhone(digits(phone.value));
+    const ig = igHandle();
+    const payload = {
+      access_key: form.querySelector('[name=access_key]').value,
+      botcheck: form.querySelector('[name=botcheck]').checked,
+      subject: `${pkg} · ${k === 'question' ? num : player()} · text ${num}`,
+      from_name: 'Ethan Long Media website',
+      'Text them at': num,
+      'Text to send them': replyText(),
+      Package: pkg,
+    };
+    if (k !== 'question') Object.assign(payload, {
+      Sport: val('sport'), Athlete: player(), Team: txt('qmTeam'), Game: txt('qmGame'), 'Filled out by': val('who'),
+    });
+    if (msg.value.trim()) payload[k === 'question' ? 'Question' : 'Note'] = msg.value.trim();
+    if (ig) payload.Instagram = ig;
     send.disabled = true; send.textContent = 'Sending…';
     let sent = true;
     try { await postWithRetry(payload); }
     catch (x) { sent = false; writeQueue([...readQueue(), { payload, ts: Date.now() }]); }
-    document.getElementById('qmDoneHint').innerHTML = sent
-      ? "I got your message and I'll get back to you soon."
+    $('qmDoneHint').innerHTML = sent
+      ? `Got it. I'll text you at ${num.replace(/[<>&]/g, '')} soon.`
       : 'Your connection dropped, so this is saved and will send next time you visit. To be safe, DM me on Instagram or email <a href="mailto:ethanlongmedia@gmail.com" style="color:#5B3DF5">ethanlongmedia@gmail.com</a>.';
     ask.hidden = true; done.hidden = false;
   });
