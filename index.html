@@ -608,7 +608,7 @@ $('msSend').addEventListener('click', async () => {
   const p = PKGS.find(x => x.id === pkg);
   const name = $('msName').value.trim(), num = $('msNum').value.trim().replace(/^#/, ''), game = $('msGame').value.trim();
   const text = $('msText').value.trim();
-  if (pkg === 'question' && text.length < 30) { err.textContent = 'Type your question.'; $('msEdit').open = true; $('msText').focus(); return; }
+  if (pkg === 'question' && text.replace(PKGS.find(x => x.id === 'question').msg.trim(), '').trim().length < 5) { err.textContent = 'Type your question.'; $('msEdit').open = true; $('msText').focus(); return; }
   if (pkg !== 'question' && !name) { err.textContent = "Add the player's name."; $('msName').focus(); return; }
   const raw = $('msContact').value.trim();
   const isEmail = okEmail(raw), isPhone = !isEmail && /^[\d\s().+-]+$/.test(raw) && digits(raw).length === 10;
