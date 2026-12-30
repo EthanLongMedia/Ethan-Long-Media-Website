@@ -111,6 +111,10 @@ body:not([data-v=work]) .zoom{visibility:hidden}
 .bundle .pz small{font:500 12px/1 var(--sans);color:var(--soft);margin-left:4px}
 .bundle .ds{font:400 14px/1.45 var(--sans);color:var(--soft);margin-top:6px;max-width:440px}
 .bundle .bk{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font:600 14.5px/1 var(--sans);white-space:nowrap}
+.teams{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;margin-top:10px;padding:16px 18px;border:1px dashed rgba(0,0,0,.28);font:500 15px/1.35 var(--sans)}
+.teams b{display:block;font-weight:600;font-size:16px}
+.teams small{display:block;font-weight:400;color:var(--soft);font-size:13.5px;margin-top:3px}
+.teams .go2{font-weight:600;white-space:nowrap}
 @media(max-width:560px){.bundle{grid-template-columns:minmax(0,1fr)}.bundle .bk{width:100%}}
 .top .logo{transition:opacity .25s}
 body[data-v=work]:not(.past) .top .logo{opacity:0;pointer-events:none}
@@ -252,9 +256,9 @@ details.edit[open] .preview{display:none}
         <button type="button" class="offer fx" style="--d:.32s" data-pkg="photos">
           <span class="media load"><img class="pst" src="img/game-photo.jpg" width="1717" height="2576" alt="Game photo of a Hemlock player, number 22"></span>
           <span class="body">
-            <span class="nm">Game Pack</span>
-            <span class="pz">$25<small>per game</small></span>
-            <span class="ds">5–10 photos from your game.</span>
+            <span class="nm">Game Photos</span>
+            <span class="pz">$35<small>per game</small></span>
+            <span class="ds">10 edited photos from one game.</span>
             <span class="bk">Book →</span>
           </span>
         </button>
@@ -262,20 +266,24 @@ details.edit[open] .preview{display:none}
           <span class="media load"><img class="pst" src="media/viral.jpg" alt="" decoding="async"><video id="heroVid" src="assets/video/viral.mp4" muted loop playsinline autoplay preload="auto"></video></span>
           <span class="body">
             <span class="nm">Highlight Video</span>
-            <span class="pz">$35<small>per game</small></span>
-            <span class="ds">A 15–30 sec highlight from your game, with 1 revision.</span>
+            <span class="pz">$50<small>per game</small></span>
+            <span class="ds">A 30-sec highlight from one game, with 1 revision.</span>
             <span class="bk">Book →</span>
           </span>
         </button>
       </div>
       <button type="button" class="bundle fx" data-pkg="game" style="--d:.58s">
         <span class="bt">
-          <span class="tag">Best value</span>
-          <span class="nm">Game Pack Bundle</span>
-          <span class="pz">$45<small>per game</small></span>
-          <span class="ds">Your game photos, a custom player graphic and a 15–30 sec highlight video with 1 revision.</span>
+          <span class="tag">Most popular</span>
+          <span class="nm">Game Pack</span>
+          <span class="pz">$75<small>per game</small></span>
+          <span class="ds">Your game photos, a custom player graphic and a 30-sec highlight video.</span>
         </span>
-        <span class="bk">Book the Bundle →</span>
+        <span class="bk">Book the Game Pack →</span>
+      </button>
+      <button type="button" class="teams fx" data-pkg="teams" style="--d:.7s">
+        <span><b>Teams and programs</b><small>Coverage for teams, programs and agencies. Tell me what you need.</small></span>
+        <span class="go2">Inquire →</span>
       </button>
     </div>
     <h2 class="more fx" style="--d:.1s">More work <span>Tap any video to watch with sound</span></h2>
@@ -409,14 +417,17 @@ const ALSO = [
 ];
 
 const PKGS = [
-  {id:'photos', name:'Game Pack', price:'$25', desc:'5–10 photos from your game.', chip:'Game Pack · $25',
-   msg:"Hey Ethan, I'd like the Game Pack ($25) for this game."},
-  {id:'video', name:'Highlight Video', price:'$35', desc:'A 15–30 sec highlight video from your game, with 1 revision.', chip:'Highlight · $35',
-   msg:"Hey Ethan, I'd like the Highlight Video ($35) for this game."},
-  {id:'game', name:'Game Pack Bundle', tag:'Best value', price:'$45', desc:'Your game photos, a custom player graphic and a 15–30 sec highlight video with 1 revision.', chip:'Bundle · $45',
-   msg:"Hey Ethan, I'd like the Game Pack Bundle ($45) for this game."},
-  {id:'question', chip:'Question', msg:"Hey Ethan, I have a question about your packages."}
+  {id:'photos', name:'Game Photos', price:'$35', chip:'Photos · $35',
+   msg:"Hey Ethan, I'd like Game Photos ($35) for this game."},
+  {id:'video', name:'Highlight Video', price:'$50', chip:'Highlight · $50',
+   msg:"Hey Ethan, I'd like a Highlight Video ($50) for this game."},
+  {id:'game', name:'Game Pack', price:'$75', chip:'Game Pack · $75',
+   msg:"Hey Ethan, I'd like the Game Pack ($75) for this game."},
+  {id:'teams', name:'Teams and programs', chip:'Team or program', free:true,
+   msg:"Hey Ethan, I'm reaching out about filming for our team or program."},
+  {id:'question', name:'Question', chip:'Question', free:true, msg:"Hey Ethan, I have a question about your packages."}
 ];
+const isFree = id => !!PKGS.find(x => x.id === id)?.free;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -546,7 +557,7 @@ $('msPkgs').innerHTML = PKGS.map(p => `<label><input type="radio" name="pkg" val
 let pkg = 'game', edited = false;
 const build = () => {
   const p = PKGS.find(x => x.id === pkg);
-  if (pkg === 'question') return p.msg + ' ';
+  if (p.free) return p.msg + ' ';
   const lines = [p.msg];
   const n = $('msName').value.trim(), j = $('msNum').value.trim().replace(/^#/, ''), g = $('msGame').value.trim();
   if (n) lines.push('Player: ' + n + (j ? ' #' + j : ''));
@@ -554,12 +565,13 @@ const build = () => {
   if (g) lines.push('Game: ' + g);
   return lines.join('\n');
 };
-const HEAD = {photos:['Book your game.','Fill in two things and I\'ll write the message for you.'],
-  video:['Book your game.','Fill in two things and I\'ll write the message for you.'],
-  game:['Book your game.','Fill in two things and I\'ll write the message for you.'],
+const HEAD = {photos:['Book your game.','Fill in a few things and it comes straight to me.'],
+  video:['Book your game.','Fill in a few things and it comes straight to me.'],
+  game:['Book your game.','Fill in a few things and it comes straight to me.'],
+  teams:['Let\'s talk.','Tell me about your team or program.'],
   question:['Ask me anything.','Type your question below.']};
 const refresh = () => {
-  const q = pkg === 'question';
+  const q = isFree(pkg);
   $('msOrder').hidden = q;
   $('msTitle').textContent = HEAD[pkg][0]; $('msSub').textContent = HEAD[pkg][1];
   if (q) $('msEdit').open = true;
@@ -575,7 +587,7 @@ const openM = id => {
   $('msAsk').hidden = false; $('msDone').hidden = true; $('msSend').disabled = false; $('msSend').textContent = 'Send to Ethan';
   document.body.classList.add('lock'); pauseGrid();
   ms.classList.add('on'); refresh();
-  setTimeout(() => (id === 'question' ? $('msText') : $('msName')).focus({preventScroll:true}), 320);
+  setTimeout(() => (isFree(id) ? $('msText') : $('msName')).focus({preventScroll:true}), 320);
 };
 const closeM = () => { ms.classList.remove('on'); document.body.classList.remove('lock'); resumeGrid(); lastFocus?.focus?.({preventScroll:true}); };
 document.addEventListener('click', e => {
@@ -608,7 +620,7 @@ $('msSend').addEventListener('click', async () => {
   const p = PKGS.find(x => x.id === pkg);
   const name = $('msName').value.trim(), num = $('msNum').value.trim().replace(/^#/, ''), game = $('msGame').value.trim();
   const text = $('msText').value.trim();
-  if (pkg === 'question' && text.replace(PKGS.find(x => x.id === 'question').msg.trim(), '').trim().length < 5) { err.textContent = 'Type your question.'; $('msEdit').open = true; $('msText').focus(); return; }
+  if (isFree(pkg) && text.replace(p.msg.trim(), '').trim().length < 5) { err.textContent = pkg === 'teams' ? 'Tell me a little about what you need.' : 'Type your question.'; $('msEdit').open = true; $('msText').focus(); return; }
   if (pkg !== 'question' && !name) { err.textContent = "Add the player's name."; $('msName').focus(); return; }
   const raw = $('msContact').value.trim();
   const isEmail = okEmail(raw), isPhone = !isEmail && /^[\d\s().+-]+$/.test(raw) && digits(raw).length === 10;
@@ -617,11 +629,11 @@ $('msSend').addEventListener('click', async () => {
   const player = name + (num ? ' #' + num : '');
   const payload = {
     access_key: W3KEY, botcheck: $('msBot').checked,
-    subject: `${p.name || p.chip} · ${pkg === 'question' ? '' : player + ' · '}${addr}`,
+    subject: `${p.name || p.chip} · ${isFree(pkg) ? '' : player + ' · '}${addr}`,
     from_name: 'Ethan Long Media website',
     ...(isEmail ? {email: addr, 'Email them at': addr} : {'Text them at': addr}),
     Package: p.name || p.chip,
-    ...(pkg === 'question' ? {} : {Player: player, Game: game || '(not given)'}),
+    ...(isFree(pkg) ? {} : {Player: player, Game: game || '(not given)'}),
     Message: text
   };
   const b = $('msSend'); b.disabled = true; b.textContent = 'Sending…';
