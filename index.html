@@ -1,10 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ethan Long Media — Basketball film that gets players seen</title>
-<meta name="description" content="Game photos, player graphics and highlight videos for basketball players in Mid-Michigan, middle school to D1. Your first tagged photo is free.">
+<meta name="description" content="Game photos, player graphics and highlight videos for basketball players in Mid-Michigan, middle school to D1.">
 <link rel="canonical" href="https://ethanlongmedia.com/">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2">
@@ -12,1018 +12,641 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ethan Long Media">
 <meta property="og:title" content="Ethan Long Media — Basketball film that gets players seen">
-<meta property="og:description" content="Game photos, player graphics and highlight videos for basketball players in Mid-Michigan, middle school to D1. Your first tagged photo is free.">
+<meta property="og:description" content="Game photos, player graphics and highlight videos for basketball players in Mid-Michigan, middle school to D1.">
 <meta property="og:image" content="https://ethanlongmedia.com/assets/social/og.jpg">
 <meta property="og:url" content="https://ethanlongmedia.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #F6F4EF; --white: #FFFFFF; --ink: #111113; --body: #4A4A52; --muted: #71717A; --nav-muted: #A1A1AA;
-  --line: rgba(17,17,19,.09); --accent: #5B3DF5; --accent-soft: #A391FF; --dark: #111113; --green: #22C55E;
-  --wrap: 980px; --gutter: clamp(16px, 4vw, 32px);
-  --pw: clamp(200px, calc((var(--vh, 100svh) - 316px) / 1.7778), 310px); /* reel card width: headline + reels fill the first screen */
-  --ph: calc(var(--pw) * 16 / 9); /* reel card height: exactly 9:16, the shape of every reel, so the whole video shows */
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-a, button, label, input { touch-action: manipulation; } /* taps fire right away, never held for a double-tap zoom */
-html { scroll-behavior: smooth; }
-/* The hero can grow after load (see --lift); keep the browser from shifting the scroll when it does. */
-html, body { overflow-anchor: none; }
-@property --lift { syntax: '<length>'; inherits: true; initial-value: 0px; }
-html.lift-ease { transition: --lift .45s cubic-bezier(.2,.75,.2,1); }
-[id] { scroll-margin-top: 80px; }
-body { background: var(--bg); color: var(--ink); font-family: 'Figtree', system-ui, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; cursor: pointer; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); box-sizing: content-box; }
-::selection { background: var(--accent); color: #fff; }
+:root{color-scheme:light;--bg:#f4f4f3;--glass:rgba(244,244,243,.88);--mat:#e9e6e2;--ink:#161616;--soft:#666;--faint:#9a9a9a;--line:rgba(0,0,0,.1);--cols:2;--gap:clamp(12px,3vw,30px);--pad:clamp(16px,2.6vw,28px);--sans:'Figtree',system-ui,-apple-system,sans-serif;--serif:'Newsreader',Georgia,serif}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100svh}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.u{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
-/* buttons */
-.pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 999px; font-size: 16px; font-weight: 600; white-space: nowrap; transition: transform .2s, box-shadow .2s, background-color .2s; }
-.pill:active { transform: scale(.98); }
-.pill--dark { background: var(--ink); color: #fff; }
-@media (hover: hover) { .pill--dark:hover { box-shadow: 0 12px 28px -12px rgba(17,17,19,.6); transform: translateY(-1px); } }
-.pill--light { background: #fff; color: #0B0B0C; }
-@media (hover: hover) { .pill--light:hover { box-shadow: 0 12px 28px -12px rgba(255,255,255,.4); transform: translateY(-1px); } }
-.pill--ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
-@media (hover: hover) { .pill--ghost:hover { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); } }
-.pill--sm { height: 38px; padding: 0 18px; font-size: 15px; }
+/* ---------- top bar ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;height:calc(env(safe-area-inset-top) + 54px);padding:env(safe-area-inset-top) calc(var(--pad) + env(safe-area-inset-right)) 0 calc(var(--pad) + env(safe-area-inset-left));background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+.logo{font:700 16px/1 var(--sans);letter-spacing:-.01em;white-space:nowrap;padding:12px 0}
+.logo i{font-style:normal;font-weight:500;color:var(--soft)}
+.zoom{display:flex;align-items:center;gap:2px}
+.zoom span{font:500 12px/1 var(--sans);color:var(--faint);margin-right:6px}
+.zoom button{width:40px;height:40px;border-radius:50%;font:400 22px/1 var(--sans);color:var(--ink);display:grid;place-items:center;transition:background .2s}
+.zoom button:hover{background:rgba(0,0,0,.05)}
+.zoom button:disabled{opacity:.25;cursor:default;background:none}
+body:not([data-v=work]) .zoom{visibility:hidden}
 
-/* nav */
-/* nav: a floating frosted-glass pill. Light glass over light sections, dark glass over dark ones. */
-.nav { position: fixed; z-index: 40; top: 14px; left: 50%; width: min(980px, calc(100% - 24px)); transform: translateX(-50%); transition: opacity .9s cubic-bezier(.2,.85,.25,1), transform .9s cubic-bezier(.2,.85,.25,1), filter .9s; }
-.nav__inner {
-  display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 9px 0 22px; border-radius: 999px;
-  color: var(--ink);
-  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0)) rgba(255,255,255,.58);
-  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.5), 0 0 0 1px rgba(17,17,19,.06), 0 14px 36px -16px rgba(17,17,19,.28);
-  transition: background-color .4s ease, box-shadow .4s ease, color .4s ease;
-}
-.logo { display: inline-flex; align-items: center; font-weight: 700; font-size: 16px; letter-spacing: -.015em; }
-.logo span { color: var(--accent-soft); font-weight: 500; }
-.logo .logo__name { color: inherit; font-weight: 700; white-space: nowrap; }
-.logo .logo__name em { font-style: normal; font-weight: 500; color: var(--accent); transition: color .4s ease; }
-.nav-links { display: flex; gap: 2px; margin: 0 auto; }
-.nav-links a { padding: 9px 15px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #55555C; transition: color .4s, background-color .2s; }
-@media (hover: hover) { .nav-links a:hover { color: var(--ink); background: rgba(17,17,19,.05); } }
-.nav-cta { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 8px 18px -10px rgba(17,17,19,.6); transition: transform .15s, background-color .4s, color .4s, box-shadow .4s; }
-.nav-cta span { transition: transform .2s; }
-@media (hover: hover) { .nav-cta:hover span { transform: translateX(2px); } }
-.nav-cta:active { transform: scale(.97); }
-/* over dark sections */
-.nav--dark .nav__inner {
-  color: #fff;
-  background-color: rgba(24,24,28,.52);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.08), 0 0 0 1px rgba(0,0,0,.3), 0 14px 36px -16px rgba(0,0,0,.7);
-}
-.nav--dark .logo .logo__name em { color: var(--accent-soft); }
-.nav--dark .nav-links a { color: #B4B4BC; }
-@media (hover: hover) { .nav--dark .nav-links a:hover { color: #fff; background: rgba(255,255,255,.08); } }
-.nav--dark .nav-cta { background: #fff; color: #0B0B0C; box-shadow: 0 8px 20px -10px rgba(255,255,255,.5); }
-@media (max-width: 760px) { .nav { top: 10px; } .nav__inner { height: 54px; padding-left: 18px; } .logo { font-size: 15px; } .nav-links { display: none; } .nav-cta { margin-left: auto; height: 40px; padding: 0 15px; } }
-@media (prefers-reduced-transparency: reduce) { .nav__inner { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } .nav--dark .nav__inner { background: #111113; } }
+/* ---------- views ---------- */
+.view{display:none;padding:calc(env(safe-area-inset-top) + 70px) calc(var(--pad) + env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 110px) calc(var(--pad) + env(safe-area-inset-left));animation:fade .6s ease both}
+.view.on{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 
-/* hero */
-.hero { text-align: center; padding: calc(clamp(28px, var(--vh, 100svh) * .05, 56px) + 74px + var(--lift, 0px)) 0 clamp(40px, 5vw, 64px); }
-.hero-title { margin: 0 auto clamp(20px, var(--vh, 100svh) * .03, 36px); padding: 0 var(--gutter); font-size: clamp(26px, 3.6vw, 44px); font-weight: 600; line-height: 1.12; letter-spacing: -.03em; }
-.hero-title em { font-style: normal; color: var(--accent); }
-@media (max-width: 560px) { .hero-title .br { display: block; } }
-h2 .hl { color: var(--accent); }
-/* intro: nav materializes, headline rises word by word, phones fan out from behind the center one */
-.hero-title .w { display: inline-block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; vertical-align: top; }
-.hero-title .w > i { display: inline-block; font-style: normal; transition: transform .9s cubic-bezier(.2,.85,.25,1) calc(var(--i) * 60ms + 100ms); }
-html.intro .hero-title .w > i { transform: translateY(110%); }
-html.intro .nav { opacity: 0; transform: translateX(-50%) translateY(-14px); filter: blur(8px); }
-html.intro .phone { opacity: 0; }
-html.intro .phone.is-active { transform: translateX(-50%) translateY(56px) scale(.95); }
-html.intro .phone.is-left, html.intro .phone.is-right { transform: translateX(-50%) translateY(40px) scale(.88); }
-html.intro-run .phone { transition-duration: 1.1s, .8s, .6s; }
-html.intro-run .phone.is-active { transition-delay: .3s; }
-html.intro-run .phone.is-left, html.intro-run .phone.is-right { transition-delay: .6s; }
-.reel-nav { transition: opacity .7s, transform .7s cubic-bezier(.2,.85,.25,1); }
-html.intro .reel-nav { opacity: 0; transform: translateY(10px); }
-html.intro-run .reel-nav { transition-delay: .95s; }
+/* ---------- work ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font:600 15px/1 var(--sans);border:1.5px solid var(--ink);transition:transform .15s,background .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.wide{width:100%}
+
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap);align-items:start}
+.tile{display:block;width:100%;background:var(--mat);padding:5.5% 5.5% 4.5%;text-align:left;opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease,background .3s}
+.tile.in{opacity:1;transform:none}
+.tile:hover{background:#e2ded9}
+.tile .frame{position:relative;aspect-ratio:9/16;background:#cfcac4 center/cover no-repeat;overflow:hidden}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile .play{z-index:4}
+.tile .play{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;transition:transform .2s}
+.tile:hover .play{transform:scale(1.08)}
+.tile .play svg{width:13px;height:13px;margin-left:2px;fill:#fff}
+.tile .cap{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:.65em;font:500 13.5px/1.3 var(--sans)}
+.tile .cap span{font-weight:500;color:var(--soft);font-size:12px;white-space:nowrap}
+:root[data-cols="1"] .tile{padding:4% 4% 3.5%}
+:root[data-cols="1"] .grid{max-width:520px;margin-inline:auto}
+:root[data-cols="3"] .tile .play,:root[data-cols="4"] .tile .play,:root[data-cols="5"] .tile .play{width:26px;height:26px;right:5px;bottom:5px}
+:root[data-cols="3"] .tile .cap span,:root[data-cols="4"] .tile .cap span,:root[data-cols="5"] .tile .cap span{display:none}
+:root[data-cols="3"] .tile .cap,:root[data-cols="4"] .tile .cap,:root[data-cols="5"] .tile .cap{font-size:12px}
+
+/* ---------- home hero: name + two price cards ---------- */
+.hero{max-width:760px;margin:0 auto clamp(40px,7vw,64px)}
+.mark{font:700 clamp(38px,11vw,72px)/.95 var(--sans);letter-spacing:-.035em;text-align:center;margin:clamp(8px,3vw,24px) 0 clamp(22px,5vw,36px)}
+.mark i{font-style:normal;font-weight:500;color:var(--soft)}
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.4vw,20px);align-items:stretch}
+.offer{display:flex;flex-direction:column;text-align:left;background:#fff;border:1.5px solid transparent;overflow:hidden;transition:transform .15s,border-color .2s}
+.offer:hover{border-color:rgba(0,0,0,.2)}
+.offer:active{transform:scale(.985)}
+.offer.best{border-color:var(--ink)}
+.offer .media{position:relative;display:block;aspect-ratio:9/16;background:#ddd;overflow:hidden}
+.offer img,.offer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.offer img{object-position:50% 40%}
+.offer .media{background-size:cover;background-position:center}
+.offer .tag{position:absolute;left:10px;top:10px;font:600 11px/1 var(--sans);background:var(--ink);color:#fff;padding:6px 9px;border-radius:99px}
+.offer .body{display:flex;flex-direction:column;gap:4px;padding:12px 13px 14px;flex:1}
+.offer .nm{font:600 clamp(14px,3.6vw,18px)/1.2 var(--sans)}
+.offer .pz{font:600 clamp(22px,6vw,30px)/1 var(--sans);margin-top:2px}
+.offer .pz small{font:500 12px/1 var(--sans);color:var(--soft);margin-left:4px}
+.offer .ds{font:400 13.5px/1.4 var(--sans);color:var(--soft);margin-top:4px;flex:1}
+.offer .bk{align-self:stretch;text-align:center;margin-top:10px;padding:11px 0;border-radius:99px;font:600 14px/1 var(--sans);border:1.5px solid var(--ink)}
+.offer.best .bk{background:var(--ink);color:#fff}
+.more{font:600 15px/1.3 var(--sans);margin:0 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.more span{font-weight:400;font-size:13px;color:var(--soft)}
+.bundle{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px 20px;width:100%;text-align:left;margin-top:clamp(10px,2.4vw,20px);background:#fff;border:1.5px solid var(--ink);padding:18px 18px 18px;transition:transform .15s}
+.bundle:active{transform:scale(.99)}
+.bundle .bt{display:flex;flex-direction:column;gap:4px}
+.bundle .tag{align-self:flex-start;font:600 11px/1 var(--sans);background:var(--ink);color:#fff;padding:6px 9px;border-radius:99px;margin-bottom:6px}
+.bundle .nm{font:600 clamp(17px,4.4vw,20px)/1.2 var(--sans)}
+.bundle .pz{font:600 clamp(28px,7.4vw,36px)/1 var(--sans);margin-top:2px}
+.bundle .pz small{font:500 12px/1 var(--sans);color:var(--soft);margin-left:4px}
+.bundle .ds{font:400 14px/1.45 var(--sans);color:var(--soft);margin-top:6px;max-width:440px}
+.bundle .bk{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font:600 14.5px/1 var(--sans);white-space:nowrap}
+@media(max-width:560px){.bundle{grid-template-columns:minmax(0,1fr)}.bundle .bk{width:100%}}
+.top .logo{transition:opacity .25s}
+body[data-v=work]:not(.past) .top .logo{opacity:0;pointer-events:none}
 
 
-/* phones */
-.stage { position: relative; overflow-x: clip; }
-.phones { position: relative; height: calc(var(--ph) + 70px); max-width: 1100px; margin: 0 auto; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-.phone {
-  position: absolute; left: 50%; top: 0; width: var(--pw); height: var(--ph);
-  padding: 0; border-radius: calc(var(--pw) * .075); background: #000; overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(17,17,19,.08), 0 50px 80px -40px rgba(17,17,19,.6), 0 22px 36px -22px rgba(17,17,19,.45);
-  transform: translateX(-50%); transform-origin: 50% 80%; will-change: transform;
-  transition: transform .9s cubic-bezier(.2,.75,.2,1), opacity .6s, filter .6s;
-  cursor: pointer; -webkit-tap-highlight-color: transparent;
-}
-.phone::before, .phone::after { display: none; }
-.phone::before { left: -3px; top: 22%; height: 9%; box-shadow: 0 calc(var(--pw) * .13) 0 #2A2A2E; }
-.phone::after { right: -3px; top: 28%; height: 13%; }
-.phone__screen { position: relative; height: 100%; border-radius: inherit; }
-.phone__notch { display: none; position: absolute; z-index: 4; top: calc(var(--pw) * .033); left: 50%; width: 37%; height: calc(var(--pw) * .118); transform: translateX(-50%); background: #050506; border-radius: 0 0 calc(var(--pw) * .06) calc(var(--pw) * .06); }
-.phone__notch::after { content: ''; position: absolute; top: 34%; left: 50%; width: 34%; height: 9%; transform: translateX(-50%); border-radius: 4px; background: #1D1D21; }
-.phone__display { position: relative; height: 100%; overflow: hidden; border-radius: inherit; background: #000; isolation: isolate; }
-.phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.phones { will-change: transform; transition: transform .55s cubic-bezier(.2,.75,.2,1); }
-.phones.is-dragging { transition: none; }
-.phone__ui { position: absolute; z-index: 3; inset: auto 0 0; padding: calc(var(--pw) * .3) calc(var(--pw) * .05) calc(var(--pw) * .075); color: #fff; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.55) 45%, rgba(0,0,0,.85)); text-shadow: 0 1px 10px rgba(0,0,0,.6); transition: opacity .4s; }
-.phone__ui small { display: inline-block; padding: calc(var(--pw) * .012) calc(var(--pw) * .035); border-radius: 999px; background: #fff; font-size: calc(var(--pw) * .048); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); text-shadow: none; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
-.phone__ui b { display: block; margin-top: calc(var(--pw) * .03); font-size: calc(var(--pw) * .074); font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.phone__bar { height: 3px; margin-top: calc(var(--pw) * .05); border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
-.phone__bar i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+/* ---------- premium load-in: blurred preview, then the still, then the moving video ---------- */
+.load{background-size:cover;background-position:center}
+.load::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%) 0 0/250% 100%;animation:shine 1.4s ease-in-out infinite;transition:opacity .5s}
+.load.done::before{opacity:0;animation:none}
+@keyframes shine{from{background-position:130% 0}to{background-position:-30% 0}}
+.pst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;filter:blur(14px);transform:scale(1.06);transition:opacity .6s ease,filter .9s ease,transform .9s ease}
+.pst.on{opacity:1;filter:none;transform:none}
+.load video{opacity:0;transition:opacity .7s ease;z-index:2}
+.load video.on{opacity:1}
+.offer .pst{object-position:50% 40%}
+.vw .stage::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid rgba(255,255,255,.18);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;opacity:0;transition:opacity .3s;pointer-events:none}
+.vw.wait .stage::after{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ---------- about ---------- */
+.about{max-width:620px;margin:0 auto}
+.about h1{font:400 clamp(32px,8vw,46px)/1.08 var(--serif);letter-spacing:-.01em;margin:8px 0 22px}
+.intro2{display:grid;gap:22px}
+.polaroid{background:#fff;padding:12px 12px 40px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.07);width:min(78%,300px);justify-self:center;transform:rotate(-1.5deg);margin:0}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+@media(min-width:700px){.intro2{grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}.polaroid{width:100%;justify-self:stretch;margin-top:6px}}
+.letter p{font:400 18px/1.7 var(--serif);color:#2e2e2e}
+.letter p+p{margin-top:.9em}
+.letter .sig{font:italic 400 21px/1.2 var(--serif);color:var(--ink);margin-top:1.2em}
+.about h2{font:600 12.5px/1.4 var(--sans);color:var(--soft);letter-spacing:.01em;margin:44px 0 6px}
+.prog{list-style:none}
+.prog li{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:14px;min-height:56px;padding:8px 0;border-top:1px solid var(--line)}
+.prog li:last-child{border-bottom:1px solid var(--line)}
+.prog img{width:60px;height:36px;object-fit:contain;object-position:left center}
+.prog span{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:500 15.5px/1.3 var(--sans)}
+.prog em{font-style:normal;font-weight:400;color:var(--soft);font-size:13.5px;white-space:nowrap}
+.contact{border-top:1px solid var(--line)}
+.contact a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line);font:500 15.5px/1.3 var(--sans)}
+.contact a span{color:var(--soft);font-weight:400;font-size:14.5px;overflow-wrap:anywhere;text-align:right}
+.about .msg{margin-top:24px}
 
-.phone.is-active { z-index: 3; transform: translateX(-50%); }
-.phone.is-left   { z-index: 1; transform: translateX(calc(-50% - var(--pw) * 1.2)) translateY(calc(var(--pw) * .2)) rotate(-7deg) scale(.92); }
-.phone.is-right  { z-index: 2; transform: translateX(calc(-50% + var(--pw) * 1.2)) translateY(calc(var(--pw) * .2)) rotate(7deg) scale(.92); }
-.phone:not(.is-active) .phone__ui { opacity: 0; }
-@media (hover: hover) { .phone:not(.is-active):hover { filter: brightness(1.06); } }
+/* ---------- bottom bar ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px calc(var(--pad) + env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 8px) calc(var(--pad) + env(safe-area-inset-left));background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-top:1px solid var(--line)}
+.bar nav{display:flex;gap:clamp(4px,4vw,36px)}
+.bar nav a{font:500 15px/1 var(--sans);color:var(--soft);padding:14px 8px;transition:color .2s}
+.bar nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.bar .btn{min-height:44px;padding:0 20px}
+.bar small{font:400 12px/1 var(--sans);color:var(--faint)}
+@media(max-width:700px){.bar small{display:none}}
 
-.reel-nav { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 8px; }
-.dots { display: flex; gap: 8px; }
-.dots button { position: relative; width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: rgba(17,17,19,.18); transition: width .3s, background-color .3s; }
-.dots button::after { content: ''; position: absolute; inset: -17px -4px; } /* a finger-sized tap area around each small dot */
-.dots button[aria-current="true"] { width: 28px; background: var(--ink); }
-.sound { display: inline-flex; align-items: center; justify-content: center; min-width: 148px; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 10px 24px -12px rgba(17,17,19,.6); transition: background-color .2s, transform .2s; }
-@media (hover: hover) { .sound:hover { transform: translateY(-1px); } }
-.sound:active { transform: scale(.97); }
-.sound[aria-pressed="true"] { background: var(--accent); }
+/* ---------- viewer ---------- */
+.vw{position:fixed;inset:0;z-index:50;background:#0d0d0d;color:#fff;display:none;flex-direction:column}
+.vw.on{display:flex;animation:fade .3s ease both}
+.vw .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top) + 6px) 10px 6px}
+.vw .x{display:flex;align-items:center;gap:6px;font:600 15px/1 var(--sans);padding:12px 10px;color:#fff}
+.vw .x svg{width:16px;height:16px;stroke:#fff;stroke-width:2}
+.vw .count{font:500 13px/1 var(--sans);color:rgba(255,255,255,.6);padding:0 10px}
+.vw .stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:0 12px;min-height:0;touch-action:pan-y}
+.vw video{height:100%;max-width:100%;aspect-ratio:9/16;object-fit:contain;background:#000;display:block;border-radius:4px}
+.vw .nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;transition:background .2s}
+.vw .nv:hover{background:rgba(255,255,255,.22)}
+.vw .nv svg{width:20px;height:20px;stroke:#fff;stroke-width:2;fill:none}
+.vw .pv{left:max(14px,env(safe-area-inset-left))}.vw .nx{right:max(14px,env(safe-area-inset-right))}
+@media(max-width:700px){.vw .nv{display:none}}
+.vw .ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px calc(16px + env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 14px) calc(16px + env(safe-area-inset-left))}
+.vw .ttl{font:600 16px/1.3 var(--sans)}
+.vw .ttl small{display:block;font-weight:500;font-size:13px;color:rgba(255,255,255,.6)}
+.vw .btn{border-color:#fff;background:#fff;color:#111;white-space:nowrap}
+.vw .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:500 12px/1 var(--sans);color:rgba(255,255,255,.55);pointer-events:none;transition:opacity .4s}
+@media(min-width:701px){.vw .hint{display:none}}
 
-@media (max-width: 720px) {
-  /* the whole hero fits the first screen, with room left for browser toolbars that sit over the page */
-  :root { --pw: clamp(190px, min(72vw, calc((var(--vh, 100svh) - 296px) / 1.7778)), 290px); }
-  .hero { padding-top: calc(84px + var(--lift, 0px)); min-height: calc(var(--vh, 100svh) + var(--lift, 0px)); } /* cream fills the screen, even in Instagram's browser */
-  .hero-title { margin-bottom: 14px; }
-  .phones { height: calc(var(--ph) + 16px); }
-  .reel-nav { margin-top: 4px; }
-  /* one reel on screen; the others wait just off each side in a looping row and slide in on a swipe */
-  .phones { --step: calc(50vw + var(--pw) / 2 + 24px); }
-  .phone, .phone.is-active, .phone.is-left, .phone.is-right { transform: translateX(calc(-50% + var(--rel, 0) * var(--step))); transition: transform .55s cubic-bezier(.2,.75,.2,1), opacity .6s, filter .6s; }
-  html.intro .phone:not(.is-active) { transform: translateX(calc(-50% + var(--rel, 0) * var(--step))); }
-  .phone.is-wrapping { transition: none; opacity: 0; }
-}
+/* ---------- message sheet ---------- */
+.ms{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(20,20,20,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ms.on{display:flex;animation:fade .25s ease both}
+.ms form{position:relative;width:100%;max-width:520px;max-height:94svh;overflow:auto;background:#fff;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px);border-radius:18px 18px 0 0;animation:up .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(40px)}to{transform:none}}
+@media(min-width:600px){.ms{align-items:center}.ms form{border-radius:18px;padding:28px 28px 24px}}
+.ms .grab{width:40px;height:4px;border-radius:9px;background:#ddd;margin:-8px auto 14px}
+@media(min-width:600px){.ms .grab{display:none}}
+.ms h2{font:400 26px/1.2 var(--serif)}
+.ms .sub{color:var(--soft);font-size:15px;margin-top:4px}
+.ms .lbl{display:block;font:600 13px/1.3 var(--sans);color:var(--soft);margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);font:500 14.5px/1.2 var(--sans);border-radius:99px;transition:background .2s,color .2s}
+.chips input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px}
+.fld{display:block}
+.fld input,.fld textarea{width:100%;font:400 16px/1.45 var(--sans);color:var(--ink);background:#f3f2f0;border:1.5px solid transparent;padding:12px 13px;border-radius:10px;-webkit-appearance:none}
+.fld input::placeholder{color:#a3a3a3}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.fld textarea{resize:none;min-height:96px;font-size:15px;color:#333}
+details.edit{margin-top:16px}
+details.edit summary{font:600 13px/1.3 var(--sans);color:var(--soft);cursor:pointer;list-style:none;padding:6px 0}
+details.edit summary::-webkit-details-marker{display:none}
+details.edit summary::after{content:" — tap to edit"}
+details.edit[open] summary::after{content:""}
+.preview{margin-top:4px;padding:12px 13px;background:#f3f2f0;border-radius:10px;font:400 14.5px/1.5 var(--sans);color:#333;white-space:pre-wrap}
+details.edit[open] .preview{display:none}
+.acts{display:grid;gap:8px;margin-top:18px}
+.err{min-height:1.2em;font:500 13.5px/1.4 var(--sans);color:#b42318;margin-top:8px}
+.sent{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 22px/1 var(--sans);margin:6px 0 16px}
+.ok{min-height:1.4em;font:500 14px/1.4 var(--sans);color:#1b7a3d;margin-top:10px;text-align:center}
+.mail{font:400 13px/1.4 var(--sans);color:var(--soft);text-align:center}
+.ms .close{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:26px;color:var(--soft)}
 
-/* sections */
-.sec { padding: clamp(80px, 11vw, 120px) 0; }
-.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-h2 { margin-top: 14px; font-size: clamp(34px, 5vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; }
-.sec-head { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px 48px; align-items: end; margin-bottom: 44px; }
-.sec-head > p { color: var(--body); font-size: 17px; padding-bottom: 6px; }
-@media (max-width: 760px) { .sec-head { grid-template-columns: 1fr; } }
-
-/* programs: logos climb from middle school (left, low) to D1 (right, high) */
-.climb-sec { position: relative; overflow: hidden; background: #0B0B0C; color: #fff; }
-.climb-sec::before { content: ''; position: absolute; right: -10%; top: -20%; width: 70%; height: 90%; background: radial-gradient(closest-side, rgba(123,97,255,.22), transparent); pointer-events: none; }
-.climb-sec .eyebrow { color: var(--nav-muted); }
-.climb-sec h2 .hl { color: var(--accent-soft); }
-.climb-head { position: relative; text-align: center; margin-bottom: clamp(48px, 7vw, 80px); }
-.climb { position: relative; }
-.climb__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.climb__line line { stroke: url(#climbGrad); stroke-width: 2; stroke-linecap: round; transition: stroke-dashoffset 1.6s cubic-bezier(.45,0,.2,1); }
-.climb__steps { position: relative; list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; align-items: end; }
-.step { --rise: 34px; display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: calc(var(--i) * var(--rise)); transition: opacity .5s, transform .5s cubic-bezier(.2,.75,.2,1); transition-delay: calc(var(--i) * 70ms + 50ms); }
-/* hidden only once the reveal script is running, so the section can never get stuck invisible */
-html.rv .climb:not(.is-in) .step { opacity: 0; transform: translateY(18px); }
-.step__stop { position: relative; display: grid; place-items: center; width: min(124px, 100%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #1E1E22, #0F0F11 70%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 20px 40px -20px rgba(0,0,0,.9); }
-.step__stop img { width: 64%; height: 64%; object-fit: contain; }
-.step__stop img.is-wordmark { width: 80%; }
-.step__stop img.is-badge { width: 90%; height: 90%; }
-.step--top .step__stop { box-shadow: inset 0 0 0 1.5px var(--accent-soft), 0 0 50px -6px rgba(123,97,255,.65); }
-.step__txt { height: 58px; margin-top: 16px; }
-.step__lvl { display: block; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--nav-muted); }
-.step--top .step__lvl { color: var(--accent-soft); }
-/* the media and agency names under the climb, set as a quiet wordmark row */
-.also { position: relative; margin-top: clamp(56px, 8vw, 88px); padding-top: 28px; border-top: 1px solid rgba(255,255,255,.08); text-align: center; }
-.also__head { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--nav-muted); }
-.also__list { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px clamp(20px, 5vw, 56px); margin-top: 22px; }
-.also__list li { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 150px; }
-.also__list img { width: 88px; height: 88px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 18px 36px -18px rgba(0,0,0,.9); }
-.also__list span { font-size: 14px; font-weight: 600; line-height: 1.3; color: #fff; text-align: center; }
-.step__txt b { display: block; margin-top: 4px; font-size: 15px; font-weight: 600; line-height: 1.25; }
-@media (max-width: 760px) {
-  /* phones: a ladder from Gaels United down to D1; the line climbs as you scroll and lights each program it reaches */
-  .climb__line { display: none; }
-  .climb__steps { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
-  .climb__steps::before, .climb__steps::after { content: ''; position: absolute; z-index: 0; left: 39px; top: 40px; bottom: 40px; width: 2px; border-radius: 2px; }
-  .climb__steps::before { background: rgba(255,255,255,.08); }
-  .climb__steps::after { background: linear-gradient(rgba(163,145,255,.3), var(--accent-soft)); transform-origin: 50% 0; transform: scaleY(var(--p, 0)); transition: transform .3s cubic-bezier(.2,.75,.2,1); }
-  .step { flex-direction: row; justify-content: flex-start; gap: 18px; margin: 0; text-align: left; }
-  .step__stop { flex: none; width: 80px; }
-  .step__txt { height: auto; margin: 0; }
-  /* the line runs behind the logo circles; unlit programs dim their logo and text, never the circle, so the line stays hidden */
-  .climb .step, html.rv .climb:not(.is-in) .step { opacity: 1; transform: none; transition: none; }
-  .climb .step__stop { z-index: 1; transition: transform .7s cubic-bezier(.3,1.35,.5,1), box-shadow .8s ease; }
-  .climb .step:not(.is-lit) .step__stop { transform: scale(.84); }
-  .climb .step__stop img { transition: filter .6s ease, opacity .6s ease; }
-  .climb .step:not(.is-lit) .step__stop img { opacity: .3; filter: grayscale(1); }
-  .climb .step__txt { transition: transform .7s cubic-bezier(.2,.75,.2,1), opacity .6s ease; }
-  .climb .step:not(.is-lit) .step__txt { opacity: .28; transform: translateX(-10px); }
-  .climb .step--top:not(.is-lit) .step__stop { box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 20px 40px -20px rgba(0,0,0,.9); }
-}
-
-/* how it works: photo + three plain steps */
-.how2 { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 6vw, 80px); align-items: center; }
-.how2__photo { overflow: hidden; aspect-ratio: 4 / 5; border-radius: 22px; background: #2A1A20; box-shadow: 0 40px 70px -40px rgba(17,17,19,.5); }
-.how2__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
-.how2 h2 { margin-top: 12px; }
-.how2__head { margin-top: 40px; }
-.how2__steps { list-style: none; margin-top: 12px; border-top: 1px solid var(--line); }
-.how2__steps li { display: grid; grid-template-columns: 56px 1fr; gap: 2px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.how2__steps .n { grid-row: span 2; font-size: 15px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 4px; }
-.how2__steps b { font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
-.how2__steps span { font-size: 16px; color: var(--body); }
-.how2 .pill { margin-top: 30px; }
-/* packages: three rows under the steps, each opens booking */
-.tiers { margin-top: 30px; }
-.tiers__head { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.tier { display: grid; grid-template-columns: 1fr auto; gap: 2px 18px; align-items: center; margin-top: 10px; padding: 15px 18px; border: 1px solid #26262B; border-radius: 16px; background: var(--ink); color: #fff; box-shadow: 0 16px 32px -22px rgba(17,17,19,.7); transition: transform .2s, box-shadow .2s, border-color .2s; }
-@media (hover: hover) { .tier:hover { transform: translateY(-1px); border-color: rgba(163,145,255,.5); box-shadow: 0 20px 36px -20px rgba(17,17,19,.8); } }
-.tier:active { transform: scale(.99); }
-.tier__name { font-size: 18px; font-weight: 600; letter-spacing: -.015em; }
-.tier__name i { margin-left: 6px; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: #fff; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: 2px; }
-.tier__desc { grid-column: 1; font-size: 14px; line-height: 1.45; color: #B4B4BC; }
-.tier__price { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: -.03em; }
-.tier__price small { display: block; margin-top: 5px; font-size: 12px; font-weight: 500; letter-spacing: 0; color: #8B8B95; }
-.tiers__terms { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 13.5px; color: var(--body); }
-.tiers__terms li { position: relative; padding-left: 16px; }
-.tiers__terms li::before { content: ''; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.how2__fine { margin-top: 10px; font-size: 13px; color: var(--muted); }
-.tier--main { border-color: var(--accent); background: radial-gradient(120% 140% at 100% 0%, rgba(91,61,245,.35), transparent 60%), var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--accent), 0 22px 44px -22px rgba(91,61,245,.75); }
-.tier--main .tier__desc { color: #C9C6D6; }
-.tier--main .tier__price small { color: var(--accent-soft); }
-.tier--main .tier__name i { background: var(--accent-soft); color: var(--ink); }
-@media (hover: hover) { .tier--main:hover { border-color: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-soft), 0 26px 50px -22px rgba(91,61,245,.9); } }
-@media (max-width: 860px) {
-  .how2 { grid-template-columns: 1fr; }
-  .how2__photo { aspect-ratio: 1 / 1; }
-  .how2__photo img { object-position: 50% 55%; }
-  .how2__steps li { grid-template-columns: 36px 1fr; }
-}
-
-footer { background: var(--dark); color: #8B8B95; font-size: 13px; text-align: center; padding: 8px var(--gutter) 40px; }
-@media (hover: hover) { footer a:hover { color: #fff; } }
-
-/* message sheet */
-.qm { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; }
-.qm[hidden] { display: none; }
-.qm [hidden] { display: none !important; }
-.qm__scrim { position: absolute; inset: 0; background: rgba(11,11,12,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: qmFade .25s ease; }
-.qm__card { position: relative; width: min(480px, 100%); max-height: calc(100% - 8px); overflow-y: auto; padding: 28px 26px 22px; border-radius: 24px; background: var(--white); color: var(--ink); box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); animation: qmUp .35s cubic-bezier(.2,.75,.2,1); }
-@keyframes qmFade { from { opacity: 0; } }
-@keyframes qmUp { from { opacity: 0; transform: translateY(24px); } }
-.qm__close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(17,17,19,.06); font-size: 22px; line-height: 1; color: var(--muted); }
-@media (hover: hover) { .qm__close:hover { color: var(--ink); } }
-.qm__eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.qm__title { margin-top: 6px; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
-.qm__hint { margin-top: 8px; color: var(--body); font-size: 15px; }
-.qm__pkgs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.qm__pkgs label { position: relative; cursor: pointer; }
-.qm__pkgs input { position: absolute; opacity: 0; pointer-events: none; }
-.qm__pkgs span { display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600; transition: border-color .15s, background-color .15s, color .15s; }
-@media (hover: hover) { .qm__pkgs label:hover span { border-color: rgba(91,61,245,.45); } }
-.qm__pkgs input:checked + span { border-color: var(--accent); background: var(--accent); color: #fff; }
-.qm__pkgs input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-.qm__field { display: block; margin-top: 16px; }
-.qm__field > span { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--body); }
-.qm__field textarea, .qm__field input { display: block; width: 100%; padding: 12px 14px; border: 1px solid rgba(17,17,19,.14); border-radius: 14px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.45; resize: none; overflow: hidden; outline: none; transition: border-color .15s, box-shadow .15s; }
-.qm__field textarea:focus, .qm__field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(91,61,245,.15); }
-.qm__q { margin-top: 18px; font-size: 13px; font-weight: 600; color: var(--body); }
-.qm__q + .qm__pkgs { margin-top: 8px; }
-.qm__pkgs span { min-height: 44px; }
-.qm__field i { font-style: normal; font-weight: 500; color: var(--muted); margin-left: 4px; }
-.qm__grid { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 10px; }
-.qm__grid .qm__field { min-width: 0; }
-.qm__err { min-height: 20px; margin-top: 8px; font-size: 14px; color: #D92D20; }
-.qm__send { width: 100%; margin-top: 4px; height: 52px; }
-.qm__send:disabled { opacity: .6; }
-.qm__ig { display: block; width: 100%; margin-top: 12px; padding: 8px; border: 0; background: none; font-size: 14px; font-weight: 600; color: var(--accent); }
-.qm__ok { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 24px; font-weight: 700; margin-bottom: 14px; }
-#qmDone .qm__send { margin-top: 22px; }
-@media (max-width: 560px) {
-  .qm { place-items: end center; padding: 0; }
-  .qm__card { width: 100%; border-radius: 24px 24px 0 0; padding-bottom: calc(22px + env(safe-area-inset-bottom)); animation-name: qmSheet; }
-  @keyframes qmSheet { from { transform: translateY(100%); } }
-}
-.tiers__free { display: block; padding: 12px 18px; border: 1px dashed rgba(91,61,245,.45); border-radius: 14px; background: rgba(91,61,245,.06); font-size: 14.5px; color: var(--body); transition: background-color .2s, border-color .2s; }
-.tiers__free b { color: var(--accent); font-weight: 700; }
-@media (hover: hover) { .tiers__free:hover { background: rgba(91,61,245,.1); border-color: var(--accent); } }
-.tier--small { padding-block: 12px; }
-.tier--small .tier__name { font-size: 16px; }
-.tier--small .tier__price { font-size: 22px; }
-
-.reveal { transition: opacity .6s, transform .6s cubic-bezier(.2,.75,.2,1); }
-html.rv .reveal:not(.is-in) { opacity: 0; transform: translateY(16px); }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal, html.rv .reveal:not(.is-in) { opacity: 1; transform: none; }
-  html { scroll-behavior: auto; }
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tile{opacity:1;transform:none}}
 </style>
-<script>
-(() => {
-  const root = document.documentElement;
-  // iPhones only show the pressed (:active) look when the page listens for touches.
-  document.addEventListener('touchstart', () => {}, { passive: true });
-  // A load starts at the top of the page. After a pull-to-refresh, the Google app and Chrome on iPhone settle the
-  // page about 60px down on their own. Scrolling it back from code leaves their address bar covering the nav, and
-  // turning pull-to-refresh off also kills the bounce at the top, which leaves their address bar unable to come
-  // back. So instead the hero moves down by the same amount, and the headline sits right under the nav as on a
-  // fresh load. That tracks the browser until the visitor really scrolls (finger moving up, a tap, the wheel, a
-  // key); a pull down doesn't count. Skipped when the visitor came in on a link to a section.
-  if (!location.hash) {
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    let moved = false, touchY = null;
-    const scrolled = () => { moved = true; root.dataset.scrolled = ''; };
-    addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
-    addEventListener('touchmove', (e) => { if (touchY !== null && touchY - e.touches[0].clientY > 10) scrolled(); }, { passive: true });
-    addEventListener('wheel', (e) => { if (e.deltaY > 0) scrolled(); }, { passive: true });
-    addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') scrolled(); }, { passive: true });
-    addEventListener('click', scrolled, { capture: true });
-    addEventListener('keydown', scrolled);
-    let lift = 0;
-    const fit = () => {
-      if (moved) return;
-      lift = scrollY > 0 && scrollY <= 150 ? Math.round(scrollY) : 0;
-      root.style.setProperty('--lift', `${lift}px`);
-    };
-    // Once the visitor scrolls back to the very top, the browser has sorted itself out: ease the extra space away.
-    addEventListener('scroll', () => {
-      if (!moved || !lift || scrollY > 0) return;
-      lift = 0;
-      root.classList.add('lift-ease');
-      root.style.setProperty('--lift', '0px');
-    }, { passive: true });
-    const hold = matchMedia('(pointer: coarse)').matches ? 10000 : 1500;
-    const check = setInterval(fit, 100);
-    addEventListener('scroll', fit, { passive: true });
-    addEventListener('load', () => setTimeout(() => { fit(); clearInterval(check); removeEventListener('scroll', fit); }, hold));
-  }
-  // The hero is sized from the screen height measured once at load. Phone browsers change the height as their
-  // toolbars slide in and out while scrolling, so only a width change (rotation) or a desktop window re-measures.
-  const setVh = () => root.style.setProperty('--vh', `${innerHeight}px`);
-  let lastW = innerWidth;
-  setVh();
-  addEventListener('resize', () => {
-    if (innerWidth === lastW && !matchMedia('(pointer: fine)').matches) return;
-    lastW = innerWidth;
-    setVh();
-  });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  root.classList.add('intro', 'intro-run');
-  let played = false;
-  const play = () => {
-    if (played) return;
-    played = true;
-    void root.offsetHeight; // commit the starting pose so the transitions run from it
-    root.classList.remove('intro');
-    setTimeout(() => root.classList.remove('intro-run'), 2200);
-  };
-  addEventListener('DOMContentLoaded', () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(play));
-  setTimeout(play, 900);
-})();
-</script>
 </head>
-<body>
+<body data-v="work">
 
-<header class="nav">
-  <div class="nav__inner">
-    <a href="#top" class="logo"><span class="logo__name">Ethan Long <em>Media</em></span></a>
-    <nav class="nav-links">
-      <a href="#pricing">Pricing</a>
-      <a href="#reels">Programs</a>
-    </nav>
-    <a href="#book" class="nav-cta">Message me <span aria-hidden="true">→</span></a>
+<header class="top">
+  <a href="#" class="logo" data-go="work">Ethan Long <i>Media</i></a>
+  <div class="zoom" role="group" aria-label="Grid size">
+    <span>View</span>
+    <button type="button" id="less" aria-label="Smaller videos, more per row">−</button>
+    <button type="button" id="more" aria-label="Bigger videos, fewer per row">+</button>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <h1 class="hero-title"><span class="w"><i style="--i:0">Basketball</i></span> <span class="w"><i style="--i:1">film</i></span> <span class="w"><i style="--i:2">that</i></span> <span class="br"><span class="w"><i style="--i:3">gets</i></span> <span class="w"><i style="--i:4">players</i></span> <span class="w"><i style="--i:5"><em>seen</em>.</i></span></span></h1>
-    <div class="stage">
-      <div class="phones" id="phones">
-        <div class="phone" data-title="Michigan at CMU" data-kind="Game reel">
-          <div class="phone__screen"><span class="phone__notch"></span>
-            <div class="phone__display">
-              <video src="media/reel-michigan.mp4?v=3" poster="media/reel-michigan.jpg?v=3" muted playsinline preload="auto"></video>
-              <div class="phone__ui"><small>Division 1</small><b>Michigan at CMU</b><div class="phone__bar"><i></i></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="phone" data-title="Game Day" data-kind="Game reel">
-          <div class="phone__screen"><span class="phone__notch"></span>
-            <div class="phone__display">
-              <video src="media/reel-1.mp4" poster="media/reel-1.jpg" muted playsinline preload="auto"></video>
-              <div class="phone__ui"><small>Division 1</small><b>Game Day</b><div class="phone__bar"><i></i></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="phone" data-title="Northwood Scrimmage" data-kind="Scrimmage reel">
-          <div class="phone__screen"><span class="phone__notch"></span>
-            <div class="phone__display">
-              <video src="media/reel-2.mp4" poster="media/reel-2.jpg" muted playsinline preload="auto"></video>
-              <div class="phone__ui"><small>Division 2</small><b>Northwood Scrimmage</b><div class="phone__bar"><i></i></div></div>
-            </div>
-          </div>
-        </div>
+<main>
+  <section class="view on" id="v-work" aria-label="Work">
+    <div class="hero">
+      <h1 class="mark">Ethan Long <i>Media</i></h1>
+      <div class="offers">
+        <button type="button" class="offer" data-pkg="photos">
+          <span class="media load" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAYABADASEAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgME/8QAIhAAAgIBAwQDAAAAAAAAAAAAAQIDBBEABSESEzFRYeHx/8QAFgEAAwAAAAAAAAAAAAAAAAAAAAID/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAERAiH/2gAMAwEAAhEDEQA/ANFDcqtgkNGUZRkoVzpXiJ2Pak7CwqWkUDyCOPHzovQgq2yVqxWZo3YpjB98/ehu0ccG2W51SVCY+CRwcHx+6nnVHahCOxIEyZmU+tDcbL26bwPKehhggAcjOqOCI//Z')"><img class="pst" src="img/game-photo.jpg" width="1717" height="2576" alt="Game photo of a Hemlock player, number 22"></span>
+          <span class="body">
+            <span class="nm">Game Pack</span>
+            <span class="pz">$25<small>per game</small></span>
+            <span class="ds">5–10 photos from your game.</span>
+            <span class="bk">Book →</span>
+          </span>
+        </button>
+        <button type="button" class="offer" data-pkg="video">
+          <span class="media load" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABAIDBf/EACIQAAICAgICAgMAAAAAAAAAAAECAxEABBIhMUEFYRMiI//EABUBAQEAAAAAAAAAAAAAAAAAAAEE/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECESH/2gAMAwEAAhEDEQA/AI0tqOd1j5i2NDsecWJl/YkEWbAwEPx0OmiPtxGNGrjKjXy6uqPjL2oGbY/kW4LQp1Nnrv1XvHEGs6G042tfW13dgYmBjZTRBA8nHDamZOXLv3mu3FE0RdokLKQQSv3iR8frMlfjofRIyC7ddKElJ//Z')"><img class="pst" src="media/viral.jpg" alt="" decoding="async"><video id="heroVid" src="assets/video/viral.mp4" muted loop playsinline autoplay preload="auto"></video></span>
+          <span class="body">
+            <span class="nm">Highlight Video</span>
+            <span class="pz">$35<small>per game</small></span>
+            <span class="ds">A 15–30 sec highlight from your game, with 1 revision.</span>
+            <span class="bk">Book →</span>
+          </span>
+        </button>
       </div>
-      <div class="reel-nav">
-        <div class="dots" id="dots" role="tablist" aria-label="Reels">
-          <button type="button" aria-label="Reel 1"></button><button type="button" aria-label="Reel 2"></button><button type="button" aria-label="Reel 3"></button>
-        </div>
-        <button class="sound" id="sound" type="button" aria-pressed="false"></button>
-      </div>
+      <button type="button" class="bundle" data-pkg="game">
+        <span class="bt">
+          <span class="tag">Best value</span>
+          <span class="nm">Game Pack Bundle</span>
+          <span class="pz">$45<small>per game</small></span>
+          <span class="ds">Your game photos, a custom player graphic and a 15–30 sec highlight video with 1 revision.</span>
+        </span>
+        <span class="bk">Book the Bundle →</span>
+      </button>
     </div>
+    <h2 class="more">More work <span>Tap any video to watch with sound</span></h2>
+    <div class="grid" id="grid"></div>
   </section>
 
-  <section class="sec" id="pricing">
-    <div class="wrap how2">
-      <div class="how2__photo reveal"><img src="media/ethan-desk.jpg" width="1080" height="1920" alt="Ethan Long at his desk with his camera" loading="lazy"></div>
-      <div class="reveal">
-        <p class="eyebrow">Pricing</p>
-        <h2>Pick your package.<br><span class="hl">Tap it to message me.</span></h2>
-        <div class="tiers">
-          <a href="#book" data-pkg="free" class="tier tier--free">
-            <span class="tier__name">Free Photo</span>
-            <span class="tier__desc">One tagged photo from a game I'm at. I don't shoot every player, so message me and I'll look for you.</span>
-            <span class="tier__price">Free</span>
-          </a>
-          <a href="#book" data-pkg="photos" class="tier">
-            <span class="tier__name">Game Pack</span>
-            <span class="tier__desc">5–10 photos from your game.</span>
-            <span class="tier__price">$25<small>per game</small></span>
-          </a>
-          <a href="#book" data-pkg="game" class="tier tier--main">
-            <span class="tier__name">Game Pack Bundle <i>Best value</i></span>
-            <span class="tier__desc">Your game photos, a custom player graphic and a 15–30 sec highlight video with 1 revision.</span>
-            <span class="tier__price">$45<small>per game</small></span>
-          </a>
+  <section class="view" id="v-info" aria-label="About">
+    <article class="about">
+      <h1>Thank you for being here.</h1>
+      <div class="intro2">
+        <figure class="polaroid"><img src="img/ethan-about.jpg?v=2" width="860" height="1075" alt="Ethan Long at his desk with his camera" loading="lazy"></figure>
+        <div class="letter">
+          <p>I'm Ethan. I'm a senior at Hemlock, and I play varsity basketball, so I know what it takes to show up every day, put in the work, and hope someone notices.</p>
+          <p>That's why I film. Every player deserves to see their best moments the way they felt them, and to have something real to show coaches, family and friends.</p>
+          <p>When I'm at your game, I'm not just pointing a camera. I'm watching for the moment you'll want to keep forever. Thank you for trusting me with it.</p>
+          <p class="sig">Ethan Long</p>
         </div>
       </div>
-    </div>
-  </section>
 
+      <h2>Programs I've shot for</h2>
+      <ul class="prog" id="prog"></ul>
 
-  <section class="sec climb-sec" id="reels">
-    <div class="wrap">
-      <div class="climb-head reveal"><p class="eyebrow">Programs I've shot for</p><h2>Every level.<br><span class="hl">Middle school to D1.</span></h2></div>
-      <div class="climb" id="climb">
-        <svg class="climb__line" aria-hidden="true">
-          <defs><linearGradient id="climbGrad" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A391FF" stop-opacity=".15"/><stop offset="1" stop-color="#A391FF"/></linearGradient></defs>
-          <line/>
-        </svg>
-        <ol class="climb__steps">
-          <li class="step" style="--i:0">
-            <div class="step__stop"><img class="is-badge" src="media/logos/gaels-united.png" alt="Gaels United Basketball"></div>
-            <div class="step__txt"><span class="step__lvl">Middle School</span><b>Gaels United</b></div>
-          </li>
-          <li class="step" style="--i:1">
-            <div class="step__stop"><img class="is-wordmark" src="media/logos/real.png" alt="REAL Basketball"></div>
-            <div class="step__txt"><span class="step__lvl">High School Travel</span><b>REAL Basketball</b></div>
-          </li>
-          <li class="step" style="--i:2">
-            <div class="step__stop"><img src="media/logos/mid-michigan.png" alt="Mid Michigan College Lakers"></div>
-            <div class="step__txt"><span class="step__lvl">Junior College</span><b>Mid Michigan College</b></div>
-          </li>
-          <li class="step" style="--i:3">
-            <div class="step__stop"><img src="media/logos/northwood.png" alt="Northwood Timberwolves"></div>
-            <div class="step__txt"><span class="step__lvl">Division 2</span><b>Northwood</b></div>
-          </li>
-          <li class="step" style="--i:4">
-            <div class="step__stop"><img src="media/logos/cmu.svg" alt="Central Michigan Chippewas"></div>
-            <div class="step__txt"><span class="step__lvl">Division 1</span><b>Central Michigan</b></div>
-          </li>
-          <li class="step step--top" style="--i:5">
-            <div class="step__stop"><img src="media/logos/michigan.png" alt="Michigan Wolverines"></div>
-            <div class="step__txt"><span class="step__lvl">Big Ten</span><b>Michigan</b></div>
-          </li>
-        </ol>
+      <h2>Also filmed for</h2>
+      <ul class="prog" id="also"></ul>
+
+      <h2>Get in touch</h2>
+      <div class="contact">
+        <a href="https://www.instagram.com/ethan_long_media/" target="_blank" rel="noopener">Instagram <span>@ethan_long_media ↗</span></a>
+        <a href="https://www.tiktok.com/@ethanlongmedia" target="_blank" rel="noopener">TikTok <span>@ethanlongmedia ↗</span></a>
+        <a href="mailto:ethanlongmedia@gmail.com">Email <span>ethanlongmedia@gmail.com</span></a>
       </div>
-      <div class="also reveal">
-        <p class="also__head">Also filmed for</p>
-        <ul class="also__list">
-          <li><img src="media/logos/thrill.png" width="320" height="320" alt="" loading="lazy"><span>THRILL Sports</span></li>
-          <li><img src="media/logos/mbn.png" width="320" height="320" alt="" loading="lazy"><span>MAC Basketball Network</span></li>
-          <li><img src="media/logos/flocollege.png" width="320" height="320" alt="" loading="lazy"><span>FloCollege</span></li>
-        </ul>
-      </div>
-    </div>
+      <button type="button" class="btn solid wide msg" data-pkg="question">Message me</button>
+    </article>
   </section>
 </main>
 
-<footer>© Ethan Long Media · <a href="https://www.instagram.com/ethan_long_media/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@ethanlongmedia" target="_blank" rel="noopener">TikTok</a> · <a href="mailto:ethanlongmedia@gmail.com">ethanlongmedia@gmail.com</a> · <a href="#book">Message me</a></footer>
+<footer class="bar">
+  <nav aria-label="Pages">
+    <a href="#" data-go="work">Work</a>
+    <a href="#info" data-go="info">About</a>
+  </nav>
+  <small>© Ethan Long Media</small>
+  <button type="button" class="btn solid" data-pkg="game">Book</button>
+</footer>
 
-<!-- Message sheet: tap a package, the message is written for you, tap send -->
-<div class="qm" id="quiz" role="dialog" aria-modal="true" aria-labelledby="qmTitle" hidden>
-  <div class="qm__scrim" data-close></div>
-  <form class="qm__card" id="qmForm" novalidate>
-    <input type="hidden" name="access_key" value="cbd6a85a-3db1-4b46-b152-c742444db780">
-    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-    <button class="qm__close" type="button" data-close aria-label="Close">×</button>
-    <div id="qmAsk">
-      <p class="qm__eyebrow">Message Ethan</p>
-      <h2 class="qm__title" id="qmTitle">Get your game photos.</h2>
-      <div class="qm__pkgs" role="radiogroup" aria-label="What do you want?">
-        <label><input type="radio" name="package" value="free"><span>Free Photo</span></label>
-        <label><input type="radio" name="package" value="photos"><span>Game Pack · $25</span></label>
-        <label><input type="radio" name="package" value="game"><span>Game Pack Bundle · $45</span></label>
-        <label><input type="radio" name="package" value="question"><span>Just a question</span></label>
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Video viewer">
+  <div class="hd">
+    <button type="button" class="x" id="vwX"><svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13"/></svg>Close</button>
+    <span class="count" id="vwC"></span>
+  </div>
+  <div class="stage" id="vwS">
+    <button type="button" class="nv pv" id="vwP" aria-label="Previous video"><svg viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6"/></svg></button>
+    <video id="vwV" controls playsinline preload="auto"></video>
+    <button type="button" class="nv nx" id="vwN" aria-label="Next video"><svg viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></svg></button>
+    <span class="hint" id="vwH">Swipe for the next video</span>
+  </div>
+  <div class="ft">
+    <p class="ttl" id="vwT"></p>
+    <button type="button" class="btn" id="vwB">Get one for your game</button>
+  </div>
+</div>
+
+<div class="ms" id="ms" role="dialog" aria-modal="true" aria-labelledby="msTitle">
+  <form id="msForm" novalidate>
+    <div class="grab"></div>
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <div id="msAsk">
+    <h2 id="msTitle">Book your game.</h2>
+    <p class="sub" id="msSub">Fill in a few things and it comes straight to me.</p>
+    <span class="lbl">What do you want?</span>
+    <div class="chips" id="msPkgs"></div>
+    <div id="msOrder">
+      <span class="lbl">Who and when</span>
+      <div class="row2">
+        <label class="fld"><input id="msName" autocomplete="off" placeholder="Player's name" aria-label="Player's name"></label>
+        <label class="fld"><input id="msNum" inputmode="numeric" autocomplete="off" placeholder="Jersey #" aria-label="Jersey number"></label>
       </div>
-      <div id="qmOrder">
-        <p class="qm__q">Sport</p>
-        <div class="qm__pkgs" role="radiogroup" aria-label="Sport">
-          <label><input type="radio" name="sport" value="Basketball"><span>Basketball</span></label>
-          <label><input type="radio" name="sport" value="Track"><span>Track</span></label>
-          <label><input type="radio" name="sport" value="Softball"><span>Softball</span></label>
-          <label><input type="radio" name="sport" value="Baseball"><span>Baseball</span></label>
-          <label><input type="radio" name="sport" value="Volleyball"><span>Volleyball</span></label>
-          <label><input type="radio" name="sport" value="Football"><span>Football</span></label>
-          <label><input type="radio" name="sport" value="Soccer"><span>Soccer</span></label>
-          <label><input type="radio" name="sport" value="Other"><span>Other</span></label>
-        </div>
-        <div class="qm__grid">
-          <label class="qm__field"><span>Athlete's name</span><input id="qmName" name="athlete" autocomplete="off" placeholder="First and last"></label>
-          <label class="qm__field"><span>Jersey #</span><input id="qmNum" name="jersey" inputmode="numeric" autocomplete="off" placeholder="Optional"></label>
-        </div>
-      </div>
-      <label class="qm__field" id="qmMsgWrap" hidden><span>Your question</span><textarea id="qmMsg" name="message" rows="4"></textarea></label>
-      <label class="qm__field"><span>Drop your email or number. I'll get back to you.</span><input id="qmEmail" name="contact" type="text" autocomplete="on" autocapitalize="off" spellcheck="false" placeholder="you@email.com or (989) 555-1234"></label>
-      <p class="qm__err" id="qmErr" aria-live="polite"></p>
-      <button class="pill pill--dark qm__send" type="submit" id="qmSend">Send to Ethan →</button>
+      <label class="fld" style="display:block;margin-top:10px"><input id="msGame" autocomplete="off" placeholder="Game, like Hemlock vs Freeland, Jan 8" aria-label="Team and game"></label>
     </div>
-    <div id="qmDone" hidden>
-      <div class="qm__ok">✓</div>
-      <h2 class="qm__title">Sent.</h2>
-      <p class="qm__hint" id="qmDoneHint">I got your message and I'll get back to you soon.</p>
-      <button class="pill pill--dark qm__send" type="button" data-close>Back to the site</button>
+    <details class="edit" id="msEdit">
+      <summary>Your message</summary>
+      <div class="preview" id="msPrev"></div>
+      <label class="fld"><textarea id="msText" rows="4" aria-label="Your message"></textarea></label>
+    </details>
+    <span class="lbl">Where should I get back to you?</span>
+    <label class="fld"><input id="msContact" type="text" autocomplete="on" autocapitalize="off" spellcheck="false" placeholder="you@email.com or (989) 555-1234" aria-label="Your email or phone number"></label>
+    <input type="checkbox" id="msBot" style="display:none" tabindex="-1" autocomplete="off">
+    <p class="err" id="msErr" aria-live="polite"></p>
+    <div class="acts">
+      <button type="button" class="btn solid wide" id="msSend">Send to Ethan</button>
+      <button type="button" class="btn ghost wide" id="msIG">Message on Instagram instead</button>
+    </div>
+    <p class="ok" id="msOk" aria-live="polite"></p>
+    <p class="mail">ethanlongmedia@gmail.com · @ethan_long_media</p>
+    </div>
+    <div id="msDone" hidden>
+      <div class="sent">✓</div>
+      <h2>Sent.</h2>
+      <p class="sub" id="msDoneHint">I got your message and I'll get back to you soon.</p>
+      <div class="acts"><button type="button" class="btn solid wide" data-close>Back to the site</button></div>
     </div>
   </form>
 </div>
 
 <script>
-/* ---------- reveal on scroll ----------
-   Its own script, so an error anywhere else can't leave the lower sections invisible.
-   Content is only hidden once this has started (html.rv), and anything that has
-   already scrolled into view is shown even if the observer misses it. */
-(() => {
-  const els = [...document.querySelectorAll('.reveal, .climb')];
-  const show = (el) => el.classList.add('is-in');
-  if (!('IntersectionObserver' in window)) return;
-  document.documentElement.classList.add('rv');
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
-  els.forEach((el) => io.observe(el));
-  const sweep = () => {
-    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 80;
-    els.forEach((el) => { if (atEnd || el.getBoundingClientRect().top < innerHeight) show(el); });
-  };
-  addEventListener('scroll', sweep, { passive: true });
-  addEventListener('resize', sweep);
-  addEventListener('load', sweep);
-  setTimeout(sweep, 1500);
-})();
-</script>
-<script>
-/* ---------- phones: the front phone plays, then the next one comes forward ---------- */
-(() => {
-  const phones = [...document.querySelectorAll('.phone')];
-  const dots = [...document.querySelectorAll('#dots button')];
-  const soundBtn = document.getElementById('sound');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ICON_OFF = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>';
-  const ICON_ON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
-  let active = 0, soundOn = false, inView = true;
+{
+const IG = 'https://ig.me/m/ethan_long_media';
+const EMAIL = 'ethanlongmedia@gmail.com';
 
-  const video = (i) => phones[i].querySelector('video');
-  const row = matchMedia('(max-width: 720px)'); // phones: reels sit in a row, one on screen
+const VIDS = [
+  {src:'media/reel-michigan.mp4', poster:'media/reel-michigan.jpg', lq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAIEBv/EACQQAAIBAwQCAgMAAAAAAAAAAAECAwQRIQAFEkETYSIxUaHB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgH/xAAYEQEAAwEAAAAAAAAAAAAAAAAAAREhQf/aAAwDAQACEQMRAD8AztNtks8KyRiJla9ryKOyOz600u3S06c5I14g9MCP1p9vZquuSKe0ceS3jhAOOre9LuiOtXItMxaIZyliD2MaPaKVdI0lDIZkkXmysh+/kOvv8W0FJ3neVWHEnyBSTgnP91ZTRhpWV2Zhz45PWrEp0ZVORexwfejq4//Z', title:'Michigan at CMU', lvl:'Big Ten'},
+  {src:'assets/video/viral.mp4', poster:'media/viral.jpg', lq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABAIDBf/EACIQAAICAgICAgMAAAAAAAAAAAECAxEABBIhMUEFYRMiI//EABUBAQEAAAAAAAAAAAAAAAAAAAEE/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECESH/2gAMAwEAAhEDEQA/AI0tqOd1j5i2NDsecWJl/YkEWbAwEPx0OmiPtxGNGrjKjXy6uqPjL2oGbY/kW4LQp1Nnrv1XvHEGs6G042tfW13dgYmBjZTRBA8nHDamZOXLv3mu3FE0RdokLKQQSv3iR8frMlfjofRIyC7ddKElJ//Z', title:'Northwood v Lake Erie', lvl:'Division 2'},
+  {src:'media/reel-1.mp4', poster:'media/reel-1.jpg', lq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAABAUAAgMG/8QAJhAAAgECBQQCAwAAAAAAAAAAAQIDABEEBRIhMRMiI2EGkRRBcf/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAYEQEBAAMAAAAAAAAAAAAAAAARAAEhQf/aAAwDAQACEQMRAD8A5BNSMGQ2YcGnf4oZ30RiQjtct2kf236298Vhk2WR4qQPiJkijVwLFgGY3GwFGZljHy2afDKA7SRraXg2N22+6TcOCWwOkmNUysRrkGsjnnej/lfjzCDqgFxAoIXgEEio+EhlzQxlQqGRZNKgDcm316qmfeSSKRjdukCffcaOyF//2Q==', title:'Game Day', lvl:'Division 1'},
+  {src:'media/reel-2.mp4', poster:'media/reel-2.jpg', lq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAgQAAQP/xAAiEAACAgEEAgMBAAAAAAAAAAABAgMRBAASIUETMQUjUWH/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//EABcRAAMBAAAAAAAAAAAAAAAAAAABERL/2gAMAwEAAhEDEQA/ANkjj22OT+amUkSx7mI4/e9EmPLsVLT7LXcqE7erPOko/ixD57zvKEG199iv771ODo5mzNBjxtjLTIbr0WA6Grx4cePGnR42PmYuwYWBfWhTmViQOFquuToVADORYBIFAmhWp7aUFEf/2Q==', title:'Northwood Scrimmage', lvl:'Division 2'},
+  {src:'assets/video/training.mp4', poster:'assets/video/training-poster.jpg', lq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAwYBAgT/xAAmEAACAQIFAgcAAAAAAAAAAAABAgMAEQQFEiFBMVEUMkJhcdHw/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAEDBP/EABgRAQEBAQEAAAAAAAAAAAAAAAEAAhES/9oADAMBAAIRAxEAPwAEeYxvsqzge62FFTGQsL6iON6X48Q4RmKkaRy7b8d6l8U0YWyCzC/nb7ocEzXZnmyhTFLpwEd1B9Y626XrLlmWvi8Ikvho3CizagCQfntTmiLGojRQFUWAtVYoI0DhVADm5AG37as/pqjy/9k=', title:'Skill Work', lvl:'Training'},
+  {src:'media/reel-3.mp4', poster:'media/reel-3.jpg', lq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAUD/8QAKBAAAgIBBAEACwAAAAAAAAAAAQIDEQQAEiExUQUTIkFSYWJxwdHw/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwD/xAAZEQEBAQADAAAAAAAAAAAAAAABABECIVH/2gAMAwEAAhEDEQA/AKbYyrFCJNjMxRSNvPBJ9331jGqnF9Z2Ritcl/V8Q/WpCzHFcSsBuQWoYHu6B/vGn48k+RG8qyBakVgIzQIpeD5FaOg2F6Sxzmisc7ZAV7PY5/OqWOsQW1jqjuHFc8aO8hhb2AoFePnpEbkzuh6BrRPLrCYPb//Z', title:'Novi Finals', lvl:'Middle School'}
+];
 
-  function layout() {
-    const n = phones.length;
-    phones.forEach((p, i) => {
-      const rel = (i - active + n) % n;
-      p.classList.toggle('is-active', rel === 0);
-      p.classList.toggle('is-right', rel === 1);
-      p.classList.toggle('is-left', rel === n - 1);
-      p.setAttribute('aria-hidden', rel !== 0);
-      // Phones: place in the row, as a loop: one reel on each side. A reel that has to switch sides
-      // jumps across hidden, instead of sliding past the one you're watching, and shows again once the row settles.
-      const ring = rel > n / 2 ? rel - n : rel;
-      p.classList.toggle('is-wrapping', row.matches && Math.abs(ring - (+p.style.getPropertyValue('--rel') || 0)) > 1);
-      p.style.setProperty('--rel', ring);
-    });
-    dots.forEach((d, i) => d.setAttribute('aria-current', i === active));
-  }
+const PROGRAMS = [
+  ['media/logos/michigan.png','Michigan','Big Ten'],
+  ['media/logos/cmu.svg','Central Michigan','Division 1'],
+  ['media/logos/northwood.png','Northwood','Division 2'],
+  ['media/logos/mid-michigan.png','Mid Michigan College','Junior College'],
+  ['media/logos/real-dark.png','REAL Basketball','High School Travel'],
+  ['media/logos/gaels-united.png','Gaels United','Middle School']
+];
+const ALSO = [
+  ['media/logos/thrill.png','THRILL Sports',''],
+  ['media/logos/mbn.png','MAC Basketball Network',''],
+  ['media/logos/flocollege.png','FloCollege','']
+];
 
-  function syncSound() {
-    soundBtn.innerHTML = (soundOn ? ICON_ON : ICON_OFF) + (soundOn ? 'Sound on' : 'Tap for sound');
-    soundBtn.setAttribute('aria-pressed', soundOn);
-    video(active).muted = !soundOn;
-  }
+const PKGS = [
+  {id:'photos', name:'Game Pack', price:'$25', desc:'5–10 photos from your game.', chip:'Game Pack · $25',
+   msg:"Hey Ethan, I'd like the Game Pack ($25) for this game."},
+  {id:'video', name:'Highlight Video', price:'$35', desc:'A 15–30 sec highlight video from your game, with 1 revision.', chip:'Highlight · $35',
+   msg:"Hey Ethan, I'd like the Highlight Video ($35) for this game."},
+  {id:'game', name:'Game Pack Bundle', tag:'Best value', price:'$45', desc:'Your game photos, a custom player graphic and a 15–30 sec highlight video with 1 revision.', chip:'Bundle · $45',
+   msg:"Hey Ethan, I'd like the Game Pack Bundle ($45) for this game."},
+  {id:'question', chip:'Question', msg:"Hey Ethan, I have a question about your packages."}
+];
 
-  function play() {
-    // A reel left midway keeps its spot. One that played to the end rests on its poster frame
-    // (reels end on a fade to black) and starts over next time.
-    phones.forEach((p, i) => {
-      const v = video(i);
-      if (i === active) return;
-      v.pause();
-      v.muted = true;
-      if (v.ended) { v.currentTime = +p.dataset.rest || 2; p.dataset.done = ''; }
-    });
-    startActive();
-  }
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PLAY = '<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg>';
 
-  const canPlay = () => inView && !reduce && !document.hidden;
+/* ---------- grid ---------- */
+const grid = $('grid');
+grid.innerHTML = VIDS.map((v,i) => `
+  <button type="button" class="tile" data-i="${i}" aria-label="Watch ${esc(v.title)} with sound">
+    <span class="frame load" style="display:block;background-image:url('${v.lq}')">
+      <img class="pst" src="${v.poster}" alt="" loading="lazy" decoding="async">
+      <video muted loop playsinline preload="none" data-src="${v.src}"></video>
+      <span class="play" aria-hidden="true">${PLAY}</span>
+    </span>
+    <span class="cap"><b style="font-weight:600">${esc(v.title)}</b><span>${esc(v.lvl)}</span></span>
+  </button>`).join('');
+const tiles = [...grid.querySelectorAll('.tile')];
+tiles.forEach((t,i) => t.style.transitionDelay = (i % 3) * 80 + 'ms');
 
-  function startActive() {
-    const v = video(active);
-    v.muted = !soundOn;
-    if (!canPlay()) return;
-    v.play().catch(() => { soundOn = false; syncSound(); v.play().catch(() => {}); });
-  }
-
-  // Get a reel moving, silently, so it's already playing as it slides in. A finished reel starts over;
-  // any other picks up where it was left.
-  function warm(i) {
-    const p = phones[i], v = video(i);
-    if ('done' in p.dataset || v.ended) {
-      delete p.dataset.done;
-      v.currentTime = 0;
-      p.querySelector('.phone__bar i').style.transform = 'scaleX(0)';
-    }
-    v.muted = true;
+const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+const canPlay = () => document.body.dataset.v === 'work' && !document.body.classList.contains('lock') && !document.hidden;
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  const t = e.target, v = t.querySelector('video');
+  if (e.isIntersecting) {
+    t.classList.add('in');
+    if (!v.src) v.src = v.dataset.src;
     if (canPlay()) v.play().catch(() => {});
-  }
+  } else if (v.src) v.pause();
+}), {rootMargin:'100px 0px'});
+tiles.forEach(t => seen.observe(t));
+const resumeGrid = () => { tiles.forEach(t => { const v = t.querySelector('video'); if (v.src && inView(t) && canPlay()) v.play().catch(() => {}); }); const h = document.getElementById('heroVid'); if (h && inView(h) && canPlay()) h.play().catch(() => {}); };
+const pauseGrid = () => document.querySelectorAll('#v-work video').forEach(x => x.pause());
+document.addEventListener('visibilitychange', () => document.hidden ? pauseGrid() : resumeGrid());
 
-  // Both reels keep playing through the slide (the one leaving goes silent); the one leaving is parked once it's off screen.
-  // The intro's staggered timing must never apply to a swipe or tap, or the phones slide at different speeds and overlap.
-  const endIntro = () => document.documentElement.classList.remove('intro', 'intro-run');
 
-  let settle = 0;
-  function go(i) {
-    endIntro();
-    const prev = active;
-    active = (i + phones.length) % phones.length;
-    layout();
-    if (prev !== active) video(prev).muted = true;
-    warm(active);
-    startActive();
-    clearTimeout(settle);
-    settle = setTimeout(() => {
-      settle = 0;
-      phones.forEach((p) => p.classList.remove('is-wrapping'));
-      play();
-    }, row.matches ? 600 : 950);
-  }
 
-  phones.forEach((p, i) => {
-    video(i).addEventListener('ended', () => { if (i === active) go(active + 1); });
-    p.addEventListener('click', () => {
-      if (i !== active) return go(i);
-      if (reduce && video(i).paused) { video(i).play(); return; }
-      soundOn = !soundOn; syncSound();
-      if (video(i).paused) play(); // e.g. Low Power Mode held back autoplay: the tap starts it
-    });
-  });
-  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+/* load-in: sharpen the still when it arrives, fade the video in once it is really playing */
+const wire = box => {
+  const img = box.querySelector('.pst'), vid = box.querySelector('video');
+  const done = () => box.classList.add('done');
+  if (img) { const on = () => { img.classList.add('on'); done(); }; img.complete && img.naturalWidth ? on() : img.addEventListener('load', on, {once:true}); }
+  if (vid) vid.addEventListener('playing', () => { vid.classList.add('on'); done(); });
+};
+document.querySelectorAll('.load').forEach(wire);
 
-  // Swipe between reels: the phones follow the finger, and a flick or a long enough drag moves one reel over.
-  const stage = document.getElementById('phones');
-  let drag = null, swallowClick = false;
-  stage.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
-    swallowClick = false;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, hist: [[e.timeStamp, e.clientX]] };
-  });
-  stage.addEventListener('pointermove', (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.on) {
-      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; } // vertical: let the page scroll
-      if (Math.abs(dx) < 10) return;
-      drag.on = true;
-      endIntro();
-      drag.base = new DOMMatrixReadOnly(getComputedStyle(stage).transform).m41; // grab it mid-slide without a jump
-      drag.x = e.clientX;
-      stage.setPointerCapture(e.pointerId);
-      stage.classList.add('is-dragging');
-    }
-    drag.hist.push([e.timeStamp, e.clientX]);
-    if (drag.hist.length > 5) drag.hist.shift();
-    const off = drag.base + e.clientX - drag.x;
-    stage.style.transform = `translate3d(${off}px, 0, 0)`;
-    // Start the reel coming into view so it's already moving under the finger.
-    const peek = (active + (off < 0 ? 1 : -1) + phones.length) % phones.length;
-    if (peek !== drag.peek) {
-      if (drag.peek != null) video(drag.peek).pause();
-      drag.peek = peek;
-      if (peek != null) { phones[peek].classList.remove('is-wrapping'); warm(peek); }
-    }
-  });
-  const release = (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const d = drag;
-    drag = null;
-    if (!d.on) return;
-    swallowClick = true;
-    const dx = e.clientX - d.x; // the finger's own travel decides, not where the row was grabbed
-    const [t0, x0] = d.hist[0], [t1, x1] = d.hist[d.hist.length - 1];
-    const v = t1 > t0 ? (x1 - x0) / (t1 - t0) * 1000 : 0; // px/s
-    const projected = dx + v / 1000 * .99 / (1 - .99);  // where the flick would carry the phone
-    stage.classList.remove('is-dragging');
-    stage.style.transform = '';
-    const dir = projected < 0 ? 1 : -1;
-    if (e.type !== 'pointercancel' && Math.abs(projected) > phones[active].offsetWidth * .3) go(active + dir);
-    if (d.peek != null && d.peek !== active) video(d.peek).pause(); // didn't come in after all
+/* top-bar logo shows once the big name has scrolled away; hero video plays only on screen */
+const mark = document.querySelector('.mark'), heroVid = $('heroVid');
+new IntersectionObserver(([e]) => document.body.classList.toggle('past', !e.isIntersecting), {rootMargin:'-54px 0px 0px'}).observe(mark);
+new IntersectionObserver(([e]) => { if (e.isIntersecting && canPlay()) heroVid.play().catch(() => {}); else heroVid.pause(); }).observe(heroVid);
+
+
+/* grid size: − shows more per row, + makes them bigger */
+const root = document.documentElement;
+const maxCols = () => innerWidth < 560 ? 3 : innerWidth < 1000 ? 4 : 5;
+const defCols = () => innerWidth < 560 ? 2 : innerWidth < 1000 ? 3 : 4;
+let cols = defCols();
+try { const s = +localStorage.getItem('elm-cols2'); if (s) cols = s; } catch (e) {}
+const setCols = n => {
+  cols = Math.max(1, Math.min(maxCols(), n));
+  root.style.setProperty('--cols', cols);
+  root.dataset.cols = cols;
+  $('more').disabled = cols === 1;
+  $('less').disabled = cols === maxCols();
+};
+const save = () => { try { localStorage.setItem('elm-cols2', cols); } catch (e) {} };
+$('less').addEventListener('click', () => { setCols(cols + 1); save(); });
+$('more').addEventListener('click', () => { setCols(cols - 1); save(); });
+addEventListener('resize', () => setCols(cols));
+setCols(cols);
+
+/* ---------- viewer ---------- */
+const vw = $('vw'), vv = $('vwV');
+let cur = 0, hinted = false;
+const show = i => {
+  cur = (i + VIDS.length) % VIDS.length;
+  const v = VIDS[cur];
+  vw.classList.add('wait'); vv.poster = v.poster; vv.src = v.src; vv.muted = false;
+  $('vwT').innerHTML = `${esc(v.title)}<small>${esc(v.lvl)}</small>`;
+  $('vwC').textContent = `${cur + 1} / ${VIDS.length}`;
+  vv.play().catch(() => { vv.muted = true; vv.play().catch(() => {}); });
+};
+const openV = i => {
+  document.body.classList.add('lock'); pauseGrid();
+  vw.classList.add('on'); show(i);
+  $('vwH').style.opacity = hinted ? 0 : 1;
+  if (!hinted) setTimeout(() => $('vwH').style.opacity = 0, 2600);
+  hinted = true;
+  $('vwX').focus({preventScroll:true});
+};
+const closeV = (resume = true) => {
+  vv.pause(); vv.removeAttribute('src'); vv.load();
+  vw.classList.remove('on'); document.body.classList.remove('lock');
+  if (resume) { resumeGrid(); tiles[cur]?.focus({preventScroll:true}); }
+};
+tiles.forEach(t => t.addEventListener('click', () => openV(+t.dataset.i)));
+$('vwX').addEventListener('click', () => closeV());
+$('vwP').addEventListener('click', () => show(cur - 1));
+$('vwN').addEventListener('click', () => show(cur + 1));
+$('vwB').addEventListener('click', () => { closeV(false); openM('game'); });
+vv.addEventListener('ended', () => show(cur + 1));
+['playing','canplay'].forEach(ev => vv.addEventListener(ev, () => vw.classList.remove('wait')));
+vv.addEventListener('waiting', () => vw.classList.add('wait'));
+/* swipe left or right for the next video, swipe down to close */
+let sx = null, sy = null;
+$('vwS').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+$('vwS').addEventListener('touchend', e => {
+  if (sx == null) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+  else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) closeV();
+  sx = sy = null;
+});
+
+/* ---------- info lists ---------- */
+const row = ([src,name,lvl]) => `<li><img src="${src}" alt="" loading="lazy"><span>${esc(name)}${lvl ? `<em>${esc(lvl)}</em>` : ''}</span></li>`;
+$('prog').innerHTML = PROGRAMS.map(row).join('');
+$('also').innerHTML = ALSO.map(row).join('');
+
+/* ---------- packages ---------- */
+
+
+/* ---------- message sheet ---------- */
+const ms = $('ms');
+$('msPkgs').innerHTML = PKGS.map(p => `<label><input type="radio" name="pkg" value="${p.id}"><span>${esc(p.chip)}</span></label>`).join('');
+let pkg = 'game', edited = false;
+const build = () => {
+  const p = PKGS.find(x => x.id === pkg);
+  if (pkg === 'question') return p.msg + ' ';
+  const lines = [p.msg];
+  const n = $('msName').value.trim(), j = $('msNum').value.trim().replace(/^#/, ''), g = $('msGame').value.trim();
+  if (n) lines.push('Player: ' + n + (j ? ' #' + j : ''));
+  else if (j) lines.push('Jersey: #' + j);
+  if (g) lines.push('Game: ' + g);
+  return lines.join('\n');
+};
+const HEAD = {photos:['Book your game.','Fill in two things and I\'ll write the message for you.'],
+  video:['Book your game.','Fill in two things and I\'ll write the message for you.'],
+  game:['Book your game.','Fill in two things and I\'ll write the message for you.'],
+  question:['Ask me anything.','Type your question below.']};
+const refresh = () => {
+  const q = pkg === 'question';
+  $('msOrder').hidden = q;
+  $('msTitle').textContent = HEAD[pkg][0]; $('msSub').textContent = HEAD[pkg][1];
+  if (q) $('msEdit').open = true;
+  if (!edited) $('msText').value = build();
+  $('msPrev').textContent = $('msText').value;
+};
+let lastFocus = null;
+const openM = id => {
+  lastFocus = document.activeElement;
+  pkg = id; edited = false;
+  ms.querySelector(`input[value="${id}"]`).checked = true;
+  $('msEdit').open = false; $('msOk').textContent = ''; $('msErr').textContent = '';
+  $('msAsk').hidden = false; $('msDone').hidden = true; $('msSend').disabled = false; $('msSend').textContent = 'Send to Ethan';
+  document.body.classList.add('lock'); pauseGrid();
+  ms.classList.add('on'); refresh();
+  setTimeout(() => (id === 'question' ? $('msText') : $('msName')).focus({preventScroll:true}), 320);
+};
+const closeM = () => { ms.classList.remove('on'); document.body.classList.remove('lock'); resumeGrid(); lastFocus?.focus?.({preventScroll:true}); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pkg]'); if (b) { e.preventDefault(); openM(b.dataset.pkg); }
+});
+ms.addEventListener('click', e => { if (e.target === ms || e.target.closest('[data-close]')) closeM(); });
+$('msPkgs').addEventListener('change', e => { pkg = e.target.value; edited = false; refresh(); });
+['msName','msNum','msGame'].forEach(id => $(id).addEventListener('input', refresh));
+$('msText').addEventListener('input', () => { edited = true; refresh(); });
+$('msForm').addEventListener('submit', e => e.preventDefault());
+
+/* Bookings go straight to Ethan's inbox through Web3Forms, like the old site.
+   Retry three times; if it still fails, keep it on the device and send it next visit. */
+const W3 = 'https://api.web3forms.com/submit', W3KEY = 'cbd6a85a-3db1-4b46-b152-c742444db780', QKEY = 'elm_unsent_enquiries';
+const okEmail = v => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v);
+const digits = v => { const d = v.replace(/\D/g, ''); return d.length === 11 && d[0] === '1' ? d.slice(1) : d; };
+const fmtPhone = d => `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+const post = async payload => {
+  const r = await fetch(W3, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(payload)});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.success) throw new Error(d.message || 'HTTP ' + r.status);
+};
+const postRetry = async (payload, n = 3) => { for (let i = 0; i < n; i++) { try { return await post(payload); } catch (e) { if (i === n - 1) throw e; await new Promise(r => setTimeout(r, 700 * 2 ** i)); } } };
+const readQ = () => { try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) { return []; } };
+const writeQ = q => { try { localStorage.setItem(QKEY, JSON.stringify(q.slice(-5))); } catch (e) {} };
+(async () => { const keep = []; for (const it of readQ()) { if (Date.now() - it.ts > 7 * 864e5) continue; try { await post(it.payload); } catch (e) { keep.push(it); } } writeQ(keep); })();
+
+$('msSend').addEventListener('click', async () => {
+  const err = $('msErr'); err.textContent = '';
+  const p = PKGS.find(x => x.id === pkg);
+  const name = $('msName').value.trim(), num = $('msNum').value.trim().replace(/^#/, ''), game = $('msGame').value.trim();
+  const text = $('msText').value.trim();
+  if (pkg === 'question' && text.length < 30) { err.textContent = 'Type your question.'; $('msEdit').open = true; $('msText').focus(); return; }
+  if (pkg !== 'question' && !name) { err.textContent = "Add the player's name."; $('msName').focus(); return; }
+  const raw = $('msContact').value.trim();
+  const isEmail = okEmail(raw), isPhone = !isEmail && /^[\d\s().+-]+$/.test(raw) && digits(raw).length === 10;
+  if (!isEmail && !isPhone) { err.textContent = 'Add your email or a 10-digit number so I can get back to you.'; $('msContact').focus(); return; }
+  const addr = isEmail ? raw : fmtPhone(digits(raw));
+  const player = name + (num ? ' #' + num : '');
+  const payload = {
+    access_key: W3KEY, botcheck: $('msBot').checked,
+    subject: `${p.name || p.chip} · ${pkg === 'question' ? '' : player + ' · '}${addr}`,
+    from_name: 'Ethan Long Media website',
+    ...(isEmail ? {email: addr, 'Email them at': addr} : {'Text them at': addr}),
+    Package: p.name || p.chip,
+    ...(pkg === 'question' ? {} : {Player: player, Game: game || '(not given)'}),
+    Message: text
   };
-  stage.addEventListener('pointerup', release);
-  stage.addEventListener('pointercancel', release);
-  stage.addEventListener('click', (e) => { if (swallowClick) { e.stopPropagation(); swallowClick = false; } }, true);
-  addEventListener('keydown', (e) => {
-    if (document.querySelector('.qm:not([hidden])') || !inView || !/^Arrow(Left|Right)$/.test(e.key) || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
-    go(active + (e.key === 'ArrowRight' ? 1 : -1));
-  });
-  soundBtn.addEventListener('click', () => { soundOn = !soundOn; syncSound(); if (video(active).paused) play(); });
+  const b = $('msSend'); b.disabled = true; b.textContent = 'Sending…';
+  let sent = true;
+  try { await postRetry(payload); } catch (x) { sent = false; writeQ([...readQ(), {payload, ts: Date.now()}]); }
+  $('msDoneHint').textContent = sent ? `I'll get back to you at ${addr} soon.` : "Your connection dropped, so this is saved and will send next time you visit. To be safe, DM me on Instagram @ethan_long_media or email ethanlongmedia@gmail.com.";
+  $('msAsk').hidden = true; $('msDone').hidden = false;
+});
 
+$('msIG').addEventListener('click', async () => {
+  const text = $('msText').value;
+  let copied = false;
+  try { await navigator.clipboard.writeText(text); copied = true; } catch (e) {}
+  $('msOk').textContent = copied ? 'Message copied. Paste it in the Instagram chat that just opened.' : 'Copy your message, then paste it in my Instagram DMs.';
+  if (!copied) $('msEdit').open = true;
+  const a = document.createElement('a'); a.href = IG; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+});
 
-  // Progress bar on the front phone.
-  (function tick() {
-    const v = video(active);
-    const bar = phones[active].querySelector('.phone__bar i');
-    if (v.duration) bar.style.transform = `scaleX(${v.currentTime / v.duration})`;
-    requestAnimationFrame(tick);
-  })();
+/* ---------- pages ---------- */
+const VIEWS = ['work','info'];
+const go = name => {
+  if (!VIEWS.includes(name)) name = 'work';
+  document.body.dataset.v = name;
+  VIEWS.forEach(v => $('v-' + v).classList.toggle('on', v === name));
+  document.querySelectorAll('.bar nav a').forEach(a => a.dataset.go === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  scrollTo(0, 0);
+  name === 'work' ? requestAnimationFrame(resumeGrid) : pauseGrid();
+};
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const n = a.dataset.go;
+  if (n === 'work') history.pushState(null, '', location.pathname + location.search); else if (location.hash !== '#' + n) location.hash = n;
+  go(n);
+}));
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+addEventListener('popstate', () => go(location.hash.slice(1)));
+go(location.hash.slice(1));
 
-  // Only play while the phones are on screen.
-  new IntersectionObserver(([e]) => {
-    inView = e.isIntersecting;
-    if (inView) play(); else video(active).pause();
-  }, { threshold: .25 }).observe(document.getElementById('phones'));
-
-  // Leaving the page (closing the tab, switching apps, closing Instagram's browser) stops every reel.
-  const stopAll = () => { clearTimeout(settle); settle = 0; phones.forEach((p, i) => video(i).pause()); };
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); else play(); });
-  addEventListener('pagehide', stopAll);
-  addEventListener('blur', () => { if (soundOn) stopAll(); });
-  addEventListener('focus', () => { if (video(active).paused) play(); });
-
-  // Buffer every reel ahead of time, so switching to one plays at once instead of waiting to download.
-  // The front reel goes first; the others start loading once it can play, or after the page loads.
-  let buffered = false;
-  const bufferAll = () => {
-    if (buffered) return;
-    buffered = true;
-    phones.forEach((p, i) => {
-      const v = video(i);
-      if (v.preload !== 'auto') { v.preload = 'auto'; if (v.readyState < 2) v.load(); }
-    });
-  };
-  video(active).addEventListener('canplaythrough', bufferAll, { once: true });
-  addEventListener('load', () => setTimeout(bufferAll, 600), { once: true });
-
-  // If the front reel stalls mid-play (a slow connection hiccup), nudge it after a moment so it doesn't sit frozen.
-  phones.forEach((p, i) => {
-    const v = video(i);
-    let stuck = 0;
-    v.addEventListener('waiting', () => {
-      clearTimeout(stuck);
-      stuck = setTimeout(() => {
-        if (i !== active || v.paused || v.readyState >= 3 || !canPlay()) return;
-        const t = v.currentTime;
-        v.currentTime = t + 0.01;
-        v.play().catch(() => {});
-      }, 2500);
-    });
-    v.addEventListener('playing', () => clearTimeout(stuck));
-  });
-
-  layout(); syncSound(); play();
-})();
-
-/* ---------- message sheet: tap a package and sport, type the athlete and an email or number, send ---------- */
-(() => {
-  const sheet = document.getElementById('quiz');
-  const form = document.getElementById('qmForm');
-  const $ = (id) => document.getElementById(id);
-  const msg = $('qmMsg'), email = $('qmEmail'), err = $('qmErr'), send = $('qmSend');
-  const ask = $('qmAsk'), done = $('qmDone'), msgWrap = $('qmMsgWrap'), order = $('qmOrder');
-  const PKGS = {
-    free: { name: 'Free Photo' },
-    photos: { name: 'Game Pack', price: '$25' },
-    game: { name: 'Game Pack Bundle', price: '$45' },
-    question: { name: 'Question' },
-  };
-  let lastFocus = null;
-
-  const val = (n) => (form.querySelector(`input[name=${n}]:checked`) || {}).value || '';
-  const okEmail = (v) => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v);
-  const digits = (v) => { const d = v.replace(/\D/g, ''); return d.length === 11 && d[0] === '1' ? d.slice(1) : d; };
-  const fmtPhone = (d) => `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
-
-  // Only "Just a question" needs a typed message; every package is a few taps and an email or number.
-  const player = () => { const n = $('qmName').value.trim(), j = $('qmNum').value.trim().replace(/^#/, ''); return n + (j ? ' #' + j : ''); };
-  function sync() { const q = val('package') === 'question'; msgWrap.hidden = !q; order.hidden = q; }
-  form.addEventListener('change', (e) => { if (e.target.name === 'package') { sync(); err.textContent = ''; } });
-
-  // The reply Ethan sends back. It arrives in the email ready to paste into his reply,
-  // and asks for the details the form no longer does.
-  function replyText() {
-    const k = val('package');
-    const hi = "Hey, it's Ethan from Ethan Long Media.";
-    const who = player() || 'your athlete';
-    const details = 'Which game was it?';
-    if (k === 'free') return `${hi} Got your free photo request for ${who}. ${details} I'll look through my photos and tag you on Instagram if I got them.`;
-    if (k === 'photos') return `${hi} Got your Game Pack order for ${who}, $25 for 5 to 10 photos. ${details} Then send the $25 on Venmo to @Ethan-Long-151 and I'll edit them and send them over.`;
-    if (k === 'game') return `${hi} Got your Game Pack Bundle order for ${who}, $45 for your photos, a custom graphic and a 15 to 30 second highlight. ${details} Then send the $45 on Venmo to @Ethan-Long-151 and I'll get started.`;
-    return `${hi} Got your message.`;
-  }
-
-  function open(k) {
-    lastFocus = document.activeElement;
-    form.reset(); err.textContent = '';
-    ask.hidden = false; done.hidden = true;
-    send.disabled = false; send.textContent = 'Send to Ethan →';
-    const r = form.querySelector(`input[name=package][value="${PKGS[k] ? k : 'question'}"]`);
-    if (r) r.checked = true;
-    sync();
-    sheet.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-  function close() {
-    sheet.hidden = true;
-    document.body.style.overflow = '';
-    lastFocus && lastFocus.focus({ preventScroll: true });
-  }
-
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href="#book"]');
-    if (a) { e.preventDefault(); open(a.dataset.pkg); return; }
-    if (e.target.closest('[data-close]') && !sheet.hidden) close();
-  });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) close(); });
-
-  /* Messages go straight to the inbox through Web3Forms. A lost message is a lost sale:
-     retry three times, and if it still fails, keep it on the device and try again next visit. */
-  const W3_ENDPOINT = 'https://api.web3forms.com/submit';
-  const QUEUE_KEY = 'elm_unsent_enquiries';
-  async function post(payload) {
-    const res = await fetch(W3_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.success) throw new Error(data.message || 'HTTP ' + res.status);
-  }
-  async function postWithRetry(payload, tries = 3) {
-    for (let i = 0; i < tries; i++) {
-      try { return await post(payload); }
-      catch (e) { if (i === tries - 1) throw e; await new Promise((r) => setTimeout(r, 700 * 2 ** i)); }
-    }
-  }
-  const readQueue = () => { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; } };
-  const writeQueue = (q) => { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q.slice(-5))); } catch (e) {} };
-  (async () => {
-    const keep = [];
-    for (const item of readQueue()) {
-      if (Date.now() - item.ts > 7 * 864e5) continue;
-      try { await post(item.payload); } catch (e) { keep.push(item); }
-    }
-    writeQueue(keep);
-  })();
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const k = val('package');
-    if (!k) { err.textContent = 'Tap what you want first.'; return; }
-    if (k === 'question' && !msg.value.trim()) { err.textContent = 'Type your question.'; msg.focus(); return; }
-    if (k !== 'question' && !val('sport')) { err.textContent = 'Tap your sport.'; return; }
-    if (k !== 'question' && !$('qmName').value.trim()) { err.textContent = "Add the athlete's name."; $('qmName').focus(); return; }
-    const raw = email.value.trim();
-    const isEmail = okEmail(raw), isPhone = !isEmail && /^[\d\s().+-]+$/.test(raw) && digits(raw).length === 10;
-    if (!isEmail && !isPhone) { err.textContent = 'Add your email or a 10-digit number so I can get back to you.'; email.focus(); return; }
-    const addr = isEmail ? raw : fmtPhone(digits(raw));
-    const pkg = PKGS[k].name;
-    const payload = {
-      access_key: form.querySelector('[name=access_key]').value,
-      botcheck: form.querySelector('[name=botcheck]').checked,
-      subject: `${pkg} · ${k === 'question' ? '' : player() + ' · '}${addr}`,
-      from_name: 'Ethan Long Media website',
-      ...(isEmail ? { email: addr, 'Email them at': addr } : { 'Text them at': addr }),
-      'Reply to send them': replyText(),
-      Package: pkg,
-    };
-    if (k === 'question') payload.Question = msg.value.trim();
-    else Object.assign(payload, { Sport: val('sport'), Athlete: player() });
-    send.disabled = true; send.textContent = 'Sending…';
-    let sent = true;
-    try { await postWithRetry(payload); }
-    catch (x) { sent = false; writeQueue([...readQueue(), { payload, ts: Date.now() }]); }
-    $('qmDoneHint').innerHTML = sent
-      ? `I'll get back to you at ${addr.replace(/[<>&"']/g, '')} soon.`
-      : 'Your connection dropped, so this is saved and will send next time you visit. To be safe, DM me on Instagram or email <a href="mailto:ethanlongmedia@gmail.com" style="color:#5B3DF5">ethanlongmedia@gmail.com</a>.';
-    ask.hidden = true; done.hidden = false;
-  });
-})();
-
-/* ---------- programs climb: line from the first stop to the last ---------- */
-(() => {
-  const climb = document.getElementById('climb');
-  const svg = climb.querySelector('svg');
-  const line = svg.querySelector('line');
-  const grad = svg.querySelector('linearGradient');
-  const stops = [...climb.querySelectorAll('.step__stop')];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function draw() {
-    const box = climb.getBoundingClientRect();
-    const c = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; };
-    const [x1, y1] = c(stops[0]);
-    const [x2, y2] = c(stops[stops.length - 1]);
-    // Steps start lowered by their entrance animation; measure their resting spot.
-    const lift = climb.classList.contains('is-in') ? 0 : 18;
-    [['x1', x1], ['y1', y1 - lift], ['x2', x2], ['y2', y2 - lift]].forEach(([k, v]) => { line.setAttribute(k, v); grad.setAttribute(k, v); });
-    const len = Math.hypot(x2 - x1, y2 - y1);
-    line.style.strokeDasharray = len;
-    if (!climb.classList.contains('is-in') && !reduce) line.style.strokeDashoffset = len;
-  }
-
-  new IntersectionObserver(([e], obs) => {
-    if (!e.isIntersecting) return;
-    climb.classList.add('is-in');
-    line.style.strokeDashoffset = 0;
-    obs.disconnect();
-  }, { rootMargin: '0px 0px -6% 0px' }).observe(climb);
-
-  draw();
-  addEventListener('resize', draw);
-  addEventListener('load', draw);
-
-  // Phones: the line follows the scroll from Gaels United to D1, lighting each program as it reaches it,
-  // and runs back up (dimming them again) as you scroll back up.
-  const mq = matchMedia('(max-width: 760px)');
-  const list = climb.querySelector('.climb__steps');
-  const steps = [...climb.querySelectorAll('.step')];
-  let ticking = false;
-  function climbTo() {
-    ticking = false;
-    if (!mq.matches) return;
-    const mark = innerHeight * .72;
-    const c = stops.map((el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; });
-    // At the bottom of the page the last programs can never reach the mark, so light them all.
-    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 80;
-    const p = reduce || atEnd ? 1 : Math.min(1, Math.max(0, (mark - c[0]) / (c[c.length - 1] - c[0])));
-    list.style.setProperty('--p', p);
-    steps.forEach((step, i) => step.classList.toggle('is-lit', reduce || atEnd || c[i] <= mark + 1));
-  }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(climbTo); } }, { passive: true });
-  addEventListener('resize', climbTo);
-  climbTo();
-})();
-
-/* ---------- nav: light glass over light sections, dark glass over dark ones ---------- */
-(() => {
-  const nav = document.querySelector('.nav');
-  const darkSections = [...document.querySelectorAll('.climb-sec, footer')];
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const r = nav.getBoundingClientRect();
-    const y = r.top + r.height / 2;
-    nav.classList.toggle('nav--dark', darkSections.some((el) => { const b = el.getBoundingClientRect(); return b.top <= y && b.bottom >= y; }));
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', update);
-  update();
-})();
-
-/* ---------- ?vp=1: what the browser reports about the page's position, for debugging phone browsers ---------- */
-if (/[?&]vp=1\b/.test(location.search)) {
-  const box = document.createElement('pre');
-  box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:999;margin:0;padding:10px;border-radius:10px;background:rgba(0,0,0,.85);color:#7CFC9A;font:11px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;pointer-events:none';
-  const fixedProbe = document.createElement('div');
-  fixedProbe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;pointer-events:none';
-  const docProbe = document.createElement('div');
-  docProbe.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none';
-  document.body.append(box, fixedProbe, docProbe);
-  const t0 = performance.now();
-  let first = '';
-  const show = () => {
-    const vv = window.visualViewport || {};
-    const r = (el) => el.getBoundingClientRect();
-    const line = [
-      `t=${Math.round(performance.now() - t0)}ms scrollY=${scrollY} guard=${'scrolled' in document.documentElement.dataset ? 'off (you scrolled)' : 'on'} innerH=${innerHeight} clientH=${document.documentElement.clientHeight}`,
-      `vv offsetTop=${Math.round(vv.offsetTop)} pageTop=${Math.round(vv.pageTop)} height=${Math.round(vv.height)}`,
-      `fixedTop=${Math.round(r(fixedProbe).top)} docTop=${Math.round(r(docProbe).top)} navBottom=${Math.round(r(document.querySelector('.nav__inner')).bottom)} headlineTop=${Math.round(r(document.querySelector('.hero-title')).top)} lift=${getComputedStyle(document.documentElement).getPropertyValue('--lift') || '0px'}`,
-    ].join('\n');
-    if (!first && performance.now() - t0 > 300) first = line;
-    box.textContent = `${line}\n--- at load ---\n${first}`;
-  };
-  setInterval(show, 200);
-  show();
+addEventListener('keydown', e => {
+  if (vw.classList.contains('on')) {
+    if (e.key === 'Escape') closeV();
+    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft') show(cur - 1);
+  } else if (ms.classList.contains('on') && e.key === 'Escape') closeM();
+});
 }
-
 </script>
 </body>
 </html>
