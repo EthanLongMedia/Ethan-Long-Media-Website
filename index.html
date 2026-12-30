@@ -118,6 +118,15 @@ body[data-v=work]:not(.past) .top .logo{opacity:0;pointer-events:none}
 .vw .stage::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid rgba(255,255,255,.18);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;opacity:0;transition:opacity .3s;pointer-events:none}
 .vw.wait .stage::after{opacity:1}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* TikTok stats on the video card */
+.stat{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;gap:2px;padding:42px 12px 12px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.35) 55%,transparent);pointer-events:none}
+.stat .tk{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font:600 10.5px/1 var(--sans);letter-spacing:.02em;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:5px 8px 5px 6px;border-radius:99px;margin-bottom:6px}
+.stat .tk svg{width:12px;height:12px;fill:#fff}
+.stat > b{font:700 clamp(26px,7.6vw,38px)/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .lb{font:500 12px/1.2 var(--sans);color:rgba(255,255,255,.8)}
+.stat .sub{font:500 12px/1.2 var(--sans);color:rgba(255,255,255,.8);margin-top:4px}
+.stat .sub b{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
 /* ---------- about ---------- */
 .about{max-width:620px;margin:0 auto}
 .about h1{font:400 clamp(32px,8vw,46px)/1.08 var(--serif);letter-spacing:-.01em;margin:8px 0 22px}
@@ -236,7 +245,7 @@ details.edit[open] .preview{display:none}
           </span>
         </button>
         <button type="button" class="offer" data-pkg="video">
-          <span class="media load"><img class="pst" src="media/viral.jpg" alt="" decoding="async"><video id="heroVid" src="assets/video/viral.mp4" muted loop playsinline autoplay preload="auto"></video></span>
+          <span class="media load"><img class="pst" src="media/viral.jpg" alt="" decoding="async"><span class="stat" id="tkStat" aria-label="934.8K views and 140.6K likes on TikTok"><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.6 1.5V6.8a4.7 4.7 0 0 1-4.6-4.8z"/></svg>TikTok</span><b data-to="934.8" data-unit="K">934.8K</b><span class="lb">views</span><span class="sub"><b data-to="140.6" data-unit="K">140.6K</b> likes</span></span><video id="heroVid" src="assets/video/viral.mp4" muted loop playsinline autoplay preload="auto"></video></span>
           <span class="body">
             <span class="nm">Highlight Video</span>
             <span class="pz">$35<small>per game</small></span>
@@ -432,6 +441,23 @@ document.addEventListener('visibilitychange', () => document.hidden ? pauseGrid(
 
 /* load-in: fade each video in over its still frame once frames are actually moving */
 document.querySelectorAll('.load video').forEach(v => { v.addEventListener('playing', () => v.classList.add('on')); if (!v.paused && v.readyState > 2) v.classList.add('on'); });
+
+
+/* count the TikTok numbers up the first time the card is seen */
+{
+  const st = $('tkStat'), nums = [...st.querySelectorAll('[data-to]')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = () => {
+    const t0 = performance.now(), dur = 1400;
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3;
+      nums.forEach(n => n.textContent = (n.dataset.to * e).toFixed(1) + n.dataset.unit);
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if (!reduce) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); run(); } }, {threshold:.6}).observe(st);
+}
 
 /* top-bar logo shows once the big name has scrolled away; hero video plays only on screen */
 const mark = document.querySelector('.mark'), heroVid = $('heroVid');
