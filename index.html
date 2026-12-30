@@ -109,14 +109,10 @@ body:not([data-v=work]) .zoom{visibility:hidden}
 body[data-v=work]:not(.past) .top .logo{opacity:0;pointer-events:none}
 
 
-/* ---------- premium load-in: blurred preview, then the still, then the moving video ---------- */
-.load{background-size:cover;background-position:center}
-.load::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%) 0 0/250% 100%;animation:shine 1.4s ease-in-out infinite;transition:opacity .5s}
-.load.done::before{opacity:0;animation:none}
-@keyframes shine{from{background-position:130% 0}to{background-position:-30% 0}}
-.pst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;filter:blur(14px);transform:scale(1.06);transition:opacity .6s ease,filter .9s ease,transform .9s ease}
-.pst.on{opacity:1;filter:none;transform:none}
-.load video{opacity:0;transition:opacity .7s ease;z-index:2}
+/* ---------- load-in: the still frame shows right away, the video crossfades in once it is really playing ---------- */
+.load{background:#e2ded9}
+.pst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.load video{opacity:0;transition:opacity .8s cubic-bezier(.4,0,.2,1);z-index:2}
 .load video.on{opacity:1}
 .offer .pst{object-position:50% 40%}
 .vw .stage::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid rgba(255,255,255,.18);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -231,7 +227,7 @@ details.edit[open] .preview{display:none}
       <h1 class="mark">Ethan Long <i>Media</i></h1>
       <div class="offers">
         <button type="button" class="offer" data-pkg="photos">
-          <span class="media load" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAYABADASEAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgME/8QAIhAAAgIBAwQDAAAAAAAAAAAAAQIDBBEABSESEzFRYeHx/8QAFgEAAwAAAAAAAAAAAAAAAAAAAAID/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAERAiH/2gAMAwEAAhEDEQA/ANFDcqtgkNGUZRkoVzpXiJ2Pak7CwqWkUDyCOPHzovQgq2yVqxWZo3YpjB98/ehu0ccG2W51SVCY+CRwcHx+6nnVHahCOxIEyZmU+tDcbL26bwPKehhggAcjOqOCI//Z')"><img class="pst" src="img/game-photo.jpg" width="1717" height="2576" alt="Game photo of a Hemlock player, number 22"></span>
+          <span class="media load"><img class="pst" src="img/game-photo.jpg" width="1717" height="2576" alt="Game photo of a Hemlock player, number 22"></span>
           <span class="body">
             <span class="nm">Game Pack</span>
             <span class="pz">$25<small>per game</small></span>
@@ -240,7 +236,7 @@ details.edit[open] .preview{display:none}
           </span>
         </button>
         <button type="button" class="offer" data-pkg="video">
-          <span class="media load" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABAIDBf/EACIQAAICAgICAgMAAAAAAAAAAAECAxEABBIhMUEFYRMiI//EABUBAQEAAAAAAAAAAAAAAAAAAAEE/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECESH/2gAMAwEAAhEDEQA/AI0tqOd1j5i2NDsecWJl/YkEWbAwEPx0OmiPtxGNGrjKjXy6uqPjL2oGbY/kW4LQp1Nnrv1XvHEGs6G042tfW13dgYmBjZTRBA8nHDamZOXLv3mu3FE0RdokLKQQSv3iR8frMlfjofRIyC7ddKElJ//Z')"><img class="pst" src="media/viral.jpg" alt="" decoding="async"><video id="heroVid" src="assets/video/viral.mp4" muted loop playsinline autoplay preload="auto"></video></span>
+          <span class="media load"><img class="pst" src="media/viral.jpg" alt="" decoding="async"><video id="heroVid" src="assets/video/viral.mp4" muted loop playsinline autoplay preload="auto"></video></span>
           <span class="body">
             <span class="nm">Highlight Video</span>
             <span class="pz">$35<small>per game</small></span>
@@ -367,12 +363,12 @@ const IG = 'https://ig.me/m/ethan_long_media';
 const EMAIL = 'ethanlongmedia@gmail.com';
 
 const VIDS = [
-  {src:'media/reel-michigan.mp4', poster:'media/reel-michigan.jpg', lq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAIEBv/EACQQAAIBAwQCAgMAAAAAAAAAAAECAwQRIQAFEkETYSIxUaHB/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgH/xAAYEQEAAwEAAAAAAAAAAAAAAAAAAREhQf/aAAwDAQACEQMRAD8AztNtks8KyRiJla9ryKOyOz600u3S06c5I14g9MCP1p9vZquuSKe0ceS3jhAOOre9LuiOtXItMxaIZyliD2MaPaKVdI0lDIZkkXmysh+/kOvv8W0FJ3neVWHEnyBSTgnP91ZTRhpWV2Zhz45PWrEp0ZVORexwfejq4//Z', title:'Michigan at CMU', lvl:'Big Ten'},
-  {src:'assets/video/viral.mp4', poster:'media/viral.jpg', lq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABAIDBf/EACIQAAICAgICAgMAAAAAAAAAAAECAxEABBIhMUEFYRMiI//EABUBAQEAAAAAAAAAAAAAAAAAAAEE/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAECESH/2gAMAwEAAhEDEQA/AI0tqOd1j5i2NDsecWJl/YkEWbAwEPx0OmiPtxGNGrjKjXy6uqPjL2oGbY/kW4LQp1Nnrv1XvHEGs6G042tfW13dgYmBjZTRBA8nHDamZOXLv3mu3FE0RdokLKQQSv3iR8frMlfjofRIyC7ddKElJ//Z', title:'Northwood v Lake Erie', lvl:'Division 2'},
-  {src:'media/reel-1.mp4', poster:'media/reel-1.jpg', lq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAABAUAAgMG/8QAJhAAAgECBQQCAwAAAAAAAAAAAQIDABEEBRIhMRMiI2EGkRRBcf/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAYEQEBAAMAAAAAAAAAAAAAAAARAAEhQf/aAAwDAQACEQMRAD8A5BNSMGQ2YcGnf4oZ30RiQjtct2kf236298Vhk2WR4qQPiJkijVwLFgGY3GwFGZljHy2afDKA7SRraXg2N22+6TcOCWwOkmNUysRrkGsjnnej/lfjzCDqgFxAoIXgEEio+EhlzQxlQqGRZNKgDcm316qmfeSSKRjdukCffcaOyF//2Q==', title:'Game Day', lvl:'Division 1'},
-  {src:'media/reel-2.mp4', poster:'media/reel-2.jpg', lq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAgQAAQP/xAAiEAACAgEEAgMBAAAAAAAAAAABAgMRBAASIUETMQUjUWH/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//EABcRAAMBAAAAAAAAAAAAAAAAAAABERL/2gAMAwEAAhEDEQA/ANkjj22OT+amUkSx7mI4/e9EmPLsVLT7LXcqE7erPOko/ixD57zvKEG199iv771ODo5mzNBjxtjLTIbr0WA6Grx4cePGnR42PmYuwYWBfWhTmViQOFquuToVADORYBIFAmhWp7aUFEf/2Q==', title:'Northwood Scrimmage', lvl:'Division 2'},
-  {src:'assets/video/training.mp4', poster:'assets/video/training-poster.jpg', lq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAwYBAgT/xAAmEAACAQIFAgcAAAAAAAAAAAABAgMAEQQFEiFBMVEUMkJhcdHw/8QAFwEAAwEAAAAAAAAAAAAAAAAAAAEDBP/EABgRAQEBAQEAAAAAAAAAAAAAAAEAAhES/9oADAMBAAIRAxEAPwAEeYxvsqzge62FFTGQsL6iON6X48Q4RmKkaRy7b8d6l8U0YWyCzC/nb7ocEzXZnmyhTFLpwEd1B9Y626XrLlmWvi8Ikvho3CizagCQfntTmiLGojRQFUWAtVYoI0DhVADm5AG37as/pqjy/9k=', title:'Skill Work', lvl:'Training'},
-  {src:'media/reel-3.mp4', poster:'media/reel-3.jpg', lq:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAcABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAUD/8QAKBAAAgIBBAEACwAAAAAAAAAAAQIDEQQAEiExUQUTIkFSYWJxwdHw/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwD/xAAZEQEBAQADAAAAAAAAAAAAAAABABECIVH/2gAMAwEAAhEDEQA/AKbYyrFCJNjMxRSNvPBJ9331jGqnF9Z2Ritcl/V8Q/WpCzHFcSsBuQWoYHu6B/vGn48k+RG8qyBakVgIzQIpeD5FaOg2F6Sxzmisc7ZAV7PY5/OqWOsQW1jqjuHFc8aO8hhb2AoFePnpEbkzuh6BrRPLrCYPb//Z', title:'Novi Finals', lvl:'Middle School'}
+  {src:'media/reel-michigan.mp4', poster:'media/reel-michigan.jpg', title:'Michigan at CMU', lvl:'Big Ten'},
+  {src:'assets/video/viral.mp4', poster:'media/viral.jpg', title:'Northwood v Lake Erie', lvl:'Division 2'},
+  {src:'media/reel-1.mp4', poster:'media/reel-1.jpg', title:'Game Day', lvl:'Division 1'},
+  {src:'media/reel-2.mp4', poster:'media/reel-2.jpg', title:'Northwood Scrimmage', lvl:'Division 2'},
+  {src:'assets/video/training.mp4', poster:'assets/video/training-poster.jpg', title:'Skill Work', lvl:'Training'},
+  {src:'media/reel-3.mp4', poster:'media/reel-3.jpg', title:'Novi Finals', lvl:'Middle School'}
 ];
 
 const PROGRAMS = [
@@ -407,8 +403,8 @@ const PLAY = '<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg>';
 const grid = $('grid');
 grid.innerHTML = VIDS.map((v,i) => `
   <button type="button" class="tile" data-i="${i}" aria-label="Watch ${esc(v.title)} with sound">
-    <span class="frame load" style="display:block;background-image:url('${v.lq}')">
-      <img class="pst" src="${v.poster}" alt="" loading="lazy" decoding="async">
+    <span class="frame load" style="display:block">
+      <img class="pst" src="${v.poster}" alt="" decoding="async" fetchpriority="${i < 4 ? 'high' : 'auto'}">
       <video muted loop playsinline preload="none" data-src="${v.src}"></video>
       <span class="play" aria-hidden="true">${PLAY}</span>
     </span>
@@ -434,14 +430,8 @@ document.addEventListener('visibilitychange', () => document.hidden ? pauseGrid(
 
 
 
-/* load-in: sharpen the still when it arrives, fade the video in once it is really playing */
-const wire = box => {
-  const img = box.querySelector('.pst'), vid = box.querySelector('video');
-  const done = () => box.classList.add('done');
-  if (img) { const on = () => { img.classList.add('on'); done(); }; img.complete && img.naturalWidth ? on() : img.addEventListener('load', on, {once:true}); }
-  if (vid) vid.addEventListener('playing', () => { vid.classList.add('on'); done(); });
-};
-document.querySelectorAll('.load').forEach(wire);
+/* load-in: fade each video in over its still frame once frames are actually moving */
+document.querySelectorAll('.load video').forEach(v => { v.addEventListener('playing', () => v.classList.add('on')); if (!v.paused && v.readyState > 2) v.classList.add('on'); });
 
 /* top-bar logo shows once the big name has scrolled away; hero video plays only on screen */
 const mark = document.querySelector('.mark'), heroVid = $('heroVid');
